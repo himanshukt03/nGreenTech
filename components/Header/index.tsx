@@ -44,7 +44,7 @@ const Header = () => {
         scrolled ? "border-stroke shadow-two" : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[88px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
+      <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
         {/* Logo */}
         <Link
           href="/"
@@ -134,7 +134,7 @@ const Header = () => {
         id="mobile-menu"
         className={`absolute inset-x-0 top-full overflow-y-auto border-t border-stroke bg-white shadow-two transition-all duration-300 lg:hidden ${
           open
-            ? "visible max-h-[calc(100vh-88px)] opacity-100"
+            ? "visible max-h-[calc(100vh-76px)] opacity-100"
             : "invisible max-h-0 opacity-0"
         }`}
       >

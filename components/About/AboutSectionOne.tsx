@@ -1,3 +1,14 @@
+import {
+  Eye,
+  Factory,
+  GraduationCap,
+  Leaf,
+  Recycle,
+  Target,
+  Truck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import Image from "next/image";
 import Eyebrow from "../Common/Eyebrow";
 
@@ -5,15 +16,20 @@ type AboutSectionOneProps = {
   showVideo?: boolean;
 };
 
-const vision = [
-  "Environment Protection",
-  "Building Future Leaders",
-  "Promoting Circular Economy",
+type Point = { text: string; Icon: LucideIcon };
+
+const vision: Point[] = [
+  { text: "Environment Protection", Icon: Leaf },
+  { text: "Building Future Leaders", Icon: GraduationCap },
+  { text: "Promoting Circular Economy", Icon: Recycle },
 ];
-const mission = [
-  "Building 1 Lakh Volunteers",
-  "E-Waste Collection Drives",
-  "Industrial visits and other engagements for Volunteers",
+const mission: Point[] = [
+  { text: "Building 1 Lakh Volunteers", Icon: Users },
+  { text: "E-Waste Collection Drives", Icon: Truck },
+  {
+    text: "Industrial visits and other engagements for Volunteers",
+    Icon: Factory,
+  },
 ];
 
 const AboutSectionOne = ({ showVideo = true }: AboutSectionOneProps) => {
@@ -74,36 +90,82 @@ const AboutSectionOne = ({ showVideo = true }: AboutSectionOneProps) => {
       {/* Vision & mission */}
       <section className="bg-gray-light/60 py-14 md:py-20">
         <div className="container">
-          <div className="max-w-2xl">
-            <Eyebrow>Direction</Eyebrow>
-            <h2 className="text-3xl font-bold !leading-tight text-black sm:text-4xl">
-              Our vision and mission
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
-            {[
-              ["Vision", vision],
-              ["Mission", mission],
-            ].map(([label, items]) => (
-              <div key={label as string}>
-                <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-                  {label as string}
-                </h3>
-                <ol className="mt-4 divide-y divide-stroke border-y border-stroke">
-                  {(items as string[]).map((item, i) => (
-                    <li key={item} className="flex items-start gap-4 py-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
-                        {i + 1}
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            {/* Vision */}
+            <article className="relative overflow-hidden rounded-3xl bg-[#0F3D24] p-8 text-white md:p-10">
+              <Eye
+                className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 text-white/[0.06]"
+                strokeWidth={1}
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#6FD18A]">
+                    <Eye className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="text-2xl font-bold sm:text-3xl">
+                      Our vision
+                    </h2>
+                    <p className="text-sm text-white/70">
+                      What we are working towards
+                    </p>
+                  </div>
+                </div>
+                <ul className="mt-8 space-y-3">
+                  {vision.map(({ text, Icon }) => (
+                    <li
+                      key={text}
+                      className="flex items-center gap-4 rounded-2xl bg-white/[0.07] px-4 py-4 transition hover:bg-white/[0.12]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#6FD18A]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="pt-1 text-base font-medium leading-snug text-dark">
-                        {item}
+                      <span className="text-base font-medium leading-snug sm:text-lg">
+                        {text}
                       </span>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
-            ))}
+            </article>
+
+            {/* Mission */}
+            <article className="relative overflow-hidden rounded-3xl border border-stroke bg-white p-8 shadow-one md:p-10">
+              <Target
+                className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 text-primary/[0.06]"
+                strokeWidth={1}
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <Target className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="text-2xl font-bold text-dark sm:text-3xl">
+                      Our mission
+                    </h2>
+                    <p className="text-sm text-body-color">How we get there</p>
+                  </div>
+                </div>
+                <ul className="mt-8 space-y-3">
+                  {mission.map(({ text, Icon }) => (
+                    <li
+                      key={text}
+                      className="flex items-center gap-4 rounded-2xl bg-gray-light/70 px-4 py-4 transition hover:bg-primary/[0.07]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="text-base font-medium leading-snug text-dark sm:text-lg">
+                        {text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           </div>
         </div>
       </section>

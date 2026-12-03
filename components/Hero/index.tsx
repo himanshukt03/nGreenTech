@@ -108,7 +108,7 @@ const Hero = () => {
       id="home"
       aria-roledescription="carousel"
       aria-label="nGreenTech focus areas"
-      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-neutral-900 pt-[88px]"
+      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-neutral-900 pt-[76px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -186,48 +186,50 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Controls: one subtle pill, aligned with the row of buttons on larger screens */}
-      <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-20 md:bottom-24">
-        <div className="container flex justify-center sm:justify-end">
-          <div className="inline-flex h-11 items-center gap-1 rounded-full bg-black/25 px-1.5 ring-1 ring-white/20 backdrop-blur-md">
+      {/* Controls: tucked into the bottom-right corner so they stay out of the way */}
+      <div className="absolute bottom-6 right-4 z-20 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8 xl:right-10">
+        <div
+          className="flex items-center gap-1.5"
+          role="tablist"
+          aria-label="Choose slide"
+        >
+          {slides.map((slide, index) => (
             <button
+              key={slide.id}
               type="button"
-              onClick={() => go(active - 1)}
-              aria-label="Previous slide"
-              className="hidden h-8 w-8 items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white sm:flex"
+              role="tab"
+              aria-selected={index === active}
+              aria-label={`Show ${slide.tag}: ${slide.title}`}
+              onClick={() => go(index)}
+              className="group flex h-4 items-center"
             >
-              <ChevronLeft className="h-[18px] w-[18px]" aria-hidden="true" />
+              <span
+                className={`block h-1 rounded-full transition-all duration-300 ${
+                  index === active
+                    ? "w-5 bg-white/90"
+                    : "w-1 bg-white/40 group-hover:bg-white/70"
+                }`}
+              />
             </button>
-            <div
-              className="flex items-center gap-2 px-3"
-              role="tablist"
-              aria-label="Choose slide"
-            >
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={index === active}
-                  aria-label={`Show ${slide.tag}: ${slide.title}`}
-                  onClick={() => go(index)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    index === active
-                      ? "w-6 bg-white"
-                      : "w-1.5 bg-white/40 hover:bg-white/70"
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => go(active + 1)}
-              aria-label="Next slide"
-              className="hidden h-8 w-8 items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white sm:flex"
-            >
-              <ChevronRight className="h-[18px] w-[18px]" aria-hidden="true" />
-            </button>
-          </div>
+          ))}
+        </div>
+        <div className="hidden items-center gap-2 sm:flex">
+          <button
+            type="button"
+            onClick={() => go(active - 1)}
+            aria-label="Previous slide"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white/70 transition hover:bg-white/10 hover:text-white"
+          >
+            <ChevronLeft className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(active + 1)}
+            aria-label="Next slide"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white/70 transition hover:bg-white/10 hover:text-white"
+          >
+            <ChevronRight className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>
