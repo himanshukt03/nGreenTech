@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import SectionTitle from "../Common/SectionTitle";
+import Eyebrow from "../Common/Eyebrow";
 
 type Metric = {
   id: string;
@@ -74,7 +74,7 @@ const Impact = () => {
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
 
     observer.observe(node);
@@ -88,33 +88,40 @@ const Impact = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="impact" className="bg-gray-light/70 py-16 md:py-20 lg:py-24">
+    <section
+      ref={sectionRef}
+      id="impact"
+      className="bg-[#0F3D24] py-12 text-white md:py-16"
+    >
       <div className="container">
-        <SectionTitle
-          center
-          title="Impact that compounds"
-          paragraph="Each partnership turns discarded devices into community assets and climate confidence for young people."
-          mb="48px"
-        />
-        <div className="grid gap-8 md:grid-cols-3">
-          {metrics.map((metric, index) => (
-            <div
-              key={metric.id}
-              className="rounded-3xl border border-primary/15 bg-white px-8 py-10 text-center shadow-two transition hover:-translate-y-1 hover:shadow-one"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-primary/70">
-                {metric.label}
-              </p>
-              <p className="mt-4 text-4xl font-semibold text-dark">
-                {counts[index].toLocaleString()}
-                {metric.suffix ? (
-                  <span className="ml-2 align-middle text-3xl font-semibold text-primary/80">
-                    {metric.suffix}
-                  </span>
-                ) : null}
-              </p>
-            </div>
-          ))}
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+          <div className="max-w-md">
+            <Eyebrow light>Our impact</Eyebrow>
+            <h2 className="text-2xl font-bold !leading-tight sm:text-3xl">
+              Impact that compounds
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/70">
+              Each partnership turns discarded devices into community assets and
+              climate confidence for young people.
+            </p>
+          </div>
+          <dl className="grid flex-1 grid-cols-3 divide-x divide-white/15 lg:max-w-2xl">
+            {metrics.map((metric, index) => (
+              <div key={metric.id} className="px-3 text-center sm:px-6">
+                <dd className="text-2xl font-semibold tabular-nums sm:text-4xl">
+                  {counts[index].toLocaleString()}
+                  {metric.suffix ? (
+                    <span className="ml-1 text-lg font-semibold text-[#6FD18A] sm:text-2xl">
+                      {metric.suffix}
+                    </span>
+                  ) : null}
+                </dd>
+                <dt className="mt-1.5 text-xs text-white/70 sm:text-sm">
+                  {metric.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

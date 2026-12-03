@@ -20,12 +20,6 @@ const menuData: Menu[] = [
     newTab: false,
   },
   {
-    id: 4,
-    title: "Join Us",
-    path: "/join-us",
-    newTab: false,
-  },
-  {
     id: 5,
     title: "Events",
     path: "/events",
@@ -35,12 +29,6 @@ const menuData: Menu[] = [
     id: 6,
     title: "nGreenArmy",
     path: "/ngreen-army",
-    newTab: false,
-  },
-  {
-    id: 9,
-    title: "nGreen India Challenge",
-    path: "/ngreen-india-challenge",
     newTab: false,
   },
   {
