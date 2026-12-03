@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const HomeCTA = () => {
   return (
-    <section id="join-us" className="bg-primary/5 py-12 md:py-14">
+    <section id="join-us" className="bg-white py-12 md:py-14">
       <div className="container">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
