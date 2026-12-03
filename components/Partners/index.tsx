@@ -40,26 +40,27 @@ const Partners = () => {
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {partners.map((partner) => (
-            <li key={partner.id} className="flex items-center gap-4">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-light">
+            <li
+              key={partner.id}
+              className="flex flex-col items-center rounded-2xl bg-gray-light/60 px-6 py-8 text-center transition hover:bg-gray-light"
+            >
+              <div className="relative h-36 w-full max-w-[260px] rounded-xl bg-white shadow-one">
                 <Image
                   src={partner.logo}
                   alt={`${partner.name} logo`}
                   fill
-                  className="object-contain p-1"
-                  sizes="80px"
+                  className="object-contain p-1.5"
+                  sizes="260px"
                 />
               </div>
-              <div>
-                <p className="text-sm font-semibold leading-snug text-dark">
-                  {partner.name}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-body-color">
-                  {partner.tagline}
-                </p>
-              </div>
+              <h3 className="mt-6 text-lg font-semibold leading-snug text-dark">
+                {partner.name}
+              </h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-body-color">
+                {partner.tagline}
+              </p>
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { CalendarDays, MapPin } from "lucide-react";
 import { getImagePath } from "@/lib/utils";
 import { EventRow } from "@/lib/googleSheets";
 import Image from "next/image";
@@ -59,76 +60,63 @@ const Events = ({ sheetEvents }: EventsProps) => {
         }))
       : staticUpcomingEvents;
 
-  // "19 November 2025" -> { day: "19", month: "Nov", year: "2025" }. Returns null for other formats.
-  const parseDate = (value: string) => {
-    const m = /^(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})$/.exec(value.trim());
-    return m ? { day: m[1], month: m[2].slice(0, 3), year: m[3] } : null;
-  };
-
   const renderEventRow = (event: EventItem) => {
-    const d = parseDate(event.date);
     const hasVenue = event.location && event.location.toUpperCase() !== "TBD";
     return (
       <article
         key={event.id}
-        className="group flex gap-5 py-7 first:pt-0 last:pb-0 sm:gap-7"
+        className="flex flex-col gap-6 rounded-2xl border border-stroke bg-white p-6 shadow-one transition hover:shadow-two sm:flex-row sm:items-start sm:gap-8 sm:p-8"
       >
-        {/* Date tile */}
-        <div className="w-14 shrink-0 text-center sm:w-16">
-          {d ? (
-            <div className="overflow-hidden rounded-xl bg-white shadow-one ring-1 ring-stroke">
-              <div className="bg-primary py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                {d.month}
-              </div>
-              <div className="py-1.5 text-2xl font-bold leading-none text-dark sm:text-3xl">
-                {d.day}
-              </div>
-              <div className="pb-1.5 text-[11px] text-body-color">{d.year}</div>
-            </div>
-          ) : (
-            <div className="rounded-xl bg-white px-1 py-3 text-xs font-semibold text-dark shadow-one ring-1 ring-stroke">
-              {event.date || "Soon"}
-            </div>
-          )}
-        </div>
-
-        {/* Details */}
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                event.badge
-                  ? "bg-primary text-white"
-                  : "bg-primary/10 text-primary"
-              }`}
-            >
-              {event.badge ?? "Upcoming"}
-            </span>
-            {hasVenue && (
-              <span className="text-sm text-body-color">{event.location}</span>
-            )}
-          </div>
-          <h3 className="mt-2 text-xl font-semibold leading-snug text-dark md:text-[22px]">
-            {event.title}
-          </h3>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-body-color md:text-base">
-            {event.description}
-          </p>
-        </div>
-
-        {/* Poster */}
         {event.image && (
-          <div className="relative hidden aspect-[7/8] w-28 shrink-0 self-start overflow-hidden rounded-xl bg-primary/5 shadow-two sm:block md:w-32">
+          <div className="relative aspect-[7/8] w-full max-w-[160px] shrink-0 overflow-hidden rounded-xl bg-primary/5">
             <Image
               src={event.image}
               alt={event.imageAlt ?? event.title}
               fill
               className="object-cover"
-              sizes="128px"
+              sizes="160px"
               priority={event.id === "tedx-youth-2025"}
             />
           </div>
         )}
+
+        <div className="min-w-0 flex-1">
+          <span
+            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+              event.badge
+                ? "bg-primary text-white"
+                : "bg-primary/10 text-primary"
+            }`}
+          >
+            {event.badge ?? "Upcoming"}
+          </span>
+
+          <h3 className="mt-4 text-xl font-semibold leading-snug text-dark md:text-2xl">
+            {event.title}
+          </h3>
+
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-dark/70">
+            {event.date && (
+              <li className="flex items-center gap-2">
+                <CalendarDays
+                  className="h-4 w-4 text-primary"
+                  aria-hidden="true"
+                />
+                {event.date}
+              </li>
+            )}
+            {hasVenue && (
+              <li className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+                {event.location}
+              </li>
+            )}
+          </ul>
+
+          <p className="mt-5 max-w-2xl text-[15px] leading-7 text-body-color">
+            {event.description}
+          </p>
+        </div>
       </article>
     );
   };
@@ -163,12 +151,12 @@ const Events = ({ sheetEvents }: EventsProps) => {
             </div>
           </div>
 
-          <div className="divide-y divide-stroke">
+          <div className="space-y-6">
             {featuredEvents.map(renderEventRow)}
             {dynamicEvents.length > 0 ? (
               dynamicEvents.map(renderEventRow)
             ) : (
-              <p className="py-7 text-sm text-body-color">
+              <p className="rounded-2xl border border-stroke bg-white p-6 text-sm text-body-color">
                 More events coming soon. Explore our past events for inspiration
                 from the journey so far.
               </p>
