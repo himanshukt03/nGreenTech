@@ -1,116 +1,182 @@
-"use client";
+import {
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Youtube,
+} from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Impact", href: "/impact" },
+  { label: "Events", href: "/events" },
+  { label: "nGreenArmy", href: "/ngreen-army" },
+  { label: "Contact", href: "/#contact" },
+];
+
+const getInvolved = [
+  { label: "Join the movement", href: "/join-us" },
+  { label: "Partner with us", href: "/partner-with-us" },
+  { label: "Join our team", href: "/join-our-team" },
+  { label: "Green Passport", href: "/green-passport" },
+  { label: "Sign in", href: "/green-passport/login" },
+];
+
+const socials = [
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/watch?v=ZNFDU8b6b0Y",
+    Icon: Youtube,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/ngreentech_org/",
+    Icon: Instagram,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/ngreen-tech",
+    Icon: Linkedin,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/917730041280",
+    Icon: MessageCircle,
+  },
+];
 
 const Footer = () => {
   return (
-    <>
-      <footer
-        className="wow fadeInUp relative z-10 bg-white pt-16 md:pt-20 lg:pt-24"
-        data-wow-delay=".1s"
-      >
-        <div className="container">
-          <div className="-mx-4 flex flex-wrap">
-            <div className="w-full px-4 md:w-1/2 lg:w-4/12 xl:w-5/12">
-              <div className="mb-12 max-w-[360px] lg:mb-16">
-                <Link href="/" className="mb-6 inline-block">
-                  <span className="text-2xl font-semibold uppercase tracking-[0.2em] text-primary">
-                    nGreenTech
-                  </span>
-                </Link>
-                <p className="mb-6 text-base leading-relaxed text-body-color">
-                  We design regenerative learning experiences, climate leadership journeys, and circular economy pilots with schools, cities, and enterprises.
-                </p>
-                <div className="flex flex-wrap gap-4">
-                  <a
-                    href="https://wa.me/919390012345"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full border border-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary transition hover:bg-primary hover:text-white"
-                  >
-                    WhatsApp
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/company/ngreen-tech"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full border border-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary transition hover:bg-primary hover:text-white"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href="https://www.instagram.com/ngreentech_org/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full border border-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary transition hover:bg-primary hover:text-white"
-                  >
-                    Instagram
-                  </a>
-                  <a
-                    href="https://www.youtube.com/watch?v=ZNFDU8b6b0Y"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full border border-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary transition hover:bg-primary hover:text-white"
-                  >
-                    YouTube
-                  </a>
-                </div>
-              </div>
-            </div>
+    <footer className="relative bg-[#0C1812] text-white">
+      {/* Brand accent line */}
+      <div className="h-1 w-full bg-gradient-to-r from-primary via-primary to-[#1D7CBF]" />
 
-            <div className="w-full px-4 sm:w-1/2 md:w-1/2 lg:w-2/12 xl:w-2/12">
-              <div className="mb-12 lg:mb-16">
-                <h2 className="mb-6 text-xl font-semibold text-black">Explore</h2>
-                <ul className="space-y-4 text-base text-body-color">
-                  <li>
-                    <a href="/#about" className="transition hover:text-primary">
-                      About
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/#impact" className="transition hover:text-primary">
-                      Impact
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/join-us" className="transition hover:text-primary">
-                      Join Us
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/#events" className="transition hover:text-primary">
-                      Events
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
+      <div className="container pt-14 md:pt-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-x-24 xl:gap-x-32">
+          {/* Brand */}
+          <div className="max-w-md">
+            <Link
+              href="/"
+              aria-label="nGreenTech home"
+              className="relative block h-16 w-48"
+            >
+              <Image
+                src="/images/logo/Ngreen-logo.png"
+                alt="nGreenTech"
+                fill
+                sizes="192px"
+                className="object-contain object-left brightness-0 invert"
+              />
+            </Link>
+            <p className="mt-5 text-sm leading-relaxed text-white/70">
+              A youth-led climate movement founded by children. We design
+              regenerative learning experiences, climate leadership journeys and
+              circular economy pilots with schools, cities and enterprises.
+            </p>
 
-            <div className="w-full px-4 md:w-1/2 lg:w-3/12 xl:w-3/12">
-              <div className="mb-12 lg:mb-16">
-                <h2 className="mb-6 text-xl font-semibold text-black">Connect</h2>
-                <ul className="space-y-4 text-base text-body-color">
-                  <li>ngreentech2025@gmail.com</li>
-                  <li>+91 77300 41280</li>
-                  <li>Bengaluru, India</li>
-                </ul>
-              </div>
-            </div>
+            <ul className="mt-6 space-y-3 text-sm text-white/80">
+              <li className="flex items-center gap-3">
+                <MapPin
+                  className="h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                Bengaluru, India
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone
+                  className="h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <a
+                  href="tel:+917730041280"
+                  className="transition hover:text-white"
+                >
+                  +91 77300 41280
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail
+                  className="h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <a
+                  href="mailto:ngreentech2025@gmail.com"
+                  className="transition hover:text-white"
+                >
+                  ngreentech2025@gmail.com
+                </a>
+              </li>
+            </ul>
+
+            <ul className="mt-6 flex gap-2.5">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-primary hover:bg-primary hover:text-white"
+                  >
+                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#CFE8D6] to-transparent"></div>
-          <div className="py-8">
-            <p className="text-center text-base text-body-color">
-              © {new Date().getFullYear()} nGreenTech. All rights reserved.
-            </p>
-            <p className="mt-2 text-center text-sm text-body-color">
-              a company registered under Section 8 of the Companies Act, 2013.
-            </p>
-          </div>
+          {/* Navigation */}
+          <nav aria-label="Footer navigation">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">
+              Navigation
+            </h2>
+            <ul className="mt-5 space-y-3 text-sm text-white/70">
+              {navigation.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="transition hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Get involved */}
+          <nav aria-label="Get involved">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">
+              Get involved
+            </h2>
+            <ul className="mt-5 space-y-3 text-sm text-white/70">
+              {getInvolved.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="transition hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div className="absolute right-0 top-10 z-[-1] h-32 w-32 rounded-full bg-primary/10 blur-3xl"></div>
-        <div className="absolute bottom-10 left-0 z-[-1] h-40 w-40 rounded-full bg-primary/5 blur-3xl"></div>
-      </footer>
-    </>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} nGreenTech. All rights reserved.</p>
+          <p>
+            A company registered under Section 8 of the Companies Act, 2013.
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 };
 

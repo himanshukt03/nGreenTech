@@ -38,22 +38,56 @@ const Testimonials = () => {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
-          {getTestimonialData().map((t) => (
-            <figure key={t.id} className="border-l-2 border-primary/40 pl-5">
-              <blockquote className="text-sm leading-relaxed text-dark/80">
-                &ldquo;{t.content}&rdquo;
-              </blockquote>
-              <figcaption className="mt-4">
-                <span className="block text-sm font-semibold text-dark">
-                  {t.name}
-                </span>
-                <span className="mt-0.5 block text-xs leading-snug text-body-color">
-                  {t.designation}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {getTestimonialData().map((t) => {
+            const initials = t.name
+              .replace(/\(.*?\)/g, "")
+              .split(" ")
+              .filter(Boolean)
+              .map((w) => w[0])
+              .slice(0, 2)
+              .join("")
+              .toUpperCase();
+            return (
+              <figure
+                key={t.id}
+                className="flex h-full flex-col rounded-2xl border border-stroke bg-white p-6 shadow-one transition hover:-translate-y-0.5 hover:shadow-two sm:p-7"
+              >
+                <svg
+                  width="28"
+                  height="22"
+                  viewBox="0 0 28 22"
+                  fill="none"
+                  aria-hidden="true"
+                  className="text-primary/30"
+                >
+                  <path
+                    d="M0 22V13.2C0 5.9 4.1 1.4 10.8 0l1.2 2.6C8.4 3.9 6.6 6 6.4 9.2H11V22H0Zm16 0V13.2C16 5.9 20.1 1.4 26.8 0L28 2.6C24.4 3.9 22.6 6 22.4 9.2H27V22H16Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-dark/80">
+                  {t.content}
+                </blockquote>
+                <figcaption className="mt-6 flex min-h-[104px] items-start gap-3 border-t border-stroke pt-5">
+                  <span
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary"
+                    aria-hidden="true"
+                  >
+                    {initials}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-dark">
+                      {t.name}
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-snug text-body-color">
+                      {t.designation}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>
