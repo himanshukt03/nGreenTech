@@ -44,6 +44,12 @@ const menuData: Menu[] = [
     newTab: false,
   },
   {
+    id: 10,
+    title: "Green Passport",
+    path: "/green-passport",
+    newTab: false,
+  },
+  {
     id: 7,
     title: "Partners",
     path: "/#partners",

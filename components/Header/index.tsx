@@ -30,6 +30,8 @@ const Header = () => {
   }, []);
 
   const usePathName = usePathname();
+  // On Green Passport pages the main action is registering for the programme.
+  const onPassport = usePathName.startsWith("/green-passport");
 
   useEffect(() => {
     setNavbarOpen(false);
@@ -42,9 +44,9 @@ const Header = () => {
           sticky ? "shadow-sticky" : "shadow-sm"
         }`}
       >
-        <div className="w-full px-4 xl:px-10 2xl:px-16">
+        <div className="w-full px-4 xl:px-8">
           <div className="relative -mx-4 flex items-center justify-between">
-            <div className="w-60 max-w-full px-4 xl:mr-12">
+            <div className="w-40 max-w-full shrink-0 px-4 xl:mr-4 xl:w-48">
               <Link href="/" className="header-logo block w-full py-2 lg:py-1">
                 <div className="relative h-14 w-full">
                   <Image
@@ -90,7 +92,7 @@ const Header = () => {
                       : "invisible top-[120%] opacity-0"
                   }`}
                 >
-                  <ul className="block lg:flex lg:space-x-6 xl:space-x-12">
+                  <ul className="block lg:flex lg:space-x-2 xl:space-x-4">
                     {menuData.map((menuItem, index) => {
                       const isHome = menuItem.path === "/";
                       const isActive = isHome
@@ -101,7 +103,7 @@ const Header = () => {
                         <li key={index} className="group relative">
                           <Link
                             href={menuItem.path}
-                            className={`flex whitespace-nowrap py-2 text-base lg:mr-0 lg:inline-flex lg:px-0 lg:py-4 lg:text-sm xl:text-base ${
+                            className={`flex whitespace-nowrap py-2 text-base lg:mr-0 lg:inline-flex lg:px-0 lg:py-4 lg:text-[13px] xl:text-sm ${
                               isActive
                                 ? "text-primary"
                                 : "text-dark hover:text-primary"
@@ -115,16 +117,51 @@ const Header = () => {
                         </li>
                       );
                     })}
+                    <li className="lg:hidden">
+                      <Link
+                        href="/green-passport/login"
+                        className="flex whitespace-nowrap py-2 text-base font-medium text-primary"
+                        onClick={() => setNavbarOpen(false)}
+                      >
+                        Sign in
+                      </Link>
+                    </li>
+                    {onPassport && (
+                      <li className="lg:hidden">
+                        <Link
+                          href="/green-passport#register"
+                          className="flex whitespace-nowrap py-2 text-base font-medium text-primary"
+                          onClick={() => setNavbarOpen(false)}
+                        >
+                          Register
+                        </Link>
+                      </li>
+                    )}
                   </ul>
                 </nav>
               </div>
-              <div className="hidden items-center justify-end pr-16 lg:flex lg:pr-0 lg:pl-8">
+              <div className="hidden items-center justify-end gap-3 pr-16 lg:flex lg:pr-0 lg:pl-3 xl:pl-5">
                 <Link
-                  href="/join-us"
-                  className="whitespace-nowrap rounded-full border border-primary px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary transition hover:bg-primary hover:text-white"
+                  href="/green-passport/login"
+                  className="hidden whitespace-nowrap text-sm font-medium text-dark transition hover:text-primary xl:block"
                 >
-                  Join us
+                  Sign in
                 </Link>
+                {onPassport ? (
+                  <Link
+                    href="/green-passport#register"
+                    className="whitespace-nowrap rounded-full border border-primary px-4 py-2.5 text-xs font-semibold uppercase tracking-wider xl:px-6 xl:text-sm text-primary transition hover:bg-primary hover:text-white"
+                  >
+                    Register
+                  </Link>
+                ) : (
+                  <Link
+                    href="/join-us"
+                    className="whitespace-nowrap rounded-full border border-primary px-4 py-2.5 text-xs font-semibold uppercase tracking-wider xl:px-6 xl:text-sm text-primary transition hover:bg-primary hover:text-white"
+                  >
+                    Join us
+                  </Link>
+                )}
               </div>
             </div>
           </div>

@@ -1,3 +1,6 @@
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
 /**
  * Get the correct image path based on the environment
  * @param imagePath - The image path starting with /images/
@@ -93,4 +96,9 @@ export function buildWeb3FormPayload(formData: FormData, options: BuildWeb3FormP
     from_email: fromEmail,
     ...data,
   };
+}
+
+/** Merge conditional class names (clsx) and resolve Tailwind conflicts (tailwind-merge). */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
 }
