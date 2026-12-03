@@ -108,7 +108,7 @@ const Hero = () => {
       id="home"
       aria-roledescription="carousel"
       aria-label="nGreenTech focus areas"
-      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#0A1F14] pt-[88px]"
+      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-neutral-900 pt-[88px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -135,8 +135,8 @@ const Hero = () => {
           </div>
         ))}
         {/* Gradient scrims: dark at the bottom for the text, lighter towards the top */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1F14] via-[#0A1F14]/55 via-40% to-[#0A1F14]/10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F14]/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 via-40% to-black/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent" />
       </div>
 
       {/* Text */}
@@ -167,7 +167,7 @@ const Hero = () => {
                   <Link
                     href="/join-us"
                     tabIndex={isActive ? 0 : -1}
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
                   >
                     Join the movement
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -175,7 +175,7 @@ const Hero = () => {
                   <Link
                     href="/about"
                     tabIndex={isActive ? 0 : -1}
-                    className="inline-flex items-center rounded-full border border-white/50 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                    className="inline-flex h-11 items-center rounded-full border border-white/50 px-6 text-sm font-semibold text-white transition hover:bg-white/10"
                   >
                     Explore our story
                   </Link>
@@ -186,46 +186,46 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-8">
-        <div className="container flex items-center justify-center gap-4 sm:justify-end">
-          <div
-            className="flex items-center gap-2"
-            role="tablist"
-            aria-label="Choose slide"
-          >
-            {slides.map((slide, index) => (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={index === active}
-                aria-label={`Show ${slide.tag}: ${slide.title}`}
-                onClick={() => go(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  index === active
-                    ? "w-8 bg-white"
-                    : "w-1.5 bg-white/50 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div>
-          <div className="hidden items-center gap-2 sm:flex">
+      {/* Controls: one subtle pill, aligned with the row of buttons on larger screens */}
+      <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-20 md:bottom-24">
+        <div className="container flex justify-center sm:justify-end">
+          <div className="inline-flex h-11 items-center gap-1 rounded-full bg-black/25 px-1.5 ring-1 ring-white/20 backdrop-blur-md">
             <button
               type="button"
               onClick={() => go(active - 1)}
               aria-label="Previous slide"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white backdrop-blur transition hover:bg-white/15"
+              className="hidden h-8 w-8 items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white sm:flex"
             >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              <ChevronLeft className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
+            <div
+              className="flex items-center gap-2 px-3"
+              role="tablist"
+              aria-label="Choose slide"
+            >
+              {slides.map((slide, index) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === active}
+                  aria-label={`Show ${slide.tag}: ${slide.title}`}
+                  onClick={() => go(index)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    index === active
+                      ? "w-6 bg-white"
+                      : "w-1.5 bg-white/40 hover:bg-white/70"
+                  }`}
+                />
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => go(active + 1)}
               aria-label="Next slide"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white backdrop-blur transition hover:bg-white/15"
+              className="hidden h-8 w-8 items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white sm:flex"
             >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              <ChevronRight className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
           </div>
         </div>
