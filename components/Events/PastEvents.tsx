@@ -1,5 +1,5 @@
 import Image from "next/image";
-import SectionTitle from "../Common/SectionTitle";
+import Eyebrow from "../Common/Eyebrow";
 
 type PastEvent = {
   id: string;
@@ -75,20 +75,24 @@ const pastEvents: PastEvent[] = [
 
 const PastEvents = () => {
   return (
-    <section className="bg-white py-16 md:py-20 lg:py-28">
+    <section className="bg-white py-14 md:py-20">
       <div className="container">
-        <SectionTitle
-          center
-          title="Past Events"
-          paragraph="A snapshot of global summits, campus showcases, and community drives our youth squads have powered."
-          mb="56px"
-        />
+        <div className="max-w-2xl">
+          <Eyebrow>Past events</Eyebrow>
+          <h2 className="text-3xl font-bold !leading-tight text-black sm:text-4xl">
+            Where we have shown up
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-body-color">
+            A snapshot of global summits, campus showcases, and community drives
+            our youth squads have powered.
+          </p>
+        </div>
 
-        <div className="grid gap-6 sm:gap-7 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {pastEvents.map((event) => (
             <article
               key={event.id}
-              className="flex h-full flex-col overflow-hidden rounded-[26px] border border-primary/15 bg-white/95 shadow-two transition hover:-translate-y-0.5 hover:shadow-one"
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-stroke bg-white shadow-one transition hover:shadow-two"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image
@@ -99,14 +103,14 @@ const PastEvents = () => {
                   sizes="(min-width: 1280px) 320px, (min-width: 768px) 45vw, 100vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-white">
+                <div className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white">
                   {event.date}
                 </div>
               </div>
 
-              <div className="flex flex-col gap-4 px-5 pb-4 pt-3 sm:px-5 sm:pb-5">
+              <div className="flex flex-1 flex-col gap-5 p-6">
                 <div className="space-y-2">
-                  <div className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-primary/70">
+                  <div className="text-sm font-medium text-primary">
                     {event.location}
                   </div>
                   <h3 className="text-xl font-semibold leading-tight text-dark">
@@ -121,9 +125,9 @@ const PastEvents = () => {
                     href={event.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-max items-center rounded-full bg-primary px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-white transition hover:bg-primary/90"
+                    className="mt-auto inline-flex w-max items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition hover:bg-primary/90"
                   >
-                    View Highlights
+                    View highlights
                   </a>
                 )}
               </div>

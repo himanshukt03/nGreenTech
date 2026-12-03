@@ -1,123 +1,148 @@
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  Landmark,
+  School,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
-import SectionTitle from "../Common/SectionTitle";
+import Eyebrow from "../Common/Eyebrow";
+
+type Tile = {
+  eyebrow: string;
+  title: string;
+  bulletPoints: string[];
+  ctaLabel: string;
+  href: string;
+  Icon: LucideIcon;
+};
+
+const tiles: Tile[] = [
+  {
+    eyebrow: "Volunteer team",
+    title: "Help us make the planet greener.",
+    bulletPoints: [
+      "Lead e-waste drives, awareness campaigns, and research missions.",
+      "Access training, toolkits, and squads shaped around your strengths.",
+      "Earn recognition as an nGreenTech ambassador in your community.",
+    ],
+    ctaLabel: "Join our team",
+    href: "/join-our-team",
+    Icon: Users,
+  },
+  {
+    eyebrow: "Institutional partners",
+    title: "Empower changemakers in your campus.",
+    bulletPoints: [
+      "Join hands with NGreenTech to empower young changemakers in your institution.",
+      "Host e-waste collection drives and sustainability workshops.",
+      "Collaborate on awareness programs, research, and innovation projects.",
+      "Access NGreenTech's resources, training, and recognition framework.",
+      "Become a certified nGreenTech Institutional Partner championing responsible recycling.",
+    ],
+    ctaLabel: "Explore partnership",
+    href: "/partner-with-us?type=institution",
+    Icon: School,
+  },
+  {
+    eyebrow: "Corporate & industry",
+    title: "Advance your sustainability and EPR goals.",
+    bulletPoints: [
+      "Collaborate with NGreenTech to achieve your sustainability and EPR goals.",
+      "Support formal e-waste recycling through CSR-driven initiatives.",
+      "Partner in awareness campaigns, youth programs, and green innovation projects.",
+      "Access verified recycling data, impact reports, and carbon credit insights.",
+      "Be recognized as an nGreenTech Sustainability Partner driving responsible change.",
+    ],
+    ctaLabel: "Partner with us",
+    href: "/partner-with-us?type=organization",
+    Icon: Building2,
+  },
+  {
+    eyebrow: "Government & policy",
+    title: "Build large-scale circular economy impact.",
+    bulletPoints: [
+      "Collaborate with NGreenTech to advance national sustainability and circular economy goals.",
+      "Enable large-scale e-waste management programs through youth and community engagement.",
+      "Support awareness drives, data collection, and recycling initiatives aligned with EPR policies.",
+      "Co-develop frameworks for critical mineral recovery and formal recycling systems.",
+      "Be a Strategic Government Partner with NGreenTech - building a cleaner, greener India.",
+    ],
+    ctaLabel: "Connect with us",
+    href: "/partner-with-us?type=government",
+    Icon: Landmark,
+  },
+];
 
 const JoinUs = () => {
   return (
-  <section id="join-us" className="py-16 md:py-20 lg:py-28">
+    <section id="join-us" className="bg-gray-light/60 py-14 md:py-20">
       <div className="container">
-        <SectionTitle
-          center
-          title="Join the movement"
-          paragraph="Whether you are an institution designing sustainability blueprints or an individual pledging personal action, we are ready to co-create with you."
-          mb="48px"
-        />
+        <div className="max-w-2xl">
+          <Eyebrow>Ways to join</Eyebrow>
+          <h2 className="text-3xl font-bold !leading-tight text-black sm:text-4xl">
+            Choose how you want to take part
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-body-color">
+            Whether you are an institution designing sustainability blueprints
+            or an individual pledging personal action, we are ready to co-create
+            with you.
+          </p>
+        </div>
 
-  <div className="grid gap-8 md:grid-cols-2">
-          <JoinTile
-            eyebrow="Join Our Volunteer Team"
-            title="Help us make the planet greener."
-            bulletPoints={[
-              "Lead e-waste drives, awareness campaigns, and research missions.",
-              "Access training, toolkits, and squads shaped around your strengths.",
-              "Earn recognition as an nGreenTech ambassador in your community.",
-            ]}
-            ctaLabel="Join Our Team"
-            href="/join-our-team"
-            accent="bg-primary/10"
-          />
-          <JoinTile
-            eyebrow="Institutional Partners"
-            title="Empower changemakers in your campus."
-            bulletPoints={[
-              "Join hands with NGreenTech to empower young changemakers in your institution.",
-              "Host e-waste collection drives and sustainability workshops.",
-              "Collaborate on awareness programs, research, and innovation projects.",
-              "Access NGreenTech's resources, training, and recognition framework.",
-              "Become a certified nGreenTech Institutional Partner championing responsible recycling.",
-            ]}
-            ctaLabel="Explore Partnership"
-            href="/partner-with-us?type=institution"
-            accent="bg-white"
-          />
-          <div className="grid gap-8 md:col-span-2 md:grid-cols-2">
-            <JoinTile
-              eyebrow="Corporate & Industry"
-              title="Advance your sustainability and EPR goals."
-              bulletPoints={[
-                "Collaborate with NGreenTech to achieve your sustainability and EPR goals.",
-                "Support formal e-waste recycling through CSR-driven initiatives.",
-                "Partner in awareness campaigns, youth programs, and green innovation projects.",
-                "Access verified recycling data, impact reports, and carbon credit insights.",
-                "Be recognized as an nGreenTech Sustainability Partner driving responsible change.",
-              ]}
-              ctaLabel="Partner With Us"
-              href="/partner-with-us?type=organization"
-              accent="bg-primary/5"
-            />
-            <JoinTile
-              eyebrow="Government & Policy"
-              title="Build large-scale circular economy impact."
-              bulletPoints={[
-                "Collaborate with NGreenTech to advance national sustainability and circular economy goals.",
-                "Enable large-scale e-waste management programs through youth and community engagement.",
-                "Support awareness drives, data collection, and recycling initiatives aligned with EPR policies.",
-                "Co-develop frameworks for critical mineral recovery and formal recycling systems.",
-                "Be a Strategic Government Partner with NGreenTech - building a cleaner, greener India.",
-              ]}
-              ctaLabel="Connect With Us"
-              href="/partner-with-us?type=government"
-              accent="bg-white"
-            />
-          </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {tiles.map((tile) => (
+            <JoinTile key={tile.eyebrow} {...tile} />
+          ))}
         </div>
       </div>
     </section>
   );
 };
 
-type JoinTileProps = {
-  eyebrow: string;
-  title: string;
-  bulletPoints: string[];
-  ctaLabel: string;
-  href: string;
-  accent: string;
-};
-
-const JoinTile = ({ eyebrow, title, bulletPoints, ctaLabel, href, accent }: JoinTileProps) => {
+const JoinTile = ({
+  eyebrow,
+  title,
+  bulletPoints,
+  ctaLabel,
+  href,
+  Icon,
+}: Tile) => {
   return (
-    <div
-      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-[34px] border border-primary/15 ${accent} p-10 shadow-btn-light transition hover:-translate-y-1 hover:shadow-one`}
-    >
-      <div className="pointer-events-none absolute inset-0 opacity-80">
-        <div className="absolute -left-10 top-10 h-36 w-36 rounded-full border border-primary/20 bg-primary/10 blur-3xl" />
-        <div className="absolute -bottom-14 -right-10 h-40 w-40 rounded-full border border-primary/20 bg-white/60 blur-2xl" />
+    <article className="flex h-full flex-col rounded-2xl border border-stroke bg-white p-6 shadow-one transition hover:shadow-two sm:p-8">
+      <div className="flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <p className="text-sm font-semibold text-primary">{eyebrow}</p>
       </div>
 
-      <div className="relative z-[1] space-y-6">
-        <p className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-4 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-primary">
-          {eyebrow}
-        </p>
-        <h3 className="text-[1.75rem] font-semibold leading-tight text-dark">{title}</h3>
-        <ul className="space-y-4 text-sm leading-relaxed text-body-color">
-          {bulletPoints.map((point) => (
-            <li key={point} className="flex items-start gap-3">
-              <span className="mt-2 inline-flex h-1 w-10 rounded-full bg-primary/40" />
-              <span className="flex-1">{point}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <h3 className="mt-5 text-xl font-semibold leading-snug text-dark sm:text-2xl">
+        {title}
+      </h3>
 
-      <div className="relative z-[1] mt-10">
-        <Link
-          href={href}
-          className="inline-flex w-full items-center justify-center rounded-full border border-primary bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-primary/90"
-        >
-          {ctaLabel}
-        </Link>
-      </div>
-    </div>
+      <ul className="mt-5 flex-1 space-y-3 text-sm leading-relaxed text-body-color">
+        {bulletPoints.map((point) => (
+          <li key={point} className="flex items-start gap-3">
+            <Check
+              className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+              aria-hidden="true"
+            />
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+
+      <Link
+        href={href}
+        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90 sm:w-auto sm:self-start"
+      >
+        {ctaLabel}
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
+    </article>
   );
 };
 

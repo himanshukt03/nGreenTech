@@ -5,7 +5,8 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Impact | nGreenTech",
-  description: "Track the measurable impact of nGreenTech's youth-led climate programmes across volunteers, e-waste diverted, and community partnerships.",
+  description:
+    "Track the measurable impact of nGreenTech's youth-led climate programmes across volunteers, e-waste diverted, and community partnerships.",
 };
 
 const ImpactPage = () => {
@@ -18,7 +19,7 @@ const ImpactPage = () => {
         image="/images/hero/climate-action.jpg"
         actions={[{ label: "Read success stories", href: "/ngreen-army" }]}
       />
-      <Impact />
+      <Impact tone="light" />
       <Partners />
     </>
   );

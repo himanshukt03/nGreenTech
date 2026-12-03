@@ -33,7 +33,8 @@ const metrics: Metric[] = [
 
 const animationDuration = 1600;
 
-const Impact = () => {
+const Impact = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
+  const light = tone === "light";
   const [counts, setCounts] = useState<number[]>(() => metrics.map(() => 0));
   const hasAnimated = useRef(false);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -91,32 +92,40 @@ const Impact = () => {
     <section
       ref={sectionRef}
       id="impact"
-      className="bg-[#0F3D24] py-12 text-white md:py-16"
+      className={`py-12 md:py-16 ${light ? "bg-white text-dark" : "bg-[#0F3D24] text-white"}`}
     >
       <div className="container">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
           <div className="max-w-md">
-            <Eyebrow light>Our impact</Eyebrow>
+            <Eyebrow light={!light}>Our impact</Eyebrow>
             <h2 className="text-2xl font-bold !leading-tight sm:text-3xl">
               Impact that compounds
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">
+            <p
+              className={`mt-3 text-sm leading-relaxed ${light ? "text-body-color" : "text-white/70"}`}
+            >
               Each partnership turns discarded devices into community assets and
               climate confidence for young people.
             </p>
           </div>
-          <dl className="grid flex-1 grid-cols-3 divide-x divide-white/15 lg:max-w-2xl">
+          <dl
+            className={`grid flex-1 grid-cols-3 divide-x lg:max-w-2xl ${light ? "divide-stroke" : "divide-white/15"}`}
+          >
             {metrics.map((metric, index) => (
               <div key={metric.id} className="px-3 text-center sm:px-6">
                 <dd className="text-2xl font-semibold tabular-nums sm:text-4xl">
                   {counts[index].toLocaleString()}
                   {metric.suffix ? (
-                    <span className="ml-1 text-lg font-semibold text-[#6FD18A] sm:text-2xl">
+                    <span
+                      className={`ml-1 text-lg font-semibold sm:text-2xl ${light ? "text-primary" : "text-[#6FD18A]"}`}
+                    >
                       {metric.suffix}
                     </span>
                   ) : null}
                 </dd>
-                <dt className="mt-1.5 text-xs text-white/70 sm:text-sm">
+                <dt
+                  className={`mt-1.5 text-xs sm:text-sm ${light ? "text-body-color" : "text-white/70"}`}
+                >
                   {metric.label}
                 </dt>
               </div>

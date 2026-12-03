@@ -4,7 +4,8 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Events | nGreenTech",
-  description: "Dive into nGreenTech's past events, global showcases, and community programmes led by young climate champions.",
+  description:
+    "Dive into nGreenTech's past events, global showcases, and community programmes led by young climate champions.",
 };
 
 const EventsPage = () => {
@@ -15,7 +16,7 @@ const EventsPage = () => {
         title="Events"
         description="Explore our championships, podcast spotlights, campus activations, and global collaborations led by young climate champions."
         image="/images/hero/Sustainable-cities.jpeg"
-        actions={[{ label: "Partner with us", href: "/partners" }]}
+        actions={[{ label: "Partner with us", href: "/partner-with-us" }]}
       />
       <PastEvents />
     </>

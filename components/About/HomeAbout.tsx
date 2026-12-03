@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Eyebrow from "../Common/Eyebrow";
 
 const HomeAbout = () => {
@@ -11,18 +12,36 @@ const HomeAbout = () => {
               A youth-led climate movement, founded by children
             </h2>
             <p className="mt-5 text-base leading-relaxed text-body-color">
-              We help students design joyful sustainability missions like e-waste drives and
-              neighbourhood plantations, giving them a platform to grow as confident,
-              impact-first leaders.
+              We help students design joyful sustainability missions like
+              e-waste drives and neighbourhood plantations, giving them a
+              platform to grow as confident, impact-first leaders.
             </p>
             <p className="mt-4 text-base leading-relaxed text-body-color">
-              Environmental education, circular economy projects and mentorship come together so
-              purpose-driven ideas can scale from classrooms to communities. From zero-waste
-              challenges to safe e-waste recovery, students see the full lifecycle of impact.
+              Environmental education, circular economy projects and mentorship
+              come together so purpose-driven ideas can scale from classrooms to
+              communities. From zero-waste challenges to safe e-waste recovery,
+              students see the full lifecycle of impact.
             </p>
             <p className="mt-6 border-l-2 border-primary pl-4 text-base font-semibold text-dark">
               Mini leaders. Mega mission.
             </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/join-us"
+                className="inline-flex items-center rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+              >
+                Explore how to join
+                <span aria-hidden="true" className="ml-2">
+                  →
+                </span>
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center rounded-full border border-primary px-7 py-3 text-sm font-semibold text-primary transition hover:bg-primary/5"
+              >
+                Our story
+              </Link>
+            </div>
           </div>
 
           <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-two">
