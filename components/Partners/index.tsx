@@ -7,7 +7,7 @@ const partners = [
     name: "ISF Junicorn",
     tagline:
       "Global innovation program mentoring young founders to scale climate solutions.",
-    logo: "/images/logo/junicorn.jpg",
+    logo: "/images/logo/junicorn-cropped.png",
   },
   {
     id: "bia-whitefield",
@@ -40,18 +40,18 @@ const Partners = () => {
           </p>
         </div>
 
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {partners.map((partner) => (
             <li
               key={partner.id}
-              className="flex flex-col items-center rounded-2xl bg-gray-light/60 px-6 py-8 text-center transition hover:bg-gray-light"
+              className="flex flex-col items-center text-center"
             >
-              <div className="relative h-36 w-full max-w-[260px] rounded-xl bg-white shadow-one">
+              <div className="relative h-36 w-full max-w-[260px] rounded-xl bg-white shadow-[0_4px_20px_rgba(15,61,36,0.10)] ring-1 ring-black/5">
                 <Image
                   src={partner.logo}
                   alt={`${partner.name} logo`}
                   fill
-                  className="object-contain p-1.5"
+                  className="object-contain p-3"
                   sizes="260px"
                 />
               </div>

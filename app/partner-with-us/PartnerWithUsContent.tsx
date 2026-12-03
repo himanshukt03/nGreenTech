@@ -76,7 +76,6 @@ const PartnerWithUsContent = () => {
   return (
     <>
       <PageHero
-        eyebrow="Partnerships"
         title="Partner with nGreenTech"
         description="Institutions, companies and governments: co-create measurable, youth-led climate impact with us."
         image="/images/hero/Partnershipsjpeg.jpeg"

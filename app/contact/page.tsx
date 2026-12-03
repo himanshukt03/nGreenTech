@@ -12,7 +12,6 @@ const ContactPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="Get in touch"
         title="Contact us"
         description="Questions, partnerships or a school that wants to start an e-waste drive? Write to us and we will get back to you."
         image="/images/hero/climate-action.jpg"

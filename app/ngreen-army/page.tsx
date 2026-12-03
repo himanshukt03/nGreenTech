@@ -19,7 +19,6 @@ export default async function NGreenArmyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Youth Squad"
         title="nGreenArmy"
         description="Meet the eco-champions driving circular economy programmes across schools, neighbourhoods, and global stages."
         image="/images/hero/ngreenarmy.jpeg"

@@ -56,10 +56,10 @@ const Footer = () => {
       {/* Brand accent line */}
       <div className="h-1 w-full bg-gradient-to-r from-primary via-primary to-[#1D7CBF]" />
 
-      <div className="container pt-14 md:pt-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-x-24 xl:gap-x-32">
+      <div className="container pt-12 md:pt-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] lg:gap-12">
           {/* Brand */}
-          <div className="max-w-md">
+          <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
               aria-label="nGreenTech home"
@@ -73,46 +73,11 @@ const Footer = () => {
                 className="object-contain object-left brightness-0 invert"
               />
             </Link>
-            <p className="mt-5 text-sm leading-relaxed text-white/70">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
               A youth-led climate movement founded by children. We design
               regenerative learning experiences, climate leadership journeys and
               circular economy pilots with schools, cities and enterprises.
             </p>
-
-            <ul className="mt-6 space-y-3 text-sm text-white/80">
-              <li className="flex items-center gap-3">
-                <MapPin
-                  className="h-4 w-4 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                Bengaluru, India
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone
-                  className="h-4 w-4 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <a
-                  href="tel:+917730041280"
-                  className="transition hover:text-white"
-                >
-                  +91 77300 41280
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail
-                  className="h-4 w-4 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <a
-                  href="mailto:ngreentech2025@gmail.com"
-                  className="transition hover:text-white"
-                >
-                  ngreentech2025@gmail.com
-                </a>
-              </li>
-            </ul>
-
             <ul className="mt-6 flex gap-2.5">
               {socials.map(({ label, href, Icon }) => (
                 <li key={label}>
@@ -167,9 +132,49 @@ const Footer = () => {
               ))}
             </ul>
           </nav>
+
+          {/* Contact */}
+          <div>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">
+              Contact
+            </h2>
+            <ul className="mt-5 space-y-4 text-sm text-white/80">
+              <li className="flex items-start gap-3">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                Bengaluru, India
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone
+                  className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <a
+                  href="tel:+917730041280"
+                  className="transition hover:text-white"
+                >
+                  +91 77300 41280
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail
+                  className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <a
+                  href="mailto:ngreentech2025@gmail.com"
+                  className="break-all transition hover:text-white"
+                >
+                  ngreentech2025@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 py-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} nGreenTech. All rights reserved.</p>
           <p>
             A company registered under Section 8 of the Companies Act, 2013.

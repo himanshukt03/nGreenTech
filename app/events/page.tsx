@@ -12,7 +12,6 @@ const EventsPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="Programmes"
         title="Events"
         description="Explore our championships, podcast spotlights, campus activations, and global collaborations led by young climate champions."
         image="/images/hero/Sustainable-cities.jpeg"

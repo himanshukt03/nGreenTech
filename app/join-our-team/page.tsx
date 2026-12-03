@@ -13,7 +13,6 @@ const JoinOurTeamPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="Volunteers"
         title="Join our volunteer team"
         description="Be part of the change. Share your details so we can welcome you into the nGreenTech community and plug you into squads that match your strengths."
         image="/images/hero/ngreenarmy.jpeg"

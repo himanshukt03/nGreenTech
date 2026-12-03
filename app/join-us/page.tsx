@@ -12,7 +12,6 @@ const JoinUsPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="Get involved"
         title="Join the movement"
         description="Volunteer, partner or collaborate: there is a place for every institution, company and individual in nGreenTech's youth-led climate mission."
         image="/images/hero/Partnershipsjpeg.jpeg"

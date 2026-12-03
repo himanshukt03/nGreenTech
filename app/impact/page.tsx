@@ -13,7 +13,6 @@ const ImpactPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="Results"
         title="Impact"
         description="From kilograms of e-waste recovered to volunteers activated, discover how student-led action is translating into measurable climate outcomes."
         image="/images/hero/climate-action.jpg"

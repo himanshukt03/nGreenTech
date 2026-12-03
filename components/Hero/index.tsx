@@ -1,175 +1,233 @@
 "use client";
 
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Slide = {
   id: string;
+  /** Short label shown above the title, e.g. "SDG 4". */
+  tag: string;
+  /** Title; the last word is highlighted. */
   title: string;
   description: string;
   image: string;
-  mobileImage?: string;
 };
 
 const slides: Slide[] = [
   {
     id: "sdg-4",
-    title: "SDG 4 – Quality Education",
+    tag: "SDG 4",
+    title: "Quality Education",
     description:
       "Promoting environmental education and leadership skills in students.",
     image: "/images/hero/education.jpg",
   },
   {
     id: "sdg-8",
-    title: "SDG 8 – Decent Work & Economic Growth",
+    tag: "SDG 8",
+    title: "Decent Work & Economic Growth",
     description:
       "Advancing green entrepreneurship and innovation for young leaders.",
     image: "/images/hero/decent-work.jpg",
   },
   {
     id: "sdg-11",
-    title: "SDG 11 – Sustainable Cities & Communities",
+    tag: "SDG 11",
+    title: "Sustainable Cities & Communities",
     description:
       "Building e-waste solutions with neighbourhoods and civic bodies.",
     image: "/images/hero/Sustainable-cities.jpeg",
   },
   {
     id: "sdg-12",
-    title: "SDG 12 – Responsible Consumption & Production",
+    tag: "SDG 12",
+    title: "Responsible Consumption & Production",
     description: "Scaling formal recycling and circular economy practices.",
     image: "/images/hero/consumption.jpg",
   },
   {
     id: "sdg-13",
-    title: "SDG 13 – Climate Action",
+    tag: "SDG 13",
+    title: "Climate Action",
     description:
       "Cutting emissions through safe and traceable e-waste recovery.",
     image: "/images/hero/climate-action.jpg",
   },
   {
     id: "sdg-17",
-    title: "SDG 17 – Partnerships for the Goals",
+    tag: "SDG 17",
+    title: "Partnerships for the Goals",
     description:
       "Collaborating with schools, industries, and NGOs to amplify impact.",
     image: "/images/hero/Partnershipsjpeg.jpeg",
   },
 ];
 
+const AUTOPLAY_MS = 7000;
+
+/** Renders a title with its last word highlighted. */
+const AccentTitle = ({ title }: { title: string }) => {
+  const i = title.lastIndexOf(" ");
+  if (i === -1) return <span className="text-[#6FD18A]">{title}</span>;
+  return (
+    <>
+      {title.slice(0, i + 1)}
+      <span className="text-[#6FD18A]">{title.slice(i + 1)}</span>
+    </>
+  );
+};
+
 const Hero = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [shouldAutoRotate, setShouldAutoRotate] = useState(false);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setShouldAutoRotate(!mediaQuery.matches);
-
-    updatePreference();
-
-    if (typeof mediaQuery.addEventListener === "function") {
-      mediaQuery.addEventListener("change", updatePreference);
-      return () => mediaQuery.removeEventListener("change", updatePreference);
-    }
-
-    mediaQuery.addListener(updatePreference);
-    return () => mediaQuery.removeListener(updatePreference);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
+  const go = useCallback(
+    (index: number) => setActive((index + slides.length) % slides.length),
+    [],
+  );
+
   useEffect(() => {
-    if (!shouldAutoRotate) {
-      return undefined;
-    }
-
-    const duration = 7000;
-
-    const timer = window.setTimeout(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, duration);
-
+    if (reducedMotion || paused) return undefined;
+    const timer = window.setTimeout(() => go(active + 1), AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
-  }, [shouldAutoRotate, activeIndex]);
-
-  const handleIndicatorSelect = (index: number) => {
-    setActiveIndex(index);
-  };
-
-  const activeSlide = slides[activeIndex];
+  }, [active, paused, reducedMotion, go]);
 
   return (
     <section
       id="home"
-      className="relative flex h-screen w-full items-center overflow-hidden bg-dark/80 pt-[88px]"
+      aria-roledescription="carousel"
+      aria-label="nGreenTech focus areas"
+      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#0A1F14] pt-[88px]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
+      {/* Photos */}
       <div className="absolute inset-0">
-        {slides.map((slide, index) => {
-          return (
-            <div
-              key={slide.id}
-              className={`absolute inset-0 transition-all duration-700 ease-out ${
-                index === activeIndex ? "z-20 opacity-100" : "z-10 opacity-0"
+        {slides.map((slide, index) => (
+          <div
+            key={slide.id}
+            aria-hidden={index !== active}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+              index === active ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={slide.image}
+              alt=""
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className={`duration-[8000ms] object-cover transition-transform ease-out ${
+                index === active ? "scale-105" : "scale-100"
               }`}
-            >
-              <div
-                className="h-full w-full"
-                style={{
-                  backgroundImage: `url(${slide.mobileImage || slide.image})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                }}
-              />
-              <div className="absolute inset-0 bg-black/50" />
-            </div>
-          );
-        })}
+            />
+          </div>
+        ))}
+        {/* Gradient scrims: dark at the bottom for the text, lighter towards the top */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1F14] via-[#0A1F14]/55 via-40% to-[#0A1F14]/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F14]/60 via-transparent to-transparent" />
       </div>
 
-      <div className="relative z-30 w-full">
-        <div className="container">
-          <div className="max-w-3xl space-y-6">
-            <h1 className="text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-[2.75rem]">
-              {activeSlide.title}
-            </h1>
-            <p className="text-base leading-relaxed text-white/90">
-              {activeSlide.description}
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/join-us"
-                className="rounded-full bg-primary/90 px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white shadow-btn transition hover:bg-primary"
+      {/* Text */}
+      <div className="container relative z-10 flex h-full flex-col justify-end pb-24 sm:pb-20 md:pb-24">
+        <div className="relative min-h-[270px] sm:min-h-[250px]">
+          {slides.map((slide, index) => {
+            const isActive = index === active;
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`absolute inset-x-0 bottom-0 max-w-3xl transition-all duration-700 ease-out ${
+                  isActive
+                    ? "translate-y-0 opacity-100"
+                    : "pointer-events-none translate-y-4 opacity-0"
+                }`}
               >
-                Join The Movement
-              </Link>
-              <Link
-                href="/#about"
-                className="rounded-full border border-white/50 px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white"
-              >
-                Explore Our Story
-              </Link>
-            </div>
-          </div>
+                <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                  {slide.tag}
+                </span>
+                <h1 className="mt-4 text-3xl font-bold !leading-[1.1] text-white sm:text-4xl md:text-5xl">
+                  <AccentTitle title={slide.title} />
+                </h1>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
+                  {slide.description}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/join-us"
+                    tabIndex={isActive ? 0 : -1}
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+                  >
+                    Join the movement
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/about"
+                    tabIndex={isActive ? 0 : -1}
+                    className="inline-flex items-center rounded-full border border-white/50 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Explore our story
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      <div className="absolute bottom-10 left-1/2 z-40 -translate-x-1/2">
-        <div className="flex items-center gap-3 rounded-full bg-white/35 px-6 py-3 backdrop-blur-md">
-          {slides.map((slide, index) => {
-            const isActive = index === activeIndex;
-            return (
+      {/* Controls */}
+      <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-8">
+        <div className="container flex items-center justify-center gap-4 sm:justify-end">
+          <div
+            className="flex items-center gap-2"
+            role="tablist"
+            aria-label="Choose slide"
+          >
+            {slides.map((slide, index) => (
               <button
                 key={slide.id}
                 type="button"
-                onClick={() => handleIndicatorSelect(index)}
-                className={
-                  isActive
-                    ? "h-2 w-8 rounded-full bg-white"
-                    : "h-2 w-2 rounded-full bg-white/60 transition hover:bg-white/80"
-                }
-                aria-label={`Show ${slide.title}`}
-              >
-                <span className="sr-only">{`Activate ${slide.title}`}</span>
-              </button>
-            );
-          })}
+                role="tab"
+                aria-selected={index === active}
+                aria-label={`Show ${slide.tag}: ${slide.title}`}
+                onClick={() => go(index)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  index === active
+                    ? "w-8 bg-white"
+                    : "w-1.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+          <div className="hidden items-center gap-2 sm:flex">
+            <button
+              type="button"
+              onClick={() => go(active - 1)}
+              aria-label="Previous slide"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white backdrop-blur transition hover:bg-white/15"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(active + 1)}
+              aria-label="Next slide"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white backdrop-blur transition hover:bg-white/15"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

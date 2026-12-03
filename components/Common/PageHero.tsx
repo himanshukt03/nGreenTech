@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Eyebrow from "./Eyebrow";
 
 type Action = {
   label: string;
@@ -8,7 +7,6 @@ type Action = {
 };
 
 type PageHeroProps = {
-  eyebrow?: string;
   title: string;
   description: string;
   /** Optional background photo, shown softly behind the text. */
@@ -21,7 +19,6 @@ type PageHeroProps = {
  * dark-green like the home page "Impact" band, with a breadcrumb back to Home.
  */
 const PageHero = ({
-  eyebrow,
   title,
   description,
   image,
@@ -62,7 +59,6 @@ const PageHero = ({
         </nav>
 
         <div className="max-w-3xl">
-          {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
           <h1 className="text-3xl font-bold !leading-tight sm:text-4xl md:text-5xl">
             {title}
           </h1>
