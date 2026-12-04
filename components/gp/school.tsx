@@ -681,7 +681,7 @@ export function SchoolPrint({ id, kind }: { id: string; kind: "certificate" | "r
                 <Muted>{t.code}</Muted>
               </div>
             </div>
-            <p className="mt-8 text-sm"><b>Reverta Sustainable Solutions Pvt Ltd</b><br />hello@reverta.in</p>
+            <p className="mt-8 text-sm"><b>Reverta Sustainable Solutions Pvt Ltd</b><br />info@ngreentech.org</p>
             <p className="mt-4 text-sm"><b>Received from:</b> {user.orgName}</p>
             <table className="w-full text-sm mt-6 border-collapse">
               <thead><tr className="border-b border-border text-left text-xs uppercase text-muted-foreground"><th className="py-2">Description</th><th className="py-2 text-right">Qty</th><th className="py-2 text-right">Rate</th><th className="py-2 text-right">Amount</th></tr></thead>
@@ -811,7 +811,7 @@ export function SchoolProfile() {
             ["GSTIN", p.gstin],
           ]}
         />
-        <Muted className="mt-5">To change the school name or address, please write to hello@reverta.in.</Muted>
+        <Muted className="mt-5">To change the school name or address, please write to info@ngreentech.org.</Muted>
       </Card>
       <Modal open={!!edit} onClose={() => setEdit(null)} title="Edit contacts" footer={<><Btn variant="outline" onClick={() => setEdit(null)}>Cancel</Btn><Btn onClick={save}>Save</Btn></>}>
         {fld("principalName", "Principal")}

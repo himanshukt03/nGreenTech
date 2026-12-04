@@ -145,7 +145,7 @@ function SideNav({ user, onNavigate }: { user: SessionUser; onNavigate?: () => v
           Back to website
         </Link>
         <div className="px-3 text-xs text-muted-foreground">
-        Need help? <a className="text-primary font-medium" href="mailto:hello@reverta.in">hello@reverta.in</a>
+        Need help? <a className="text-primary font-medium" href="mailto:info@ngreentech.org">info@ngreentech.org</a>
         </div>
       </div>
     </nav>

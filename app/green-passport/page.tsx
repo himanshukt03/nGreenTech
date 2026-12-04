@@ -317,8 +317,8 @@ export default async function GreenPassportPage() {
             <H2>Frequently asked questions</H2>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               Something else on your mind? Write to{" "}
-              <a href="mailto:hello@reverta.in" className="text-primary font-medium hover:underline">
-                hello@reverta.in
+              <a href="mailto:info@ngreentech.org" className="text-primary font-medium hover:underline">
+                info@ngreentech.org
               </a>
             </p>
           </div>
