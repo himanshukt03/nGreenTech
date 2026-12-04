@@ -12,6 +12,7 @@ export const privateMetadata: Metadata = {
 export async function requireOrg(type: OrgType) {
   const user = await currentUser()
   if (!user) redirect(`/green-passport/login?next=/green-passport/${type}`)
+  if (user.mustChangePassword) redirect("/green-passport/change-password?required=1")
   if (user.orgType !== type) redirect(`/green-passport/${user.orgType}`)
   return user
 }

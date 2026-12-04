@@ -32,7 +32,7 @@ import {
   TextInput,
   TierBadge,
 } from "./ui"
-import { LinkResult, ListingSections } from "./shared"
+import { CredentialsResult, LinkResult, ListingSections, type Credentials } from "./shared"
 import { ListingEditor } from "./host"
 import { useGpUser } from "./session"
 import { AddHost, AddSchool, EditOrg, ManageBooking, NewTrip, OrgUsersManager, SlotsManager } from "./reverta-manage"
@@ -153,7 +153,7 @@ export function RevertaRegistrations() {
   }
   return (
     <div>
-      <PageHeader title="Registrations" sub="Basic form → send detailed form → review → approve and send the Super Admin a sign-in link." />
+      <PageHeader title="Registrations" sub="Basic form → send detailed form → review → approve and email the Super Admin a temporary password." />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "open", label: "In progress", count: groups.open.length }, { value: "approved", label: "Approved", count: groups.approved.length }, { value: "rejected", label: "Rejected" }]} />
       <Card pad={false}>
         {!data ? <Loading /> : (
@@ -180,7 +180,7 @@ export function RevertaRegistration({ id }: { id: string }) {
   const { data: r, reload, error } = useApi<Reg>(`/admin/registrations/${id}`)
   const [link, setLink] = React.useState<{ link?: string | null; emailed?: boolean } | null>(null)
   const [approving, setApproving] = React.useState(false)
-  const [approved, setApproved] = React.useState<{ link?: string | null; emailed?: boolean } | null>(null)
+  const [approved, setApproved] = React.useState<Credentials | null>(null)
   const [rejecting, setRejecting] = React.useState(false)
   const [opts, setOpts] = React.useState({ hostPrice: "", tripType: "regular" })
   const [notes, setNotes] = React.useState("")
@@ -263,9 +263,9 @@ export function RevertaRegistration({ id }: { id: string }) {
       )}
 
       <LinkResult result={link} onClose={() => setLink(null)} title="Detailed form link" intro="The organisation can now complete the detailed form." />
-      <LinkResult result={approved} onClose={() => setApproved(null)} title="Account created" intro="The Super Admin can now set a password." />
+      <CredentialsResult result={approved} onClose={() => setApproved(null)} title="Account created" />
       <Modal open={approving} onClose={() => setApproving(false)} title={`Approve ${b.orgName}`} footer={<><Btn variant="outline" onClick={() => setApproving(false)}>Cancel</Btn><Btn loading={busy} onClick={approve}>Approve</Btn></>}>
-        <p className="text-sm">This creates the {r.type === "host" ? "host account and publishes the listing" : "school account"}, and sends a set-password link to <b>{d?.superAdminEmail}</b>.</p>
+        <p className="text-sm">This creates the {r.type === "host" ? "host account and publishes the listing" : "school account"}, and emails a temporary password to <b>{d?.superAdminEmail}</b>. They must choose their own password at first sign-in.</p>
         {r.type === "host" && (
           <>
             <Field label="Host type" hint={`Regular hosts need ${settings?.thresholds.regular ?? 300} credits per trip; high-demand hosts need ${settings?.thresholds.high ?? 500}. Any category can be either.`}>

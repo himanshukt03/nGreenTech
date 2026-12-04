@@ -36,8 +36,14 @@ export function LoginForm() {
     setErr("")
     setBusy(true)
     try {
-      const r = await post<{ orgType: string }>("/auth/login", { email, password })
+      const r = await post<{ orgType: string; mustChangePassword?: boolean }>("/auth/login", { email, password })
       const next = params.get("next")
+      // An admin-issued temporary password has to be replaced before anything else.
+      if (r.mustChangePassword) {
+        router.replace("/green-passport/change-password?required=1")
+        router.refresh()
+        return
+      }
       router.replace(next && next.startsWith(`/green-passport/${r.orgType}`) ? next : dashboardFor(r.orgType))
       router.refresh()
     } catch (e) {
@@ -60,11 +66,10 @@ export function LoginForm() {
         </Btn>
       </form>
       <p className="text-xs text-muted-foreground leading-relaxed">
-        Forgot your password? Ask your organisation&apos;s Super Admin to send you a reset link, or write to{" "}
-        <a className="text-primary font-medium" href="mailto:hello@reverta.in">
-          hello@reverta.in
-        </a>
-        .
+        <Link href="/green-passport/forgot-password" className="text-primary font-medium">
+          Forgot your password?
+        </Link>{" "}
+        We will email you a link to choose a new one.
       </p>
       <p className="text-xs text-muted-foreground">
         Not enrolled yet?{" "}
@@ -72,6 +77,51 @@ export function LoginForm() {
           Register your school or institution
         </Link>
       </p>
+    </AuthCard>
+  )
+}
+
+export function ForgotPasswordForm() {
+  const [email, setEmail] = React.useState("")
+  const [err, setErr] = React.useState("")
+  const [busy, setBusy] = React.useState(false)
+  const [sent, setSent] = React.useState(false)
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setErr("")
+    setBusy(true)
+    try {
+      await post("/auth/forgot-password", { email })
+      setSent(true)
+    } catch (e) {
+      setErr((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  if (sent)
+    return (
+      <AuthCard title="Check your email" sub={`If ${email} has a Green Passport account, we have sent a link to choose a new password. It stays valid for 72 hours.`}>
+        <p className="text-xs text-muted-foreground leading-relaxed">Nothing in your inbox after a few minutes? Check your spam folder, or ask your organisation&apos;s Super Admin to issue you a new password.</p>
+        <Link href="/green-passport/login" className="text-sm text-primary font-medium">
+          Back to sign in
+        </Link>
+      </AuthCard>
+    )
+  return (
+    <AuthCard title="Forgot your password?" sub="Enter the email you sign in with and we will send you a link to choose a new password.">
+      <form onSubmit={submit} className="space-y-4">
+        <Field label="Email">
+          <TextInput type="email" autoComplete="username" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
+        </Field>
+        <ErrorNote>{err}</ErrorNote>
+        <Btn type="submit" loading={busy} icon={KeyRound} className="w-full h-12 rounded-xl text-sm font-semibold">
+          Email me a reset link
+        </Btn>
+      </form>
+      <Link href="/green-passport/login" className="text-xs text-primary font-medium">
+        Back to sign in
+      </Link>
     </AuthCard>
   )
 }
@@ -129,7 +179,7 @@ export function SetPasswordForm({ token }: { token: string }) {
   )
 }
 
-export function ChangePasswordForm() {
+export function ChangePasswordForm({ required = false, orgType }: { required?: boolean; orgType?: string }) {
   const router = useRouter()
   const [f, setF] = React.useState({ current: "", password: "", confirm: "" })
   const [err, setErr] = React.useState("")
@@ -152,15 +202,25 @@ export function ChangePasswordForm() {
   if (done)
     return (
       <AuthCard title="Password changed" sub="You have been signed out on other devices.">
-        <Btn className="w-full h-11" onClick={() => router.back()}>
-          Back to dashboard
+        <Btn
+          className="w-full h-11"
+          onClick={() => {
+            if (orgType) router.replace(dashboardFor(orgType))
+            else router.back()
+            router.refresh()
+          }}
+        >
+          {orgType ? "Continue to your dashboard" : "Back to dashboard"}
         </Btn>
       </AuthCard>
     )
   return (
-    <AuthCard title="Change password">
+    <AuthCard
+      title={required ? "Choose your own password" : "Change password"}
+      sub={required ? "You signed in with a temporary password. For your security, please choose a new password before continuing." : undefined}
+    >
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Current password">
+        <Field label={required ? "Temporary password" : "Current password"} hint={required ? "The password from your email, or the one your administrator gave you." : undefined}>
           <TextInput type="password" autoComplete="current-password" required value={f.current} onChange={(e) => setF({ ...f, current: e.target.value })} />
         </Field>
         <Field label="New password" hint="At least 10 characters, with letters and numbers.">

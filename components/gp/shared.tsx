@@ -227,6 +227,48 @@ export function LinkResult({ result, onClose, title, intro }: { result: { link?:
   )
 }
 
+// ---------------------------------------------------------------- temporary password hand-over
+export type Credentials = { email: string; tempPassword: string; emailed: boolean }
+
+/** Shows a freshly issued temporary password to the admin (it is also emailed when email is set up). */
+export function CredentialsResult({ result, onClose, title }: { result: Credentials | null; onClose: () => void; title: string }) {
+  return (
+    <Modal open={!!result} onClose={onClose} title={title} footer={<Btn onClick={onClose}>Done</Btn>}>
+      {result?.emailed ? (
+        <Notice tone="ok">We have emailed these sign-in details to {result.email}.</Notice>
+      ) : (
+        <Notice tone="warn">Email is not set up yet, so please share these details securely (for example on WhatsApp to the right person).</Notice>
+      )}
+      {result && (
+        <div className="rounded-xl border border-border bg-muted/40 divide-y divide-border">
+          {[
+            ["Sign-in email", result.email],
+            ["Temporary password", result.tempPassword],
+          ].map(([label, value]) => (
+            <div key={label} className="flex items-center justify-between gap-3 px-4 py-3">
+              <div className="min-w-0">
+                <div className="text-xs text-muted-foreground">{label}</div>
+                <div className={`mt-0.5 font-semibold break-all ${label === "Temporary password" ? "font-mono text-lg tracking-wide" : "text-sm"}`}>{value}</div>
+              </div>
+              <Btn
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  navigator.clipboard?.writeText(value)
+                  toast.success("Copied")
+                }}
+              >
+                Copy
+              </Btn>
+            </div>
+          ))}
+        </div>
+      )}
+      <Muted>They will be asked to choose their own password the first time they sign in. This password is shown only now, so copy it if you need it.</Muted>
+    </Modal>
+  )
+}
+
 // ---------------------------------------------------------------- users & roles (every organisation)
 type OrgUser = { id: number; name: string; email: string; role: Role; active: boolean; lastLoginAt: string | null; hasPassword: boolean }
 

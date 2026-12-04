@@ -7,7 +7,7 @@ import { toast } from "sonner"
 import { can, HOST_CATEGORIES, ROLES, ROLE_LABELS, type Role } from "@/lib/gp/config"
 import { fmtDate, fmtDay, get, inr, parseLatLng, patch, post, del, useApi } from "@/lib/gp/client"
 import { Badge, Btn, Card, ErrorNote, Field, Grid, Loading, Modal, Muted, Notice, Select, StatusBadge, Table, TextArea, TextInput, useForm } from "./ui"
-import { LinkResult, PhotoUploader, type Photo } from "./shared"
+import { CredentialsResult, LinkResult, PhotoUploader, type Credentials, type Photo } from "./shared"
 import { useGpUser } from "./session"
 
 type Link = { link?: string | null; emailed?: boolean } | null
@@ -296,6 +296,7 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
   const manage = can(me, "orgs")
   const [adding, setAdding] = React.useState(false)
   const [link, setLink] = React.useState<Link>(null)
+  const [cred, setCred] = React.useState<Credentials | null>(null)
   const [err, setErr] = React.useState("")
   const [busy, setBusy] = React.useState(false)
   const roles = ROLES[orgType]
@@ -323,6 +324,15 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
       toast.error((e as Error).message)
     }
   }
+  const tempPassword = async (u: any) => {
+    if (!window.confirm(`Issue a new temporary password for ${u.name}? Their current password will stop working immediately.`)) return
+    try {
+      setCred(await post(`/admin/orgs/${orgId}/users/${u.id}/temp-password`))
+      onChanged()
+    } catch (e) {
+      toast.error((e as Error).message)
+    }
+  }
   const reset = async (u: any) => {
     try {
       setLink(await post(`/admin/orgs/${orgId}/users/${u.id}/reset-password`))
@@ -342,7 +352,7 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
         columns={[
           { label: "Name", render: (u) => (<><div className="font-semibold">{u.name}</div><Muted>{u.email}{u.phone ? ` · ${u.phone}` : ""}</Muted></>) },
           { label: "Role", render: (u) => (manage ? <Select className="h-9 w-40" value={u.role} onChange={(e) => update(u, { role: e.target.value })} options={roles.map((r) => ({ value: r, label: ROLE_LABELS[r as Role] }))} /> : <Badge tone="green">{ROLE_LABELS[u.role as Role]}</Badge>) },
-          { label: "Status", render: (u) => (u.active ? u.hasPassword === false ? <Badge tone="amber">Invited</Badge> : <StatusBadge status="active" /> : <StatusBadge status="suspended" label="Deactivated" />) },
+          { label: "Status", render: (u) => (u.active ? u.hasPassword === false ? <Badge tone="amber">Invited</Badge> : u.mustChangePassword ? <Badge tone="amber">Temporary password</Badge> : <StatusBadge status="active" /> : <StatusBadge status="suspended" label="Deactivated" />) },
           { label: "Last sign-in", render: (u) => <Muted>{u.lastLoginAt ? fmtDate(u.lastLoginAt) : "Never"}</Muted> },
           {
             label: "",
@@ -350,6 +360,7 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
             render: (u) =>
               manage && (
                 <div className="flex justify-end gap-2">
+                  <Btn size="sm" variant="outline" onClick={() => tempPassword(u)}>Temporary password</Btn>
                   <Btn size="sm" variant="outline" onClick={() => reset(u)}>{u.hasPassword === false ? "Resend invite" : "Send sign-in link"}</Btn>
                   <Btn size="sm" variant="outline" className={u.active ? "text-destructive" : ""} onClick={() => update(u, { active: !u.active })}>{u.active ? "Deactivate" : "Activate"}</Btn>
                 </div>
@@ -366,6 +377,7 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
         <ErrorNote>{err}</ErrorNote>
       </Modal>
       <LinkResult result={link} onClose={() => setLink(null)} title="Sign-in link" intro="The user can now set a password." />
+      <CredentialsResult result={cred} onClose={() => setCred(null)} title="Temporary password issued" />
     </div>
   )
 }

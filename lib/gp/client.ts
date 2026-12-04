@@ -27,6 +27,9 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
   if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/auth/") && !path.startsWith("/public/") && !path.startsWith("/onboarding/")) {
     window.location.href = `/green-passport/login?next=${encodeURIComponent(window.location.pathname)}`
   }
+  if (res.status === 403 && data?.code === "password_change_required" && typeof window !== "undefined" && !window.location.pathname.endsWith("/change-password")) {
+    window.location.href = "/green-passport/change-password?required=1"
+  }
   if (!res.ok) throw new ApiError(data?.error || "Something went wrong. Please try again.", res.status)
   return data as T
 }

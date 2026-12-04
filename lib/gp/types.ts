@@ -10,4 +10,6 @@ export type SessionUser = {
   orgId: number
   orgType: OrgType
   orgName: string
+  /** True after an admin issued a temporary password: the user must choose their own first. */
+  mustChangePassword?: boolean
 }

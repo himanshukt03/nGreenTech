@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic"
 
 export default async function LoginPage() {
   const user = await currentUser()
+  if (user?.mustChangePassword) redirect("/green-passport/change-password?required=1")
   if (user) redirect(`/green-passport/${user.orgType}`)
   return (
     <Suspense>
