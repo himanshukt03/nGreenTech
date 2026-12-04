@@ -127,7 +127,7 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* Why */}
-      <section className="py-20 lg:py-24 px-4 border-t border-border/60 sm:px-6 lg:px-8">
+      <section className="py-20 lg:py-24 px-4 border-t border-border/60 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16">
           <div>
             <Eyebrow>Why Green Passport</Eyebrow>
@@ -151,25 +151,31 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-muted/30 border-y border-border/60">
+      <section id="how" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#EAF2EC] border-y border-[#D9E7DE]">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-2xl">
             <Eyebrow>How it works</Eyebrow>
             <H2>Four steps from a drawer at home to a day out</H2>
           </div>
-          <ol className="relative mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
-            <span className="hidden lg:block absolute left-5 right-5 top-5 border-t border-dashed border-primary/40" aria-hidden="true" />
-            <span className="lg:hidden absolute left-5 top-5 bottom-5 border-l border-dashed border-primary/40 sm:hidden" aria-hidden="true" />
+          <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STEPS.map(([title, text, Icon], i) => (
-              <li key={title} className="relative flex sm:block gap-4">
-                <StampMarker n={i + 1} className="bg-muted shrink-0 relative z-10" />
-                <div>
-                  <h3 className="sm:mt-5 pt-1.5 sm:pt-0 flex items-center gap-2 text-lg font-semibold text-foreground">
-                    {title}
-                    <Icon className="w-4 h-4 text-primary/70" aria-hidden="true" />
-                  </h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{text}</p>
+              <li
+                key={title}
+                className="group relative rounded-2xl border border-[#D2E3D8] bg-white p-6 shadow-[0_1px_2px_rgba(15,61,36,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_-12px_rgba(15,61,36,0.25)]"
+              >
+                <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
+                  <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
+                  <span className="absolute right-3 top-1 select-none text-7xl font-bold leading-none text-primary/[0.08]">{i + 1}</span>
                 </div>
+                <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <p className="relative mt-5 text-xs font-semibold uppercase tracking-wider text-primary">Step {i + 1}</p>
+                <h3 className="relative mt-1 text-lg font-semibold text-foreground">{title}</h3>
+                <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                {i < STEPS.length - 1 && (
+                  <ArrowRight className="absolute -right-[18px] top-1/2 z-10 hidden h-4 w-4 -translate-y-1/2 rounded-full bg-[#EAF2EC] text-primary lg:block" aria-hidden="true" />
+                )}
               </li>
             ))}
           </ol>
@@ -177,7 +183,7 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* Credits */}
-      <section id="credits" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <section id="credits" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
             <Eyebrow>nGreen Credits</Eyebrow>
@@ -239,7 +245,7 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* Destinations */}
-      <section id="destinations" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-muted/30 border-y border-border/60">
+      <section id="destinations" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#EAF2EC] border-y border-[#D9E7DE]">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-16 items-end">
             <div>
@@ -285,7 +291,7 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* For schools / hosts */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 md:divide-x divide-border/70">
           {(
             [
@@ -310,7 +316,7 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-muted/30 border-y border-border/60">
+      <section id="faq" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#EAF2EC] border-y border-[#D9E7DE]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-16">
           <div>
             <Eyebrow>Questions</Eyebrow>
@@ -327,7 +333,7 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* Register */}
-      <section id="register" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <section id="register" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-border/60">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
           <div className="lg:col-span-2">
             <Eyebrow>Join Green Passport</Eyebrow>
