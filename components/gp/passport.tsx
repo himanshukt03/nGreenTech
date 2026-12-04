@@ -129,7 +129,7 @@ export function PassportSpread({ thresholds, creditsPerKg, tiers }: { thresholds
   )
 }
 
-/** Credits moment: what Reverta records at the school at every monthly pickup. */
+/** Credits moment: what nGreenTech records at the school at every monthly pickup. */
 export function WeighmentSlip({ categories, creditsPerKg }: { categories: readonly { name: string }[]; creditsPerKg: number }) {
   return (
     <div className="relative mx-auto w-full max-w-[420px]">
@@ -158,7 +158,7 @@ export function WeighmentSlip({ categories, creditsPerKg }: { categories: readon
           <span className="text-sm font-semibold tabular-nums text-emerald-700">{creditsPerKg} per kg</span>
         </div>
       </div>
-      <InkStamp rim="Collected" title="Reverta" meta="MONTHLY" size={96} rotate={-14} className="absolute right-0 sm:-right-4 -top-6 w-[88px] h-[88px] sm:w-[96px] sm:h-[96px]" />
+      <InkStamp rim="Collected" title="nGreen" meta="MONTHLY" size={96} rotate={-14} className="absolute right-0 sm:-right-4 -top-6 w-[88px] h-[88px] sm:w-[96px] sm:h-[96px]" />
     </div>
   )
 }

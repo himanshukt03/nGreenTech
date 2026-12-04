@@ -1,5 +1,5 @@
 "use client"
-// Green Passport UI kit — built on the reverta.in design language (shadcn tokens, rounded-xl/2xl, emerald primary).
+// Green Passport UI kit — built on the shadcn design language (shadcn tokens, rounded-xl/2xl, emerald primary).
 import * as React from "react"
 import * as Dialog from "@radix-ui/react-dialog"
 import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, ImagePlus, Info, Loader2, MapPin, X, type LucideIcon } from "lucide-react"

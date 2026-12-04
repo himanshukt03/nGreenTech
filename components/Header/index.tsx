@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import AccountMenu from "./AccountMenu";
 import menuData from "./menuData";
 
 const Header = () => {
@@ -87,12 +88,7 @@ const Header = () => {
 
         {/* Desktop actions */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
-          <Link
-            href="/green-passport/login"
-            className="hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-dark/80 transition-colors hover:bg-primary/5 hover:text-primary xl:block"
-          >
-            Sign in
-          </Link>
+          <AccountMenu />
           <Link
             href={cta.href}
             className="whitespace-nowrap rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90 xl:px-6"
@@ -161,12 +157,7 @@ const Header = () => {
             })}
           </ul>
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <Link
-              href="/green-passport/login"
-              className="rounded-full border border-primary px-5 py-3 text-center text-sm font-semibold text-primary transition hover:bg-primary/5"
-            >
-              Sign in
-            </Link>
+            <AccountMenu variant="mobile" />
             <Link
               href={cta.href}
               className="rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"

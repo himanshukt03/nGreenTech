@@ -46,7 +46,7 @@ export function RegisterForm() {
         </div>
         <h3 className="motion-safe:animate-gp-rise text-2xl font-bold text-foreground" style={{ animationDelay: ".2s" }}>Thank you for registering!</h3>
         <p className="motion-safe:animate-gp-rise mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed" style={{ animationDelay: ".3s" }}>
-          The Reverta team will review your details and email you a detailed form. Once you are enrolled, your Super Admin receives a link to set up the Green Passport dashboard.
+          The nGreenTech team will review your details and email you a detailed form. Once you are enrolled, your Super Admin receives a link to set up the Green Passport dashboard.
         </p>
         <div className="motion-safe:animate-gp-rise" style={{ animationDelay: ".4s" }}>
           <Btn className="mt-6" variant="outline" onClick={() => setDone(false)}>
@@ -126,7 +126,7 @@ export function RegisterForm() {
       <label className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed cursor-pointer">
         <input type="checkbox" className="mt-0.5 accent-[var(--primary)]" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} required />
         <span>
-          I agree that Reverta may contact me about Green Passport and store these details as described in the{" "}
+          I agree that nGreenTech may contact me about Green Passport and store these details as described in the{" "}
           <a href="/privacy" className="text-primary font-medium hover:underline">
             privacy policy
           </a>

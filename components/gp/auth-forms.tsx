@@ -1,5 +1,6 @@
 "use client"
 import * as React from "react"
+import { setSessionHint } from "@/lib/gp/session-hint"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { KeyRound, LogIn } from "lucide-react"
@@ -37,6 +38,7 @@ export function LoginForm() {
     setBusy(true)
     try {
       const r = await post<{ orgType: string; mustChangePassword?: boolean }>("/auth/login", { email, password })
+      setSessionHint()
       const next = params.get("next")
       // An admin-issued temporary password has to be replaced before anything else.
       if (r.mustChangePassword) {
@@ -52,7 +54,7 @@ export function LoginForm() {
     }
   }
   return (
-    <AuthCard title="Sign in" sub="For enrolled schools, host institutions and the Reverta team.">
+    <AuthCard title="Sign in" sub="For enrolled schools, host institutions and the nGreenTech team.">
       <form onSubmit={submit} className="space-y-4">
         <Field label="Email">
           <TextInput type="email" autoComplete="username" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />

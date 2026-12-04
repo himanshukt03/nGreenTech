@@ -14,10 +14,10 @@ export const revalidate = 300
 export const metadata: Metadata = {
   title: "Green Passport | E-waste credits that unlock field trips for schools",
   description:
-    "Green Passport is a Reverta programme for Bengaluru schools. Students collect e-waste from home, schools earn nGreen Credits for every kilogram, and credits unlock field trips to factories, labs, tech companies and more.",
+    "Green Passport is an nGreenTech programme for Bengaluru schools. Students collect e-waste from home, schools earn nGreen Credits for every kilogram, and credits unlock field trips to factories, labs, tech companies and more.",
   alternates: { canonical: "/green-passport" },
   openGraph: {
-    title: "Green Passport | Reverta Sustainable Solutions",
+    title: "Green Passport | nGreenTech",
     description: "Every kilogram of e-waste your school collects earns nGreen Credits that unlock real-world field trips.",
     url: "https://www.ngreentech.org/green-passport",
     type: "website",
@@ -51,7 +51,7 @@ function Eyebrow({ children, center }: { children: React.ReactNode; center?: boo
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground text-balance">{children}</h2>
 
 const STEPS = [
-  ["Collect", "Students bring old phones, cables and gadgets from home. The school sorts them and Reverta collects once a month.", Package],
+  ["Collect", "Students bring old phones, cables and gadgets from home. The school sorts them and nGreenTech collects once a month.", Package],
   ["Weigh and earn", "We weigh it at the school. Every kilogram adds one nGreen Credit.", Scale],
   ["Unlock hosts", "Credits unveil host institutions, regular hosts first and then high-demand ones. Browse by category and pick a visit.", Compass],
   ["Book and go", "Request a date, pay online once the host confirms, and the class heads out.", MapPin],
@@ -68,8 +68,8 @@ const SCHOOL_FAQ: [string, string][] = [
 
 const HOST_FAQ: [string, string][] = [
   ["How often would we host visits?", "You decide. You publish the dates and times that suit you, and schools can only request those."],
-  ["How do we get paid?", "Reverta pays you your agreed price for every student who attends, after the visit is marked completed in your dashboard."],
-  ["Do we deal with payments from schools?", "No. Reverta handles bookings and payments with schools."],
+  ["How do we get paid?", "nGreenTech pays you your agreed price for every student who attends, after the visit is marked completed in your dashboard."],
+  ["Do we deal with payments from schools?", "No. nGreenTech handles bookings and payments with schools."],
   ["Is our name shown publicly?", "No. Your listing shows photos, what students will see and your area. Your name and address are shared only with a school whose booking is confirmed."],
   ["Is there a cost to join?", "No. There is no fee to become a host institution."],
 ]
@@ -137,7 +137,7 @@ export default async function GreenPassportPage() {
             <div>
               <h3 className="text-base font-semibold text-foreground">Gadgets stuck at home</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                Old phones, cables and chargers sit unused or end up with unsafe informal handlers. Students bring them to school, and Reverta coordinates a safe handover to verified downstream partners.
+                Old phones, cables and chargers sit unused or end up with unsafe informal handlers. Students bring them to school, and nGreenTech coordinates a safe handover to verified downstream partners.
               </p>
             </div>
             <div>
@@ -296,7 +296,7 @@ export default async function GreenPassportPage() {
           {(
             [
               ["For schools", "Free to join, with field trips your students earn themselves", ["Free to join, with free monthly pickups", "Field trips for students in Grades 4 to 9", "A dashboard for credits, trips, payments and certificates", "Bronze, Silver and Gold recognition"]],
-              ["For host institutions", "A few visits a term, on dates you choose", ["Show curious students what your work involves", "Paid for every student who attends", "You publish your own available dates", "Reverta handles schools, bookings and payments"]],
+              ["For host institutions", "A few visits a term, on dates you choose", ["Show curious students what your work involves", "Paid for every student who attends", "You publish your own available dates", "nGreenTech handles schools, bookings and payments"]],
             ] as const
           ).map(([title, sub, items], i) => (
             <div key={title} className={i ? "md:pl-12 pt-10 md:pt-0 mt-10 md:mt-0 border-t md:border-t-0 border-border/70" : "md:pr-12"}>

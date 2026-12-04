@@ -108,7 +108,7 @@ export function HostRequests() {
   }
   return (
     <div>
-      <PageHeader title="Visit requests" sub="Schools request one of your open dates. Accept to confirm the date; the school then completes payment with Reverta. Requests expire if they are not answered within a few days." />
+      <PageHeader title="Visit requests" sub="Schools request one of your open dates. Accept to confirm the date; the school then completes payment with nGreenTech. Requests expire if they are not answered within a few days." />
       <Card pad={false}>
         {!data ? <Loading /> : (
           <Table
@@ -176,7 +176,7 @@ export function HostVisits() {
   }
   return (
     <div>
-      <PageHeader title="Visits" sub="Confirmed visits show the school's coordinator. After each visit, mark it completed with the attendance so Reverta can pay you." />
+      <PageHeader title="Visits" sub="Confirmed visits show the school's coordinator. After each visit, mark it completed with the attendance so nGreenTech can pay you." />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "upcoming", label: "Upcoming", count: groups.upcoming.length }, { value: "completed", label: "Completed", count: groups.completed.length }, { value: "other", label: "Declined or cancelled" }]} />
       <Card pad={false}>
         {!data ? <Loading /> : (
@@ -382,7 +382,7 @@ export function HostListingPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <StatCard label="Category" value={<span className="text-base">{l.categoryName}</span>} sub={l.subcategory} />
         <StatCard label="Listing status" value={<StatusBadge status={l.status} />} sub={`${tripTypeLabel(l.tripType)} host`} />
-        <StatCard icon={IndianRupee} label="Your price per student" value={inr(l.yourPricePerStudent)} sub="Paid by Reverta per student who attends" />
+        <StatCard icon={IndianRupee} label="Your price per student" value={inr(l.yourPricePerStudent)} sub="Paid by nGreenTech per student who attends" />
         <StatCard icon={Users} label="Group size" value={`${l.minGroup} to ${l.maxGroup}`} />
       </div>
       <h2 className="text-xl font-bold text-foreground">{l.title}</h2>
@@ -393,7 +393,7 @@ export function HostListingPage() {
         <Card title="Private details" sub="Shared with a school only after its booking is confirmed.">
           <KV rows={[["Name", user.orgName], ["Address", l.address]]} />
           <div className="mt-4"><MapEmbed lat={l.lat} lng={l.lng} address={l.address} height={200} /></div>
-          <Muted className="mt-4">To change your category, type or price, please contact Reverta.</Muted>
+          <Muted className="mt-4">To change your category, type or price, please contact nGreenTech.</Muted>
         </Card>
       </div>
     </div>
@@ -407,7 +407,7 @@ export function HostPayouts() {
   const paid = rows.filter((v) => v.payoutStatus === "paid").reduce((a, v) => a + v.payoutAmount, 0)
   return (
     <div>
-      <PageHeader title="Payments" sub="Reverta pays your price for every student who attends, after each visit is marked completed." />
+      <PageHeader title="Payments" sub="nGreenTech pays your price for every student who attends, after each visit is marked completed." />
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
         <StatCard emphasis icon={IndianRupee} label="Due to you" value={inr(due)} />
         <StatCard icon={CheckCircle2} label="Received" value={inr(paid)} />

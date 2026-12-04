@@ -1,5 +1,6 @@
 "use client"
 import * as React from "react"
+import { clearSessionHint } from "@/lib/gp/session-hint"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import * as Popover from "@radix-ui/react-popover"
@@ -66,7 +67,7 @@ const NAV: Record<OrgType, NavItem[]> = {
   ],
 }
 
-const AREA: Record<OrgType, string> = { school: "School dashboard", host: "Host dashboard", reverta: "Reverta admin" }
+const AREA: Record<OrgType, string> = { school: "School dashboard", host: "Host dashboard", reverta: "Admin dashboard" }
 
 function Notifications() {
   const router = useRouter()
@@ -115,11 +116,15 @@ function SideNav({ user, onNavigate }: { user: SessionUser; onNavigate?: () => v
       <Link href="/" className="flex items-center px-2 pt-1 pb-4" onClick={onNavigate}>
         <img src="/images/logo/Ngreen-logo.png" alt="nGreenTech" className="h-10 w-auto object-contain" />
       </Link>
-      <div className="px-3 pb-4 mb-3 border-b border-border/70">
-        <div className="text-xs font-medium text-primary">Green Passport</div>
-        <div className="text-sm font-semibold text-foreground mt-1 leading-snug">{user.orgName}</div>
-        <div className="text-xs text-muted-foreground mt-0.5">{AREA[user.orgType]}</div>
-      </div>
+      {user.orgType === "reverta" ? (
+        <div className="mx-3 mb-3 border-b border-border/70" />
+      ) : (
+        <div className="px-3 pb-4 mb-3 border-b border-border/70">
+          <div className="text-xs font-medium text-primary">Green Passport</div>
+          <div className="text-sm font-semibold text-foreground mt-1 leading-snug">{user.orgName}</div>
+          <div className="text-xs text-muted-foreground mt-0.5">{AREA[user.orgType]}</div>
+        </div>
+      )}
       <div className="space-y-0.5">
         {items.map((i) => {
           const active = i.href === root ? path === root : path === i.href || path.startsWith(i.href + "/")
@@ -165,6 +170,7 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
     .toUpperCase()
   const logout = async () => {
     await post("/auth/logout").catch(() => {})
+    clearSessionHint()
     router.replace("/green-passport/login")
     router.refresh()
   }

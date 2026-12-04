@@ -97,7 +97,7 @@ export function RevertaOverview() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard icon={IndianRupee} label="Fees collected" value={inr(d.collected)} />
           <StatCard icon={Building2} label="Host cost" value={inr(d.hostCost)} sub={`${inr(d.payoutDue)} payouts due`} />
-          <StatCard icon={Coins} label="Reverta share (internal)" value={inr(d.revertaShare)} />
+          <StatCard icon={Coins} label="Net margin (internal)" value={inr(d.revertaShare)} />
           <StatCard icon={Map} label="Trips in progress" value={(bc.requested ?? 0) + (bc.awaiting_payment ?? 0) + (bc.confirmed ?? 0)} sub={`${bc.requested ?? 0} awaiting host · ${bc.awaiting_payment ?? 0} awaiting payment`} />
         </div>
       )}
@@ -271,7 +271,7 @@ export function RevertaRegistration({ id }: { id: string }) {
             <Field label="Host type" hint={`Regular hosts need ${settings?.thresholds.regular ?? 300} credits per trip; high-demand hosts need ${settings?.thresholds.high ?? 500}. Any category can be either.`}>
               <Select value={opts.tripType} onChange={(e) => setOpts({ ...opts, tripType: e.target.value })} options={[{ value: "regular", label: "Regular" }, { value: "high", label: "High-demand" }]} />
             </Field>
-            <Field label="Host price per student (₹)" hint="What Reverta pays the host per student.">
+            <Field label="Host price per student (₹)" hint="What nGreenTech pays the host per student.">
               <TextInput type="number" value={opts.hostPrice} onChange={(e) => setOpts({ ...opts, hostPrice: e.target.value })} />
             </Field>
             <Notice>Internal: schools will see <b>{inr(Number(opts.hostPrice || 0) * mult)}</b> per student (host price × {mult}).</Notice>
@@ -461,7 +461,7 @@ export function RevertaListing({ id }: { id: string }) {
                   const cat = HOST_CATEGORIES.find((c) => c.key === (v.category ?? l.category))
                   return (
                     <div className="p-4 rounded-xl bg-muted/40 border border-border/70 space-y-4">
-                      <div className="text-xs font-semibold text-primary uppercase tracking-wider">Managed by Reverta</div>
+                      <div className="text-xs font-semibold text-primary uppercase tracking-wider">Managed by nGreenTech</div>
                       <Grid>
                         <Field label="Host type" hint="High-demand hosts need more credits per trip."><Select value={v.tripType ?? l.tripType} onChange={(e) => set("tripType", e.target.value)} options={[{ value: "regular", label: "Regular" }, { value: "high", label: "High-demand" }]} /></Field>
                         <Field label="Host price per student (₹)" hint={`Schools see ${inr(Number(v.hostPrice ?? l.hostPrice) * mult)}`}><TextInput type="number" value={v.hostPrice ?? ""} onChange={(e) => set("hostPrice", e.target.value)} /></Field>
@@ -716,13 +716,13 @@ export function RevertaFinance() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <StatCard icon={IndianRupee} label="Collected from schools" value={inr(collected)} />
         <StatCard icon={Building2} label="Host cost" value={inr(cost)} />
-        <StatCard emphasis icon={Coins} label="Reverta share" value={inr(collected - cost)} />
+        <StatCard emphasis icon={Coins} label="Net margin" value={inr(collected - cost)} />
         <StatCard icon={IndianRupee} label="Payouts due" value={inr(data.payoutsDue.reduce((a, b) => a + b.hostPayout, 0))} sub={`${data.payoutsDue.length} visits`} />
       </div>
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "payouts", label: "Host payouts due", count: data.payoutsDue.length }, { value: "payments", label: "All payments", count: data.payments.length }, { value: "refunds", label: "Refunds", count: pendingRefunds.length }]} />
       <Card pad={false}>
         {tab === "payouts" && <Table rows={data.payoutsDue} empty="No payouts due." columns={[{ label: "Visit", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{fmtDay(b.date)}</Muted></>) }, { label: "Host", render: (b) => b.hostName }, { label: "Attended", align: "center", render: (b) => b.attended }, { label: "Rate", align: "right", render: (b) => inr(b.hostPrice) }, { label: "Payout", align: "right", render: (b) => <b>{inr(b.hostPayout)}</b> }, { label: "", align: "right", render: (b) => <Btn size="sm" onClick={() => setSel(b)}>Mark paid</Btn> }]} />}
-        {tab === "payments" && <Table rows={data.payments} columns={[{ label: "Trip", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{b.razorpayPaymentId}</Muted></>) }, { label: "School", render: (b) => b.schoolName }, { label: "Paid on", render: (b) => fmtDate(b.paidAt) }, { label: "Amount", align: "right", render: (b) => inr(b.paidAmount) }, { label: "Host payout", align: "right", render: (b) => inr(b.hostPayout) }, { label: "Reverta", align: "right", render: (b) => inr(b.revertaShare) }, { label: "Status", render: (b) => <StatusBadge status={b.status} /> }, { label: "Payout", render: (b) => <StatusBadge status={b.payoutStatus} /> }]} />}
+        {tab === "payments" && <Table rows={data.payments} columns={[{ label: "Trip", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{b.razorpayPaymentId}</Muted></>) }, { label: "School", render: (b) => b.schoolName }, { label: "Paid on", render: (b) => fmtDate(b.paidAt) }, { label: "Amount", align: "right", render: (b) => inr(b.paidAmount) }, { label: "Host payout", align: "right", render: (b) => inr(b.hostPayout) }, { label: "nGreenTech", align: "right", render: (b) => inr(b.revertaShare) }, { label: "Status", render: (b) => <StatusBadge status={b.status} /> }, { label: "Payout", render: (b) => <StatusBadge status={b.payoutStatus} /> }]} />}
         {tab === "refunds" && (
           <Table
             rows={data.refunds}
@@ -790,7 +790,7 @@ export function RevertaSettings() {
   }
   return (
     <div className="space-y-6">
-      <PageHeader title="Programme settings" sub={isSuper ? "Changes apply immediately across Green Passport." : "Only the Reverta Super Admin can change settings."} action={isSuper && edit && <Btn onClick={save}>Save changes</Btn>} />
+      <PageHeader title="Programme settings" sub={isSuper ? "Changes apply immediately across Green Passport." : "Only the Super Admin can change settings."} action={isSuper && edit && <Btn onClick={save}>Save changes</Btn>} />
       <ErrorNote>{err}</ErrorNote>
       <div className="grid lg:grid-cols-2 gap-6 items-start">
         <Card title="Credits and trips">

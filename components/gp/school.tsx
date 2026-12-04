@@ -151,7 +151,7 @@ export function SchoolOverview() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
           <StatCard label="E-waste collected" value={`${num(data.kg)} kg`} sub="Across all monthly pickups" />
           <StatCard label="Trips completed" value={num(data.counts.completed ?? 0)} sub={`${num(data.studentsTravelled)} students travelled`} />
-          <StatCard label="Next pickup" value={<span className="text-xl">{data.nextPickup ? fmtDay(data.nextPickup.scheduledDate) : "Not scheduled"}</span>} sub="Reverta schedules one every month" />
+          <StatCard label="Next pickup" value={<span className="text-xl">{data.nextPickup ? fmtDay(data.nextPickup.scheduledDate) : "Not scheduled"}</span>} sub="nGreenTech schedules one every month" />
         </div>
       </div>
 
@@ -465,7 +465,7 @@ export function SchoolTrip({ id }: { id: string }) {
         amount: o.amount * 100,
         currency: "INR",
         order_id: o.orderId,
-        name: "Reverta · Green Passport",
+        name: "nGreenTech · Green Passport",
         description: `Trip ${o.code}`,
         prefill: { name: o.schoolName, email: o.email, contact: o.phone },
         theme: { color: "#059669" },
@@ -657,7 +657,7 @@ export function SchoolPrint({ id, kind }: { id: string; kind: "certificate" | "r
             <Notice>The certificate is available after the visit is completed.</Notice>
           ) : (
             <div className="border-[6px] border-double border-primary rounded-xl p-8 sm:p-12 text-center">
-              <img src="/logos/reverta_fullLogoBlack.png" alt="Reverta" className="h-10 mx-auto" />
+              <img src="/images/logo/Ngreen-logo.png" alt="nGreenTech" className="h-10 mx-auto" />
               <div className="text-xs font-semibold text-primary uppercase tracking-[0.2em] mt-6">Green Passport</div>
               <h1 className="text-3xl sm:text-4xl font-bold text-foreground mt-3">Certificate of Participation</h1>
               <p className="mt-6 text-muted-foreground">This certifies that</p>
@@ -667,7 +667,7 @@ export function SchoolPrint({ id, kind }: { id: string; kind: "certificate" | "r
                 <br />
                 earned through responsible e-waste collection.
               </p>
-              <p className="mt-10 text-xs text-muted-foreground">Reverta Sustainable Solutions Pvt Ltd · {t.code}</p>
+              <p className="mt-10 text-xs text-muted-foreground">nGreenTech · {t.code}</p>
             </div>
           )
         ) : !t.paidAt ? (
@@ -675,13 +675,13 @@ export function SchoolPrint({ id, kind }: { id: string; kind: "certificate" | "r
         ) : (
           <div>
             <div className="flex items-start justify-between gap-4">
-              <img src="/logos/reverta_fullLogoBlack.png" alt="Reverta" className="h-10" />
+              <img src="/images/logo/Ngreen-logo.png" alt="nGreenTech" className="h-10" />
               <div className="text-right">
                 <h1 className="text-xl font-bold">Payment receipt</h1>
                 <Muted>{t.code}</Muted>
               </div>
             </div>
-            <p className="mt-8 text-sm"><b>Reverta Sustainable Solutions Pvt Ltd</b><br />info@ngreentech.org</p>
+            <p className="mt-8 text-sm"><b>nGreenTech</b><br />info@ngreentech.org</p>
             <p className="mt-4 text-sm"><b>Received from:</b> {user.orgName}</p>
             <table className="w-full text-sm mt-6 border-collapse">
               <thead><tr className="border-b border-border text-left text-xs uppercase text-muted-foreground"><th className="py-2">Description</th><th className="py-2 text-right">Qty</th><th className="py-2 text-right">Rate</th><th className="py-2 text-right">Amount</th></tr></thead>
@@ -707,7 +707,7 @@ export function SchoolPickups() {
   const [slip, setSlip] = React.useState<PickupRow | null>(null)
   return (
     <div>
-      <PageHeader title="E-waste pickups" sub="Reverta collects from your school every month. One nGreen Credit for every kilogram of total weight." />
+      <PageHeader title="E-waste pickups" sub="nGreenTech collects from your school every month. One nGreen Credit for every kilogram of total weight." />
       <Card pad={false}>
         {!data ? <Loading /> : (
           <Table
@@ -739,7 +739,7 @@ export function SchoolPickups() {
   )
 }
 
-const LEDGER: Record<string, string> = { pickup: "E-waste pickup", trip: "Trip booked", refund: "Trip cancelled, credits returned", adjustment: "Adjustment by Reverta" }
+const LEDGER: Record<string, string> = { pickup: "E-waste pickup", trip: "Trip booked", refund: "Trip cancelled, credits returned", adjustment: "Adjustment by nGreenTech" }
 
 export function SchoolCredits() {
   const { data: s } = useApi<Summary>("/school/summary")

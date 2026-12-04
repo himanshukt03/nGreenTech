@@ -1,5 +1,6 @@
 "use client"
 // Browser-side helpers for Green Passport: API calls, data hooks, formatters, image compression.
+import { clearSessionHint } from "./session-hint"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 export class ApiError extends Error {
@@ -24,6 +25,7 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
   try {
     data = await res.json()
   } catch {}
+  if (res.status === 401 && typeof window !== "undefined") clearSessionHint()
   if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/auth/") && !path.startsWith("/public/") && !path.startsWith("/onboarding/")) {
     window.location.href = `/green-passport/login?next=${encodeURIComponent(window.location.pathname)}`
   }

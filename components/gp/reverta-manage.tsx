@@ -1,5 +1,5 @@
 "use client"
-// Reverta admin: forms and dialogs to create, edit and manage schools, hosts, availability, users and trips.
+// nGreenTech admin: forms and dialogs to create, edit and manage schools, hosts, availability, users and trips.
 import * as React from "react"
 import { useRouter } from "next/navigation"
 import { Pencil, Plus, Trash2 } from "lucide-react"

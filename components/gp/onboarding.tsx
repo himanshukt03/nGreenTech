@@ -101,7 +101,7 @@ export function OnboardingForm({ token }: { token: string }) {
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
           {reg.status === "approved"
             ? "Your Green Passport account is active. Please check your email for the link to set your password."
-            : "We have received your detailed form. The Reverta team will review it and send your Super Admin a link to set up the dashboard."}
+            : "We have received your detailed form. The nGreenTech team will review it and send your Super Admin a link to set up the dashboard."}
         </p>
       </div>
     )
@@ -118,11 +118,11 @@ export function OnboardingForm({ token }: { token: string }) {
         </div>
         <h1 className="text-3xl font-bold text-foreground tracking-tight">Detailed form</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {reg.basic.orgName} · Fields marked <span className="text-destructive">*</span> are required. You can come back to this link and update your answers until Reverta approves them.
+          {reg.basic.orgName} · Fields marked <span className="text-destructive">*</span> are required. You can come back to this link and update your answers until nGreenTech approves them.
         </p>
       </div>
       {closed && <Notice tone="warn">This form is closed.</Notice>}
-      {reg.status === "detailed_submitted" && <Notice tone="ok">You have already submitted this form. You can update and resubmit it until Reverta approves it.</Notice>}
+      {reg.status === "detailed_submitted" && <Notice tone="ok">You have already submitted this form. You can update and resubmit it until nGreenTech approves it.</Notice>}
 
       {isHost ? (
         <>
@@ -200,7 +200,7 @@ export function OnboardingForm({ token }: { token: string }) {
             </Grid>
           </Section>
 
-          <Section icon={IndianRupee} title="Payment details" hint="Reverta pays you this amount for every student who attends, after each visit.">
+          <Section icon={IndianRupee} title="Payment details" hint="nGreenTech pays you this amount for every student who attends, after each visit.">
             <Grid>
               <Field label="Your price per student (₹)" required><TextInput type="number" min={1} value={d.expectedPrice ?? ""} onChange={set("expectedPrice")} required /></Field>
               <Field label="GSTIN"><TextInput value={d.gstin ?? ""} onChange={set("gstin")} /></Field>
