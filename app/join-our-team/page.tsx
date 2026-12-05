@@ -16,6 +16,7 @@ const JoinOurTeamPage = () => {
         title="Join our volunteer team"
         description="Be part of the change. Share your details so we can welcome you into the nGreenTech community and plug you into squads that match your strengths."
         image="/images/hero/ngreenarmy.jpeg"
+        imagePosition="center 46%"
       />
       <section className="bg-gray-light/60 py-14 md:py-20">
         <div className="container max-w-4xl">

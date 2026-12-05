@@ -11,6 +11,8 @@ type PageHeroProps = {
   description: string;
   /** Optional background photo, shown softly behind the text. */
   image?: string;
+  /** CSS object-position for the photo, to keep faces in view (vertical focus by default). */
+  imagePosition?: string;
   actions?: Action[];
 };
 
@@ -22,13 +24,14 @@ const PageHero = ({
   title,
   description,
   image,
+  imagePosition = "center 28%",
   actions = [],
 }: PageHeroProps) => {
   return (
     <section className="relative overflow-hidden bg-[#1D2430] pb-14 pt-32 text-white md:pb-20 md:pt-40">
       {image && (
         <div
-          className="absolute inset-y-0 right-0 w-full md:w-[72%]"
+          className="absolute inset-y-0 right-0 w-full md:w-[70%]"
           aria-hidden="true"
         >
           <Image
@@ -37,14 +40,15 @@ const PageHero = ({
             fill
             priority
             sizes="(min-width: 768px) 62vw, 100vw"
-            className="object-cover object-[center_28%]"
+            className="object-cover"
+            style={{ objectPosition: imagePosition }}
           />
           {/* Eased fade: solid behind the text, dissolving gradually into the photo with no visible edge */}
           <div
             className="absolute inset-0 hidden md:block"
             style={{
               background:
-                "linear-gradient(to right, rgb(29,36,48) 0%, rgba(29,36,48,.96) 8%, rgba(29,36,48,.88) 18%, rgba(29,36,48,.75) 30%, rgba(29,36,48,.58) 42%, rgba(29,36,48,.4) 54%, rgba(29,36,48,.24) 66%, rgba(29,36,48,.11) 80%, rgba(29,36,48,.03) 92%, rgba(29,36,48,0) 100%)",
+                "linear-gradient(to right, rgb(29,36,48) 0%, rgba(29,36,48,.95) 10%, rgba(29,36,48,.84) 22%, rgba(29,36,48,.68) 34%, rgba(29,36,48,.5) 46%, rgba(29,36,48,.33) 58%, rgba(29,36,48,.19) 70%, rgba(29,36,48,.08) 82%, rgba(29,36,48,.02) 92%, rgba(29,36,48,0) 100%)",
             }}
           />
           {/* On small screens the text spans the full width, so keep the photo subtle */}

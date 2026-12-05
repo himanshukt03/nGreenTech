@@ -22,6 +22,7 @@ export default async function NGreenArmyPage() {
         title="nGreenArmy"
         description="Meet the eco-champions driving circular economy programmes across schools, neighbourhoods, and global stages."
         image="/images/hero/ngreenarmy.jpeg"
+        imagePosition="center 46%"
         actions={[{ label: "Join as volunteer", href: "/join-our-team" }]}
       />
       <NGreenArmy leaderboard={leaderboard} />
