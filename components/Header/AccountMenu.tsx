@@ -1,6 +1,7 @@
 "use client";
-import { ChevronDown, KeyRound, LayoutDashboard, LogOut } from "lucide-react";
+import { KeyRound, LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { clearSessionHint, markAnonymous, setSessionHint, shouldCheckSession } from "@/lib/gp/session-hint";
 
@@ -14,7 +15,8 @@ const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join("") || "U";
 
-// One lookup shared by every instance of the menu (desktop, mobile top card, mobile sign-in link).
+// One in-flight lookup shared by every instance of the menu (desktop, mobile top card, mobile sign-in link). Results are never kept,
+// so signing in or out is picked up the next time the header appears or the page changes.
 let lookup: Promise<Me | null> | null = null;
 const whoAmI = () => {
   if (!lookup) {
@@ -30,7 +32,10 @@ const whoAmI = () => {
         }
         return null;
       })
-      .catch(() => null);
+      .catch(() => null)
+      .finally(() => {
+        lookup = null;
+      });
   }
   return lookup;
 };
@@ -44,9 +49,12 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
+  // Re-check on every page change, so coming back from the dashboard shows the profile straight away without a reload.
   useEffect(() => {
     if (!shouldCheckSession()) {
+      setMe(null);
       setReady(true);
       return;
     }
@@ -60,7 +68,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
     return () => {
       live = false;
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -77,7 +85,6 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
   const signOut = async () => {
     await fetch("/api/gp/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
     clearSessionHint();
-    lookup = null;
     window.location.href = "/";
   };
 
@@ -87,7 +94,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
 
   if (!me) {
     // Reserve the space while checking so the header does not jump.
-    if (!ready && !mobile) return <span className="hidden h-9 w-20 xl:block" aria-hidden="true" />;
+    if (!ready && !mobile) return <span className="hidden h-10 w-16 xl:block" aria-hidden="true" />;
     return (
       <Link
         href="/green-passport/login"
@@ -103,13 +110,12 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
   }
 
   const dash = `/green-passport/${me.orgType}`;
-  const first = me.name.split(" ")[0];
 
   if (mobile) {
     return (
       <div className="rounded-2xl bg-primary/[0.07] p-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary">
             {initials(me.name)}
           </span>
           <div className="min-w-0 flex-1">
@@ -141,13 +147,11 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 text-sm font-medium text-dark/80 transition-colors hover:bg-primary/5"
+        aria-label={`Account menu for ${me.name}`}
+        title={me.name}
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary outline-none ring-1 ring-primary/15 transition hover:bg-primary/15 focus-visible:ring-2 focus-visible:ring-primary/50"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white">
-          {initials(me.name)}
-        </span>
-        <span className="max-w-[110px] truncate">{first}</span>
-        <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        {initials(me.name)}
       </button>
       {open && (
         <div role="menu" className="absolute right-0 top-[calc(100%+8px)] z-50 w-64 overflow-hidden rounded-2xl border border-stroke bg-white shadow-xl">

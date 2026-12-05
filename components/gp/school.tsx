@@ -203,45 +203,77 @@ export function SchoolExplore() {
   const { data, error } = useApi<{ available: number; listings: ListingSummary[] }>(`/school/listings?${qs}`)
   const cat = cats?.find((c) => c.key === category)
   const total = cats?.reduce((a, c) => a + c.hosts, 0)
+  const live = cats?.filter((c) => c.hosts > 0) ?? []
+  const soon = cats?.filter((c) => c.hosts === 0) ?? []
   return (
     <div>
       <PageHeader
         title="Explore trips"
         sub="Browse every category. Hosts your credits cover are unveiled. Names and addresses are shared once a booking is confirmed."
-        action={data && <Badge tone="green" className="text-sm px-3 py-1">{num(data.available)} credits available</Badge>}
+        action={
+          data && (
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">
+              <Coins className="w-4 h-4" />
+              {num(data.available)} credits available
+            </div>
+          )
+        }
       />
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 mb-4">
-        <CategoryTile active={!category} title="All categories" sub={`${total ?? "…"} hosts`} onClick={() => { setCategory(""); setSub("") }} />
-        {cats?.map((c) => (
-          <CategoryTile
-            key={c.key}
-            active={category === c.key}
-            title={c.name}
-            sub={c.hosts ? `${c.hosts} host${c.hosts === 1 ? "" : "s"}` : "Coming soon"}
-            badge={c.hosts ? (c.unveiled === c.hosts ? "All unveiled" : c.unveiled ? `${c.unveiled} unveiled` : "Locked") : undefined}
-            badgeOpen={c.unveiled > 0}
-            onClick={() => { setCategory(c.key); setSub("") }}
-          />
+
+      {/* Categories: one tidy row of pills instead of a wall of tiles */}
+      <div className="flex flex-wrap gap-2">
+        <CategoryPill active={!category} label="All" count={total} onClick={() => { setCategory(""); setSub("") }} />
+        {live.map((c) => (
+          <CategoryPill key={c.key} active={category === c.key} label={c.name} count={c.hosts} dot={c.unveiled > 0} onClick={() => { setCategory(c.key); setSub("") }} />
         ))}
       </div>
-      {cat && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          {[{ name: "", hosts: cat.hosts, unveiled: cat.unveiled }, ...cat.subs].map((s) => (
+      {soon.length > 0 && (
+        <details className="group mt-3 text-sm">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-muted-foreground hover:text-foreground">
+            <span className="transition-transform group-open:rotate-90">›</span>
+            {soon.length} more categories coming soon
+          </summary>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {soon.map((c) => (
+              <span key={c.key} className="rounded-full border border-dashed border-border px-3 py-1 text-xs text-muted-foreground">{c.name}</span>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {cat && cat.subs.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
+          <span className="mr-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">Type</span>
+          {[{ name: "", hosts: cat.hosts }, ...cat.subs].map((s) => (
             <button
               key={s.name || "all"}
               onClick={() => setSub(s.name)}
-              className={cn("px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors", sub === s.name ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border/80 text-foreground hover:border-primary/40")}
+              className={cn("rounded-full px-3 py-1 text-xs font-medium transition-colors", sub === s.name ? "bg-foreground text-background" : "bg-muted text-foreground hover:bg-muted/70")}
             >
-              {s.name || `All ${cat.name.toLowerCase()}`}
-              <span className="opacity-70 ml-1">({s.unveiled}/{s.hosts})</span>
+              {s.name || "All"} <span className="opacity-60">{s.hosts}</span>
             </button>
           ))}
         </div>
       )}
-      <label className="inline-flex items-center gap-2 text-sm mb-5 cursor-pointer">
-        <input type="checkbox" className="accent-[var(--primary)]" checked={onlyOpen} onChange={(e) => setOnlyOpen(e.target.checked)} />
-        Show only hosts unveiled for my school
-      </label>
+
+      <div className="mt-6 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="text-sm text-muted-foreground">
+          {data ? <><b className="text-foreground">{data.listings.length}</b> {data.listings.length === 1 ? "trip" : "trips"}{cat ? <> in {cat.name}</> : null}</> : "Loading…"}
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={onlyOpen}
+          onClick={() => setOnlyOpen((v) => !v)}
+          className="inline-flex items-center gap-2.5 text-sm text-foreground"
+        >
+          <span className={cn("relative h-5 w-9 rounded-full transition-colors", onlyOpen ? "bg-primary" : "bg-border")}>
+            <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all", onlyOpen ? "left-[18px]" : "left-0.5")} />
+          </span>
+          Only hosts unveiled for my school
+        </button>
+      </div>
+
       <ErrorNote>{error}</ErrorNote>
       {!data ? (
         <Loading />
@@ -260,15 +292,21 @@ export function SchoolExplore() {
   )
 }
 
-function CategoryTile({ active, title, sub, badge, badgeOpen, onClick }: { active: boolean; title: string; sub: string; badge?: string; badgeOpen?: boolean; onClick: () => void }) {
+function CategoryPill({ active, label, count, dot, onClick }: { active: boolean; label: string; count?: number; dot?: boolean; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className={cn("text-left p-3.5 rounded-xl border bg-card transition-all flex flex-col gap-1", active ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border/80 hover:border-primary/40 hover:shadow-xs")}
+      aria-pressed={active}
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+        active ? "border-primary bg-primary text-primary-foreground shadow-sm" : "border-border/80 bg-card text-foreground hover:border-primary/50 hover:bg-primary/5",
+      )}
     >
-      <span className="text-sm font-semibold text-foreground leading-snug">{title}</span>
-      <span className="text-xs text-muted-foreground">{sub}</span>
-      {badge && <span className={cn("self-start mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full", badgeOpen ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground")}>{badge}</span>}
+      {label}
+      {count !== undefined && (
+        <span className={cn("rounded-full px-1.5 text-xs tabular-nums", active ? "bg-white/20" : "bg-muted text-muted-foreground")}>{count}</span>
+      )}
+      {dot && <span className={cn("h-1.5 w-1.5 rounded-full", active ? "bg-white" : "bg-primary")} title="Some hosts unveiled for your school" />}
     </button>
   )
 }

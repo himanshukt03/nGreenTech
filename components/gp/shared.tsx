@@ -29,20 +29,22 @@ export type ListingSummary = {
 export function ListingCard({ l, href, showPrice }: { l: ListingSummary; href?: string; showPrice?: boolean }) {
   const locked = l.unlocked === false
   const body = (
-    <div className={cn("group h-full bg-card rounded-2xl border border-border/80 overflow-hidden shadow-xs transition-colors", href && !locked && "hover:border-primary/40")}>
+    <div className={cn("group h-full bg-card rounded-2xl border border-border/80 overflow-hidden shadow-xs transition-all", href && !locked && "hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-md")}>
       <div className="relative aspect-[4/3] bg-muted overflow-hidden">
         {l.cover ? (
           <img src={l.cover} alt="" loading="lazy" className={cn("w-full h-full object-cover", locked && "blur-md scale-110 grayscale-[30%]")} />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 via-muted to-primary/5 text-primary/40">
             <ImagePlus className="w-7 h-7" />
           </div>
         )}
         <span className={cn("absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold", l.tripType === "high" ? "bg-foreground text-background" : "bg-card/95 text-foreground")}>{tripTypeLabel(l.tripType)}</span>
         {locked && (
-          <div className="absolute inset-0 bg-foreground/35 flex flex-col items-center justify-center gap-2 text-white text-center p-4">
-            <Lock className="w-6 h-6" />
-            <span className="px-3 py-1 rounded-full bg-card text-foreground text-xs font-semibold">{l.shortfall} more credits to unveil</span>
+          <div className="absolute inset-0 bg-foreground/45 flex flex-col items-center justify-center gap-3 text-center p-4">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-card/95 text-foreground shadow-md">
+              <Lock className="w-5 h-5" />
+            </span>
+            <span className="px-3 py-1 rounded-full bg-card text-foreground text-xs font-semibold shadow-sm">{l.shortfall} more credits to unveil</span>
           </div>
         )}
       </div>
