@@ -13,9 +13,29 @@ type Slide = {
   title: string;
   description: string;
   image: string;
+  /** CSS object-position, to keep the important part of the photo in view when the banner crops it. */
+  position?: string;
+  /** Skip the slow zoom, which would magnify (and soften) a photo that is already small. */
+  still?: boolean;
+  /** Optional slide-specific buttons; the first is the filled one. Defaults to Join the movement / Explore our story. */
+  actions?: { label: string; href: string }[];
 };
 
 const slides: Slide[] = [
+  {
+    id: "green-passport",
+    tag: "New: Green Passport",
+    title: "Turn e-waste into field trips",
+    description:
+      "Students earn nGreen Credits for every kilogram of e-waste they collect, then unlock visits to real workplaces. Registrations are open for schools and host institutions.",
+    image: "/images/hero/green-passport.webp",
+    position: "50% 36%",
+    still: true,
+    actions: [
+      { label: "Register now", href: "/green-passport#register" },
+      { label: "How it works", href: "/green-passport#how" },
+    ],
+  },
   {
     id: "sdg-4",
     tag: "SDG 4",
@@ -128,8 +148,9 @@ const Hero = () => {
               fill
               priority={index === 0}
               sizes="100vw"
-              className={`duration-[8000ms] object-cover transition-transform ease-out ${
-                index === active ? "scale-105" : "scale-100"
+              style={slide.position ? { objectPosition: slide.position } : undefined}
+              className={`object-cover ${slide.still ? "" : "[transition-duration:8000ms] transition-transform ease-out"} ${
+                index === active && !slide.still ? "scale-105" : "scale-100"
               }`}
             />
           </div>
@@ -165,19 +186,19 @@ const Hero = () => {
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <Link
-                    href="/join-us"
+                    href={slide.actions?.[0]?.href ?? "/join-us"}
                     tabIndex={isActive ? 0 : -1}
                     className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 text-[13px] font-semibold text-white shadow-btn transition hover:bg-primary/90 sm:h-11 sm:gap-2 sm:px-6 sm:text-sm"
                   >
-                    Join the movement
+                    {slide.actions?.[0]?.label ?? "Join the movement"}
                     <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/about"
+                    href={slide.actions?.[1]?.href ?? "/about"}
                     tabIndex={isActive ? 0 : -1}
                     className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-white/50 bg-white/5 px-3 text-[13px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/10 sm:h-11 sm:px-6 sm:text-sm"
                   >
-                    Explore our story
+                    {slide.actions?.[1]?.label ?? "Explore our story"}
                   </Link>
                 </div>
               </div>

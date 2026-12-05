@@ -101,7 +101,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Ngreentech" />
       </head>
 
-      <body className={`bg-[#F9FCFA] text-dark ${inter.className}`}>
+      <body className={`bg-[#F9FCFA] text-dark ${inter.className}`} suppressHydrationWarning>
         <Providers>
           <SiteChrome>{children}</SiteChrome>
         </Providers>
