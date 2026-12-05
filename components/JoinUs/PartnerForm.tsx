@@ -4,7 +4,8 @@
 import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 
-import { buildWeb3FormPayload, WEB3FORMS_ENDPOINT } from "@/lib/utils";
+import Honeypot from "@/components/Common/Honeypot";
+import { buildWeb3FormPayload, looksLikeBot, WEB3FORMS_ENDPOINT } from "@/lib/utils";
 
 type PartnerFormVariant = "institution" | "organization" | "government";
 
@@ -31,6 +32,14 @@ const useWeb3FormSubmit = (
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    if (looksLikeBot(formData)) {
+      // Pretend it worked so bots learn nothing, but send nothing.
+      toast.success(successMessage, { duration: 7000 });
+      form.reset();
+      setIsSubmitting(false);
+      return;
+    }
+    formData.delete("website");
     formData.set("formType", formType);
     const payload = buildWeb3FormPayload(formData, { formType, subject });
 
@@ -91,6 +100,7 @@ const EducationalInstitutionForm = () => {
       className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
     >
       <input type="hidden" name="formType" value="institution-collaboration" />
+      <Honeypot />
 
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -462,6 +472,7 @@ const OrganizationCollaborationForm = () => {
       className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
     >
       <input type="hidden" name="formType" value="organization-collaboration" />
+      <Honeypot />
 
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -1021,6 +1032,7 @@ const GovernmentCollaborationForm = () => {
       className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
     >
       <input type="hidden" name="formType" value="government-collaboration" />
+      <Honeypot />
 
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">

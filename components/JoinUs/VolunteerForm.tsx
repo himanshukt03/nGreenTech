@@ -4,7 +4,8 @@
 import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 
-import { buildWeb3FormPayload, WEB3FORMS_ENDPOINT } from "@/lib/utils";
+import Honeypot from "@/components/Common/Honeypot";
+import { buildWeb3FormPayload, looksLikeBot, WEB3FORMS_ENDPOINT } from "@/lib/utils";
 
 const fieldClass =
   "w-full rounded-lg border border-stroke bg-white px-3 py-2 text-sm text-dark outline-none transition placeholder:text-body-color/60 focus:border-primary focus:ring-2 focus:ring-primary/15";
@@ -21,6 +22,14 @@ const VolunteerForm = () => {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+    if (looksLikeBot(formData)) {
+      // Pretend it worked so bots learn nothing, but send nothing.
+      toast.success("Registration submitted successfully!", { duration: 7000 });
+      form.reset();
+      setIsSubmitting(false);
+      return;
+    }
+    formData.delete("website");
     formData.set("formType", "volunteer-registration");
     const payload = buildWeb3FormPayload(formData, {
       formType: "volunteer-registration",
@@ -67,6 +76,7 @@ const VolunteerForm = () => {
         className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
       >
         <input type="hidden" name="formType" value="volunteer-registration" />
+        <Honeypot />
 
         <header className="space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">

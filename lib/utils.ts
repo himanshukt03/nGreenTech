@@ -48,6 +48,12 @@ type BuildWeb3FormPayloadOptions = {
 const DEFAULT_NAME_FIELDS = ["contactFullName", "fullName", "officerName", "signatureName", "confirmationName"];
 const DEFAULT_EMAIL_FIELDS = ["contactEmail", "email", "officerEmail"];
 
+/** True when the hidden honeypot field was filled in, which only automated form fillers do. */
+export function looksLikeBot(formData: FormData): boolean {
+  const trap = formData.get("website");
+  return typeof trap === "string" && trap.trim() !== "";
+}
+
 /**
  * Convert FormData into a payload accepted by Web3Forms
  */

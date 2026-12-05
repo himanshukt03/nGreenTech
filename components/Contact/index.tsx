@@ -1,4 +1,5 @@
 import Eyebrow from "../Common/Eyebrow";
+import ContactForm from "./ContactForm";
 
 const Contact = () => {
   const socialLinks = [
@@ -102,32 +103,36 @@ const Contact = () => {
                 </div>
               ))}
             </dl>
+
+            <div className="mt-8">
+              <h3 className="text-xl font-semibold text-dark">Stay connected</h3>
+              <p className="mt-2 text-base leading-relaxed text-body-color">
+                Follow our journeys, volunteer call-outs and live event highlights
+                across platforms.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-3">
+                {socialLinks.map((social) => (
+                  <li key={social.id}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={social.label}
+                      className="inline-flex items-center gap-2 rounded-full border border-stroke px-4 py-2.5 text-sm font-medium text-dark transition hover:border-primary hover:bg-primary hover:text-white"
+                    >
+                      <span className="[&_svg]:h-5 [&_svg]:w-5">
+                        {social.icon}
+                      </span>
+                      {social.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="lg:pt-8">
-            <h3 className="text-xl font-semibold text-dark">Stay connected</h3>
-            <p className="mt-2 text-base leading-relaxed text-body-color">
-              Follow our journeys, volunteer call-outs and live event highlights
-              across platforms.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-3">
-              {socialLinks.map((social) => (
-                <li key={social.id}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={social.label}
-                    className="inline-flex items-center gap-2 rounded-full border border-stroke px-4 py-2.5 text-sm font-medium text-dark transition hover:border-primary hover:bg-primary hover:text-white"
-                  >
-                    <span className="[&_svg]:h-5 [&_svg]:w-5">
-                      {social.icon}
-                    </span>
-                    {social.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div id="contact-form" className="lg:pt-2">
+            <ContactForm />
           </div>
         </div>
       </div>

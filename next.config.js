@@ -14,6 +14,7 @@ try {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   // The Green Passport API is a separate service (the green-passport-backend project). The browser only ever talks to
   // this origin, so session cookies stay first-party and no CORS is needed; Next forwards /api/gp/* to the API.
   // The template's placeholder sign-in / sign-up pages are replaced by Green Passport.
@@ -49,6 +50,12 @@ const nextConfig = {
             value: "max-age=63072000; includeSubDomains; preload",
           },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // Pages cannot be framed by other sites, forms only post back to us, and plugins/base-tag tricks are off.
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'",
+          },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
