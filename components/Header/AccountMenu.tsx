@@ -3,7 +3,7 @@ import { LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { clearSessionHint, markAnonymous, setSessionHint, shouldCheckSession } from "@/lib/gp/session-hint";
+import { clearSessionHint, hasSessionHint, markAnonymous, setSessionHint, shouldCheckSession } from "@/lib/gp/session-hint";
 
 type Me = { name: string; email: string; orgType: "school" | "host" | "reverta"; orgName: string };
 
@@ -20,7 +20,7 @@ const initials = (name: string) =>
 let lookup: Promise<Me | null> | null = null;
 const whoAmI = () => {
   if (!lookup) {
-    lookup = fetch("/api/gp/auth/me", { credentials: "same-origin", cache: "no-store" })
+    lookup = fetch("/api/gp/auth/me", { credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(7000) })
       .then(async (r) => {
         if (r.ok) {
           setSessionHint();
@@ -46,7 +46,9 @@ const whoAmI = () => {
  */
 const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" | "mobile-top" }) => {
   const [me, setMe] = useState<Me | null>(null);
-  const [ready, setReady] = useState(false);
+  // True only while we are waiting to hear back AND the visitor probably is signed in (the hint cookie exists). Everyone else sees
+  // "Sign in" straight away, with no wait for the server.
+  const [pending, setPending] = useState(false);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -55,14 +57,15 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
   useEffect(() => {
     if (!shouldCheckSession()) {
       setMe(null);
-      setReady(true);
+      setPending(false);
       return;
     }
+    setPending(hasSessionHint());
     let live = true;
     whoAmI().then((u) => {
       if (live) {
         setMe(u);
-        setReady(true);
+        setPending(false);
       }
     });
     return () => {
@@ -93,8 +96,8 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
   if (variant === "mobile" && me) return null;
 
   if (!me) {
-    // Reserve the space while checking so the header does not jump.
-    if (!ready && !mobile) return <span className="hidden h-10 w-16 xl:block" aria-hidden="true" />;
+    // A signed-in visitor: keep a quiet circle in the slot until the profile arrives, rather than flashing "Sign in".
+    if (pending && !mobile) return <span className="hidden h-10 w-10 rounded-full bg-primary/10 xl:block" aria-hidden="true" />;
     return (
       <Link
         href="/green-passport/login"
