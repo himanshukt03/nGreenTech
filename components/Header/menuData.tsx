@@ -40,13 +40,13 @@ const menuData: Menu[] = [
   {
     id: 7,
     title: "Partners",
-    path: "/#partners",
+    path: "/partners",
     newTab: false,
   },
   {
     id: 8,
     title: "Contact",
-    path: "/#contact",
+    path: "/contact",
     newTab: false,
   },
 ];

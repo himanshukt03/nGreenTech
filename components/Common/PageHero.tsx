@@ -28,7 +28,7 @@ const PageHero = ({
     <section className="relative overflow-hidden bg-[#1D2430] pb-14 pt-32 text-white md:pb-20 md:pt-40">
       {image && (
         <div
-          className="absolute inset-y-0 right-0 w-full md:w-[62%]"
+          className="absolute inset-y-0 right-0 w-full md:w-[72%]"
           aria-hidden="true"
         >
           <Image
@@ -39,8 +39,14 @@ const PageHero = ({
             sizes="(min-width: 768px) 62vw, 100vw"
             className="object-cover object-[center_28%]"
           />
-          {/* Fade from the solid green behind the text into the photo */}
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#1D2430] via-[#1D2430]/45 via-25% to-transparent to-65% md:block" />
+          {/* Eased fade: solid behind the text, dissolving gradually into the photo with no visible edge */}
+          <div
+            className="absolute inset-0 hidden md:block"
+            style={{
+              background:
+                "linear-gradient(to right, rgb(29,36,48) 0%, rgba(29,36,48,.96) 8%, rgba(29,36,48,.88) 18%, rgba(29,36,48,.75) 30%, rgba(29,36,48,.58) 42%, rgba(29,36,48,.4) 54%, rgba(29,36,48,.24) 66%, rgba(29,36,48,.11) 80%, rgba(29,36,48,.03) 92%, rgba(29,36,48,0) 100%)",
+            }}
+          />
           {/* On small screens the text spans the full width, so keep the photo subtle */}
           <div className="absolute inset-0 bg-[#1D2430]/70 md:hidden" />
         </div>

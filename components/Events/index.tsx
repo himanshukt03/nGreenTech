@@ -139,7 +139,7 @@ const Events = ({ sheetEvents }: EventsProps) => {
                 View past events
               </a>
               <a
-                href="/#contact"
+                href="/contact"
                 className="inline-flex items-center rounded-full border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5"
               >
                 Co-host with us

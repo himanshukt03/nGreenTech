@@ -16,7 +16,7 @@ const navigation = [
   { label: "Impact", href: "/impact" },
   { label: "Events", href: "/events" },
   { label: "nGreenArmy", href: "/ngreen-army" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const getInvolved = [
