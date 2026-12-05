@@ -212,12 +212,15 @@ export function Field({ label, hint, required, children, className, error }: { l
 const inputCls =
   "w-full min-w-0 rounded-xl border border-input bg-background px-3 text-sm shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:opacity-50 disabled:cursor-not-allowed"
 
+// Sensible default caps (the API enforces its own, stricter limits per field); a field can still pass its own maxLength.
+const INPUT_MAX: Record<string, number> = { email: 160, tel: 20, url: 300, password: 128, number: 12 }
 export const TextInput = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(function TextInput({ className, ...p }, ref) {
-  return <input ref={ref} className={cn(inputCls, "h-10", className)} {...p} />
+  const max = p.maxLength ?? (p.type === "date" || p.type === "time" ? undefined : (INPUT_MAX[p.type ?? "text"] ?? 400))
+  return <input ref={ref} className={cn(inputCls, "h-10", className)} {...p} maxLength={max} />
 })
 
 export function TextArea({ className, rows = 4, ...p }: React.ComponentProps<"textarea">) {
-  return <textarea rows={rows} className={cn(inputCls, "py-2.5 resize-y min-h-20", className)} {...p} />
+  return <textarea rows={rows} className={cn(inputCls, "py-2.5 resize-y min-h-20", className)} {...p} maxLength={p.maxLength ?? 4000} />
 }
 
 export function Select({ options, placeholder, className, ...p }: React.ComponentProps<"select"> & { options: (string | { value: string | number; label: string })[]; placeholder?: string }) {

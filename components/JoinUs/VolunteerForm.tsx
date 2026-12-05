@@ -5,7 +5,7 @@ import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 
 import Honeypot from "@/components/Common/Honeypot";
-import { buildWeb3FormPayload, looksLikeBot, WEB3FORMS_ENDPOINT } from "@/lib/utils";
+import { buildWeb3FormPayload, looksLikeBot, markSubmitted, submittedTooRecently, validateWeb3Submission, WEB3FORMS_ENDPOINT } from "@/lib/utils";
 
 const fieldClass =
   "w-full rounded-lg border border-stroke bg-white px-3 py-2 text-sm text-dark outline-none transition placeholder:text-body-color/60 focus:border-primary focus:ring-2 focus:ring-primary/15";
@@ -29,7 +29,13 @@ const VolunteerForm = () => {
       setIsSubmitting(false);
       return;
     }
-    formData.delete("website");
+    formData.delete("homepage");
+    const problem = validateWeb3Submission(formData) ?? (submittedTooRecently() ? "Please wait a few seconds before sending again." : null);
+    if (problem) {
+      toast.error(problem, { duration: 5000 });
+      setIsSubmitting(false);
+      return;
+    }
     formData.set("formType", "volunteer-registration");
     const payload = buildWeb3FormPayload(formData, {
       formType: "volunteer-registration",
@@ -50,6 +56,7 @@ const VolunteerForm = () => {
       const result = await response.json();
 
       if (result.success) {
+        markSubmitted();
         toast.success(
           "Registration submitted successfully! You'll receive your digital ID card and volunteer toolkit soon. Welcome to the NGreen Army!",
           { duration: 7000 },

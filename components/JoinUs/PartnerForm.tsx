@@ -5,7 +5,7 @@ import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 
 import Honeypot from "@/components/Common/Honeypot";
-import { buildWeb3FormPayload, looksLikeBot, WEB3FORMS_ENDPOINT } from "@/lib/utils";
+import { buildWeb3FormPayload, looksLikeBot, markSubmitted, submittedTooRecently, validateWeb3Submission, WEB3FORMS_ENDPOINT } from "@/lib/utils";
 
 type PartnerFormVariant = "institution" | "organization" | "government";
 
@@ -39,7 +39,13 @@ const useWeb3FormSubmit = (
       setIsSubmitting(false);
       return;
     }
-    formData.delete("website");
+    formData.delete("homepage");
+    const problem = validateWeb3Submission(formData) ?? (submittedTooRecently() ? "Please wait a few seconds before sending again." : null);
+    if (problem) {
+      toast.error(problem, { duration: 5000 });
+      setIsSubmitting(false);
+      return;
+    }
     formData.set("formType", formType);
     const payload = buildWeb3FormPayload(formData, { formType, subject });
 
@@ -55,6 +61,7 @@ const useWeb3FormSubmit = (
       const result = await response.json();
 
       if (result.success) {
+        markSubmitted();
         toast.success(successMessage, { duration: 7000 });
         form.reset();
       } else {
