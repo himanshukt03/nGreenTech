@@ -92,7 +92,7 @@ const Impact = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
     <section
       ref={sectionRef}
       id="impact"
-      className={`py-12 md:py-16 ${light ? "bg-white text-dark" : "bg-[#0F3D24] text-white"}`}
+      className={`py-12 md:py-16 ${light ? "bg-white text-dark" : "bg-[#1D2430] text-white"}`}
     >
       <div className="container">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16">

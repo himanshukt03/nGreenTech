@@ -92,26 +92,14 @@ const AboutSectionOne = ({ showVideo = true }: AboutSectionOneProps) => {
         <div className="container">
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             {/* Vision */}
-            <article className="relative overflow-hidden rounded-3xl bg-[#0F3D24] p-8 text-white md:p-10">
+            <article className="relative overflow-hidden rounded-3xl bg-[#1D2430] p-8 text-white md:p-10">
               <Eye
                 className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 text-white/[0.06]"
                 strokeWidth={1}
                 aria-hidden="true"
               />
               <div className="relative">
-                <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#6FD18A]">
-                    <Eye className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h2 className="text-2xl font-bold sm:text-3xl">
-                      Our vision
-                    </h2>
-                    <p className="text-sm text-white/70">
-                      What we are working towards
-                    </p>
-                  </div>
-                </div>
+                <h2 className="text-2xl font-bold sm:text-3xl">Our vision</h2>
                 <ul className="mt-8 space-y-3">
                   {vision.map(({ text, Icon }) => (
                     <li
@@ -138,17 +126,7 @@ const AboutSectionOne = ({ showVideo = true }: AboutSectionOneProps) => {
                 aria-hidden="true"
               />
               <div className="relative">
-                <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                    <Target className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h2 className="text-2xl font-bold text-dark sm:text-3xl">
-                      Our mission
-                    </h2>
-                    <p className="text-sm text-body-color">How we get there</p>
-                  </div>
-                </div>
+                <h2 className="text-2xl font-bold text-dark sm:text-3xl">Our mission</h2>
                 <ul className="mt-8 space-y-3">
                   {mission.map(({ text, Icon }) => (
                     <li

@@ -25,7 +25,7 @@ const PageHero = ({
   actions = [],
 }: PageHeroProps) => {
   return (
-    <section className="relative overflow-hidden bg-[#0F3D24] pb-14 pt-32 text-white md:pb-20 md:pt-40">
+    <section className="relative overflow-hidden bg-[#1D2430] pb-14 pt-32 text-white md:pb-20 md:pt-40">
       {image && (
         <div
           className="absolute inset-y-0 right-0 w-full md:w-[62%]"
@@ -40,9 +40,9 @@ const PageHero = ({
             className="object-cover object-[center_28%]"
           />
           {/* Fade from the solid green behind the text into the photo */}
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#0F3D24] via-[#0F3D24]/45 via-25% to-transparent to-65% md:block" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#1D2430] via-[#1D2430]/45 via-25% to-transparent to-65% md:block" />
           {/* On small screens the text spans the full width, so keep the photo subtle */}
-          <div className="absolute inset-0 bg-[#0F3D24]/70 md:hidden" />
+          <div className="absolute inset-0 bg-[#1D2430]/70 md:hidden" />
         </div>
       )}
 
