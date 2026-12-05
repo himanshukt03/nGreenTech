@@ -92,7 +92,7 @@ export function PassportSpread({ thresholds, creditsPerKg, tiers }: { thresholds
           <div className="mt-1.5 sm:mt-2 space-y-1 sm:space-y-1.5">
             {ledger.map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-2 border-b border-dashed border-stone-300/80 pb-1 sm:pb-1.5">
-                <span className="text-[11px] text-stone-600 truncate">{k}</span>
+                <span className="text-[11px] leading-tight text-stone-600">{k}</span>
                 <span className={cn("text-[11px] font-mono tabular-nums", v.startsWith("+") ? "text-emerald-700" : "text-stone-500")}>{v}</span>
               </div>
             ))}

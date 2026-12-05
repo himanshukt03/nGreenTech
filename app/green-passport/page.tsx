@@ -92,7 +92,7 @@ export default async function GreenPassportPage() {
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23000000' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           }}
         />
-        <div className="relative max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-16 items-center">
+        <div className="relative max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-10 lg:gap-16 items-center">
           <div className="order-2 lg:order-1">
             <div className="hidden sm:block">
               <Eyebrow>Green Passport · for Bengaluru schools</Eyebrow>
@@ -103,15 +103,17 @@ export default async function GreenPassportPage() {
             <p className="mt-3 sm:mt-5 text-[15px] sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
               Every kilogram of e-waste your students collect earns nGreen Credits, which unlock visits to factories, labs and tech companies.
             </p>
-            <div className="mt-5 sm:mt-8 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
-              <Button size="lg" className="h-12 rounded-xl px-6 text-sm font-semibold" asChild>
+            <div className="mt-5 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3">
+              <Button size="lg" className="h-10 sm:h-12 rounded-lg sm:rounded-xl px-2 has-[>svg]:px-2 sm:px-6 sm:has-[>svg]:px-6 gap-1.5 sm:gap-2 text-[13px] sm:text-sm font-semibold" asChild>
                 <Link href="#register">
-                  Register your school
+                  <span>Register <span className="hidden sm:inline">your </span>school</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="h-12 rounded-xl px-6 text-sm font-medium bg-card hover:bg-primary/5 hover:text-primary hover:border-primary/40 transition-colors" asChild>
-                <Link href="#register">Become a host institution</Link>
+              <Button size="lg" variant="outline" className="h-10 sm:h-12 rounded-lg sm:rounded-xl px-2 sm:px-6 text-[13px] sm:text-sm font-medium bg-card hover:bg-primary/5 hover:text-primary hover:border-primary/40 transition-colors" asChild>
+                <Link href="#register">
+                  <span>Become a host<span className="hidden sm:inline"> institution</span></span>
+                </Link>
               </Button>
             </div>
             <p className="mt-3 sm:mt-5 text-sm text-muted-foreground">
