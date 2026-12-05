@@ -82,7 +82,7 @@ export default async function GreenPassportPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="relative pt-24 pb-10 lg:pt-24 lg:pb-10 lg:min-h-[100svh] lg:flex lg:items-center px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative pt-[88px] pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-10 lg:min-h-[100svh] lg:flex lg:items-center px-4 sm:px-6 lg:px-8 overflow-hidden">
         {/* Same background treatment as the home hero: soft gradient, dithered by a faint pattern so it does not band */}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" aria-hidden="true" />
         <div
@@ -92,16 +92,18 @@ export default async function GreenPassportPage() {
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23000000' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           }}
         />
-        <div className="relative max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+        <div className="relative max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-16 items-center">
           <div className="order-2 lg:order-1">
-            <Eyebrow>Green Passport · for Bengaluru schools</Eyebrow>
+            <div className="hidden sm:block">
+              <Eyebrow>Green Passport · for Bengaluru schools</Eyebrow>
+            </div>
             <h1 className="text-[28px] sm:text-4xl lg:text-[44px] font-semibold text-foreground leading-[1.1] tracking-tight text-balance">
               Old gadgets become <span className="text-primary">field trips</span> for students
             </h1>
-            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+            <p className="mt-3 sm:mt-5 text-[15px] sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
               Every kilogram of e-waste your students collect earns nGreen Credits, which unlock visits to factories, labs and tech companies.
             </p>
-            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3">
+            <div className="mt-5 sm:mt-8 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
               <Button size="lg" className="h-12 rounded-xl px-6 text-sm font-semibold" asChild>
                 <Link href="#register">
                   Register your school
@@ -112,7 +114,7 @@ export default async function GreenPassportPage() {
                 <Link href="#register">Become a host institution</Link>
               </Button>
             </div>
-            <p className="mt-5 text-sm text-muted-foreground">
+            <p className="mt-3 sm:mt-5 text-sm text-muted-foreground">
               Already enrolled?{" "}
               <Link href="/green-passport/login" className="text-primary font-medium hover:underline">
                 Sign in

@@ -82,24 +82,24 @@ export function PassportSpread({ thresholds, creditsPerKg, tiers }: { thresholds
         <div className="pointer-events-none absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-black/[0.06] to-transparent" />
 
         {/* holder page */}
-        <div className="p-5 sm:p-6 border-r border-black/5">
+        <div className="p-3.5 sm:p-6 border-r border-black/5">
           <div className="text-[11px] font-medium text-emerald-800">Green Passport</div>
-          <div className="mt-5 text-[11px] text-stone-500">Holder</div>
+          <div className="mt-3 sm:mt-5 text-[11px] text-stone-500">Holder</div>
           <div className="text-sm font-semibold text-stone-900 leading-snug">Your school</div>
           <div className="mt-1 h-px bg-stone-300/80" />
 
-          <div className="mt-5 text-[11px] text-stone-500">nGreen Credits</div>
-          <div className="mt-2 space-y-1.5">
+          <div className="mt-3 sm:mt-5 text-[11px] text-stone-500">nGreen Credits</div>
+          <div className="mt-1.5 sm:mt-2 space-y-1 sm:space-y-1.5">
             {ledger.map(([k, v]) => (
-              <div key={k} className="flex items-baseline justify-between gap-2 border-b border-dashed border-stone-300/80 pb-1.5">
+              <div key={k} className="flex items-baseline justify-between gap-2 border-b border-dashed border-stone-300/80 pb-1 sm:pb-1.5">
                 <span className="text-[11px] text-stone-600 truncate">{k}</span>
                 <span className={cn("text-[11px] font-mono tabular-nums", v.startsWith("+") ? "text-emerald-700" : "text-stone-500")}>{v}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-5 text-[11px] text-stone-500">Membership</div>
-          <div className="mt-1.5 space-y-1 text-[11px] text-stone-600">
+          <div className="mt-3 sm:mt-5 text-[11px] text-stone-500">Membership</div>
+          <div className="mt-1 sm:mt-1.5 space-y-0.5 sm:space-y-1 text-[11px] text-stone-600">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
               Silver from {fmt(tiers.silver)} credits
@@ -112,12 +112,12 @@ export function PassportSpread({ thresholds, creditsPerKg, tiers }: { thresholds
         </div>
 
         {/* visits page */}
-        <div className="relative p-5 sm:p-6 min-h-[300px] sm:min-h-[340px]">
+        <div className="relative p-3.5 sm:p-6 min-h-[215px] sm:min-h-[340px]">
           <div className="text-[11px] font-medium text-emerald-800">Visits</div>
-          <InkStamp rim="Regular host" title="Factory visit" meta={`${fmt(thresholds.regular)} CREDITS`} size={124} rotate={-8} className="absolute left-3 top-9 sm:left-5 w-[104px] h-[104px] sm:w-[124px] sm:h-[124px]" />
-          <InkStamp rim="High-demand" title="Research lab" meta={`${fmt(thresholds.high)} CREDITS`} size={112} rotate={11} ink="#0f766e" className="absolute right-2 top-[120px] sm:right-4 sm:top-[132px] w-[96px] h-[96px] sm:w-[112px] sm:h-[112px]" />
-          <div className="absolute left-5 bottom-5 sm:left-6 sm:bottom-6 w-[92px] h-[92px] sm:w-[104px] sm:h-[104px] rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-center">
-            <span className="text-[10px] text-stone-400 leading-tight">
+          <InkStamp rim="Regular host" title="Factory visit" meta={`${fmt(thresholds.regular)} CREDITS`} size={124} rotate={-8} className="absolute left-2 top-7 sm:left-5 sm:top-9 w-[78px] h-[78px] sm:w-[124px] sm:h-[124px]" />
+          <InkStamp rim="High-demand" title="Research lab" meta={`${fmt(thresholds.high)} CREDITS`} size={112} rotate={11} ink="#0f766e" className="absolute right-1.5 top-[84px] sm:right-4 sm:top-[132px] w-[72px] h-[72px] sm:w-[112px] sm:h-[112px]" />
+          <div className="absolute left-4 bottom-3.5 sm:left-6 sm:bottom-6 w-[60px] h-[60px] sm:w-[104px] sm:h-[104px] rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-center">
+            <span className="text-[9px] sm:text-[10px] text-stone-400 leading-tight">
               Your next
               <br />
               visit
