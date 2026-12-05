@@ -109,11 +109,14 @@ const Impact = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
             </p>
           </div>
           <dl
-            className={`grid flex-1 grid-cols-3 divide-x lg:max-w-2xl ${light ? "divide-stroke" : "divide-white/15"}`}
+            className={`grid flex-1 grid-cols-1 divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:max-w-2xl ${light ? "divide-stroke" : "divide-white/15"}`}
           >
             {metrics.map((metric, index) => (
-              <div key={metric.id} className="px-3 text-center sm:px-6">
-                <dd className="text-2xl font-semibold tabular-nums sm:text-4xl">
+              <div
+                key={metric.id}
+                className="flex flex-row-reverse items-baseline justify-between gap-4 py-4 first:pt-0 last:pb-0 sm:block sm:px-6 sm:py-0 sm:text-center"
+              >
+                <dd className="whitespace-nowrap text-3xl font-semibold tabular-nums sm:text-4xl">
                   {counts[index].toLocaleString()}
                   {metric.suffix ? (
                     <span
@@ -124,7 +127,7 @@ const Impact = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
                   ) : null}
                 </dd>
                 <dt
-                  className={`mt-1.5 text-xs sm:text-sm ${light ? "text-body-color" : "text-white/70"}`}
+                  className={`text-sm sm:mt-1.5 ${light ? "text-body-color" : "text-white/70"}`}
                 >
                   {metric.label}
                 </dt>

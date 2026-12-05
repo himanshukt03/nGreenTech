@@ -134,8 +134,9 @@ const Header = () => {
             : "invisible max-h-0 opacity-0"
         }`}
       >
-        <nav aria-label="Mobile" className="px-4 pb-6 pt-3 sm:px-6">
-          <ul className="divide-y divide-stroke/70">
+        <nav aria-label="Mobile" className="px-4 pb-5 pt-3 sm:px-6">
+          <AccountMenu variant="mobile-top" />
+          <ul className="mt-1 divide-y divide-stroke/60">
             {menuData.map((item) => {
               const active = isActive(item.path);
               return (
@@ -143,7 +144,7 @@ const Header = () => {
                   <Link
                     href={item.path}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between py-3.5 text-base font-medium ${
+                    className={`flex items-center justify-between py-3 text-[15px] font-medium ${
                       active ? "text-primary" : "text-dark"
                     }`}
                   >
@@ -156,11 +157,11 @@ const Header = () => {
               );
             })}
           </ul>
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 [&>*:only-child]:col-span-2">
             <AccountMenu variant="mobile" />
             <Link
               href={cta.href}
-              className="rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+              className="flex h-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
             >
               {cta.label}
             </Link>

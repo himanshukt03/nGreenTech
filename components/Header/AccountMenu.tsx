@@ -14,23 +14,11 @@ const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join("") || "U";
 
-/**
- * Header slot for Green Passport sign-in: shows "Sign in" for visitors and a profile button (initials, name, menu) once signed in.
- * `variant="mobile"` renders full-width rows for the mobile menu.
- */
-const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" }) => {
-  const [me, setMe] = useState<Me | null>(null);
-  const [ready, setReady] = useState(false);
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!shouldCheckSession()) {
-      setReady(true);
-      return;
-    }
-    let live = true;
-    fetch("/api/gp/auth/me", { credentials: "same-origin", cache: "no-store" })
+// One lookup shared by every instance of the menu (desktop, mobile top card, mobile sign-in link).
+let lookup: Promise<Me | null> | null = null;
+const whoAmI = () => {
+  if (!lookup) {
+    lookup = fetch("/api/gp/auth/me", { credentials: "same-origin", cache: "no-store" })
       .then(async (r) => {
         if (r.ok) {
           setSessionHint();
@@ -42,13 +30,33 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" }
         }
         return null;
       })
-      .catch(() => null)
-      .then((u) => {
-        if (live) {
-          setMe(u);
-          setReady(true);
-        }
-      });
+      .catch(() => null);
+  }
+  return lookup;
+};
+
+/**
+ * Header slot for Green Passport sign-in: shows "Sign in" for visitors and a profile button (initials, name, menu) once signed in.
+ * `variant="mobile"` renders full-width rows for the mobile menu.
+ */
+const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" | "mobile-top" }) => {
+  const [me, setMe] = useState<Me | null>(null);
+  const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!shouldCheckSession()) {
+      setReady(true);
+      return;
+    }
+    let live = true;
+    whoAmI().then((u) => {
+      if (live) {
+        setMe(u);
+        setReady(true);
+      }
+    });
     return () => {
       live = false;
     };
@@ -69,10 +77,13 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" }
   const signOut = async () => {
     await fetch("/api/gp/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
     clearSessionHint();
+    lookup = null;
     window.location.href = "/";
   };
 
-  const mobile = variant === "mobile";
+  const mobile = variant !== "desktop";
+  if (variant === "mobile-top" && !me) return null;
+  if (variant === "mobile" && me) return null;
 
   if (!me) {
     // Reserve the space while checking so the header does not jump.
@@ -82,7 +93,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" }
         href="/green-passport/login"
         className={
           mobile
-            ? "rounded-full border border-primary px-5 py-3 text-center text-sm font-semibold text-primary transition hover:bg-primary/5"
+            ? "flex h-10 items-center justify-center rounded-full border border-primary text-sm font-semibold text-primary transition hover:bg-primary/5"
             : "hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-dark/80 transition-colors hover:bg-primary/5 hover:text-primary xl:block"
         }
       >
@@ -96,22 +107,28 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" }
 
   if (mobile) {
     return (
-      <div className="col-span-2 rounded-2xl border border-stroke p-4">
+      <div className="rounded-2xl bg-primary/[0.07] p-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
             {initials(me.name)}
           </span>
-          <div className="min-w-0">
-            <div className="truncate text-sm font-semibold text-dark">{me.name}</div>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-sm font-semibold leading-tight text-dark">{me.name}</div>
             <div className="truncate text-xs text-body-color">{me.email}</div>
           </div>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <Link href={dash} className="rounded-full bg-primary px-4 py-2.5 text-center text-sm font-semibold text-white">
-            Dashboard
+          <Link
+            href={dash}
+            className="flex h-9 items-center justify-center gap-1.5 rounded-full bg-primary text-[13px] font-semibold text-white"
+          >
+            <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" /> Dashboard
           </Link>
-          <button onClick={signOut} className="rounded-full border border-stroke px-4 py-2.5 text-sm font-semibold text-dark">
-            Sign out
+          <button
+            onClick={signOut}
+            className="flex h-9 items-center justify-center gap-1.5 rounded-full border border-primary/25 bg-white text-[13px] font-semibold text-dark"
+          >
+            <LogOut className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> Sign out
           </button>
         </div>
       </div>

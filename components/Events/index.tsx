@@ -81,17 +81,13 @@ const Events = ({ sheetEvents }: EventsProps) => {
         )}
 
         <div className="min-w-0 flex-1">
-          <span
-            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-              event.badge
-                ? "bg-primary text-white"
-                : "bg-primary/10 text-primary"
-            }`}
-          >
-            {event.badge ?? "Upcoming"}
-          </span>
+          {event.badge && (
+            <span className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
+              {event.badge}
+            </span>
+          )}
 
-          <h3 className="mt-4 text-xl font-semibold leading-snug text-dark md:text-2xl">
+          <h3 className={`${event.badge ? "mt-4 " : ""}text-xl font-semibold leading-snug text-dark md:text-2xl`}>
             {event.title}
           </h3>
 

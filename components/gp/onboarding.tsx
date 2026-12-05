@@ -73,7 +73,14 @@ export function OnboardingForm({ token }: { token: string }) {
     setErr("")
     setBusy(true)
     try {
-      await post(`/onboarding/${encodeURIComponent(token)}`, { ...d, photos: photos.map((p) => p.key) })
+      const body: Record<string, unknown> = { ...d, photos: photos.map((p) => p.key) }
+      if (reg.type !== "host") {
+        // The coordinator is also the dashboard Super Admin, so one set of details serves both.
+        body.superAdminName = d.coordinatorName
+        body.superAdminEmail = d.coordinatorEmail
+        body.superAdminPhone = d.coordinatorPhone
+      }
+      await post(`/onboarding/${encodeURIComponent(token)}`, body)
       setDone(true)
       window.scrollTo({ top: 0, behavior: "smooth" })
     } catch (e) {
@@ -230,11 +237,11 @@ export function OnboardingForm({ token }: { token: string }) {
               <Field label="Number of sections"><TextInput value={d.sections ?? ""} onChange={set("sections")} /></Field>
             </Grid>
           </Section>
-          <Section icon={User} title="Programme coordinator" hint="The teacher who looks after the e-waste collection point and trips.">
+          <Section icon={User} title="Programme coordinator" hint="The teacher who looks after the e-waste collection point and trips. The coordinator also receives the dashboard login and admin details, and can add colleagues and assign roles.">
             <Grid cols={3}>
               <Field label="Name" required><TextInput value={d.coordinatorName ?? ""} onChange={set("coordinatorName")} required /></Field>
               <Field label="Phone" required><TextInput type="tel" value={d.coordinatorPhone ?? ""} onChange={set("coordinatorPhone")} required /></Field>
-              <Field label="Email"><TextInput type="email" value={d.coordinatorEmail ?? ""} onChange={set("coordinatorEmail")} /></Field>
+              <Field label="Email (used to sign in)" required><TextInput type="email" value={d.coordinatorEmail ?? ""} onChange={set("coordinatorEmail")} required /></Field>
             </Grid>
           </Section>
           <Section icon={Truck} title="Collection and billing">
@@ -248,13 +255,13 @@ export function OnboardingForm({ token }: { token: string }) {
         </>
       )}
 
-      <Section icon={KeyRound} title="Dashboard Super Admin" hint="This person receives the dashboard sign-in link and can add colleagues and assign roles (Admin, Finance).">
+      {isHost && <Section icon={KeyRound} title="Dashboard Super Admin" hint="This person receives the dashboard sign-in link and can add colleagues and assign roles (Admin, Finance).">
         <Grid cols={3}>
           <Field label="Name" required><TextInput value={d.superAdminName ?? ""} onChange={set("superAdminName")} required /></Field>
           <Field label="Email (used to sign in)" required><TextInput type="email" value={d.superAdminEmail ?? ""} onChange={set("superAdminEmail")} required /></Field>
           <Field label="Phone"><TextInput value={d.superAdminPhone ?? ""} onChange={set("superAdminPhone")} /></Field>
         </Grid>
-      </Section>
+      </Section>}
 
       <ErrorNote>{err}</ErrorNote>
       <div className="flex justify-end">
