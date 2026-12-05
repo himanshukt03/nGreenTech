@@ -6,9 +6,11 @@ const DAYS = 3 // matches the API's session length
 
 const ANON = "gp_anon" // per-tab note that /auth/me already said "not signed in", so visitors are not asked on every page
 
-export const setSessionHint = () => {
+/** Remembers "someone is signed in" (and their initials, so the header can show the profile circle instantly). Not sensitive, not trusted. */
+export const setSessionHint = (initials = "") => {
   try { sessionStorage.removeItem(ANON) } catch {}
-  document.cookie = `${NAME}=1; path=/; max-age=${DAYS * 86400}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`
+  const value = /^[A-Z]{1,2}$/.test(initials) ? initials : "1"
+  document.cookie = `${NAME}=${value}; path=/; max-age=${DAYS * 86400}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`
 }
 export const clearSessionHint = () => {
   document.cookie = `${NAME}=; path=/; max-age=0; samesite=lax`
@@ -20,4 +22,11 @@ export const markAnonymous = () => {
 export const shouldCheckSession = () => {
   if (hasSessionHint()) return true
   try { return !sessionStorage.getItem(ANON) } catch { return true }
+}
+/** The remembered initials, or "" when only the plain marker (or nothing) is stored. */
+export const hintInitials = () => {
+  if (typeof document === "undefined") return ""
+  const hit = document.cookie.split("; ").find((c) => c.startsWith(`${NAME}=`))
+  const v = hit ? hit.slice(NAME.length + 1) : ""
+  return /^[A-Z]{1,2}$/.test(v) ? v : ""
 }

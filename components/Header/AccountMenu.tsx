@@ -3,7 +3,7 @@ import { LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { clearSessionHint, hasSessionHint, markAnonymous, setSessionHint, shouldCheckSession } from "@/lib/gp/session-hint";
+import { clearSessionHint, hasSessionHint, hintInitials, markAnonymous, setSessionHint, shouldCheckSession } from "@/lib/gp/session-hint";
 
 type Me = { name: string; email: string; orgType: "school" | "host" | "reverta"; orgName: string };
 
@@ -23,8 +23,9 @@ const whoAmI = () => {
     lookup = fetch("/api/gp/auth/me", { credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(7000) })
       .then(async (r) => {
         if (r.ok) {
-          setSessionHint();
-          return (await r.json()).user as Me;
+          const user = (await r.json()).user as Me;
+          setSessionHint(initials(user.name));
+          return user;
         }
         if (r.status === 401) {
           clearSessionHint();
@@ -49,6 +50,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
   // True only while we are waiting to hear back AND the visitor probably is signed in (the hint cookie exists). Everyone else sees
   // "Sign in" straight away, with no wait for the server.
   const [pending, setPending] = useState(false);
+  const [hinted, setHinted] = useState("");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -61,6 +63,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
       return;
     }
     setPending(hasSessionHint());
+    setHinted(hintInitials());
     let live = true;
     whoAmI().then((u) => {
       if (live) {
@@ -97,7 +100,14 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
 
   if (!me) {
     // A signed-in visitor: keep a quiet circle in the slot until the profile arrives, rather than flashing "Sign in".
-    if (pending && !mobile) return <span className="hidden h-10 w-10 rounded-full bg-primary/10 xl:block" aria-hidden="true" />;
+    if (pending && !mobile) return (
+        <span
+          className="hidden h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary ring-1 ring-primary/15 xl:flex"
+          aria-hidden="true"
+        >
+          {hinted}
+        </span>
+      );
     return (
       <Link
         href="/green-passport/login"
