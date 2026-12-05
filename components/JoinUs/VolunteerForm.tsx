@@ -7,10 +7,10 @@ import toast from "react-hot-toast";
 import { buildWeb3FormPayload, WEB3FORMS_ENDPOINT } from "@/lib/utils";
 
 const fieldClass =
-  "w-full rounded-2xl border border-primary/20 bg-white px-5 py-3 text-sm text-body-color outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15";
-const labelClass = "block text-sm font-semibold text-dark";
+  "w-full rounded-lg border border-stroke bg-white px-3 py-2 text-sm text-dark outline-none transition placeholder:text-body-color/60 focus:border-primary focus:ring-2 focus:ring-primary/15";
+const labelClass = "mb-1 block text-xs font-semibold text-dark";
 const sectionCardClass =
-  "grid gap-4 rounded-2xl border border-primary/15 bg-white p-6 shadow-sm";
+  "grid gap-3 border-t border-stroke pt-5 first:border-t-0 first:pt-0";
 
 const VolunteerForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -64,12 +64,12 @@ const VolunteerForm = () => {
     <div className="space-y-6">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-8 rounded-3xl border border-primary/15 bg-primary/5 p-8 shadow-btn-light"
+        className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
       >
         <input type="hidden" name="formType" value="volunteer-registration" />
 
         <header className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             NGreenTech Volunteer Registration Form
           </p>
           <h3 className="text-2xl font-semibold text-dark">
@@ -82,10 +82,10 @@ const VolunteerForm = () => {
         </header>
 
         <section className={sectionCardClass}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
             Section 1: Personal Details
           </h4>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
             <div>
               <label htmlFor="volunteer-full-name" className={labelClass}>
                 Full Name
@@ -181,10 +181,10 @@ const VolunteerForm = () => {
         </section>
 
         <section className={sectionCardClass}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
             Section 2: Contact Details
           </h4>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
             <div>
               <label htmlFor="volunteer-email" className={labelClass}>
                 Email ID
@@ -225,7 +225,7 @@ const VolunteerForm = () => {
         </section>
 
         <section className={sectionCardClass}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
             Section 3: Volunteer Interests
           </h4>
           <p className="text-sm text-body-color">
@@ -256,7 +256,7 @@ const VolunteerForm = () => {
             ].map((interest) => (
               <label
                 key={interest.value}
-                className="flex items-start gap-3 text-sm text-body-color"
+                className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
               >
                 <input
                   type="checkbox"
@@ -271,7 +271,7 @@ const VolunteerForm = () => {
         </section>
 
         <section className={sectionCardClass}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
             Section 4: Motivation
           </h4>
           <label htmlFor="volunteer-motivation" className={labelClass}>
@@ -287,10 +287,10 @@ const VolunteerForm = () => {
         </section>
 
         <section className={sectionCardClass}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
             Section 5: Availability
           </h4>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
             <div>
               <label htmlFor="volunteer-days" className={labelClass}>
                 Preferred volunteering days
@@ -334,10 +334,10 @@ const VolunteerForm = () => {
         </section>
 
         <section className={sectionCardClass}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
             Section 6: Parental Consent (for 8-14 yrs)
           </h4>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
             <div>
               <label htmlFor="consent-parent-name" className={labelClass}>
                 Parent&apos;s Name
@@ -349,7 +349,7 @@ const VolunteerForm = () => {
               />
             </div>
           </div>
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="consentAcknowledgement"
@@ -361,10 +361,10 @@ const VolunteerForm = () => {
         </section>
 
         <section className={sectionCardClass}>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
             Section 7: Agreement
           </h4>
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="codeOfConduct"
@@ -377,7 +377,7 @@ const VolunteerForm = () => {
               environmental ethics.
             </span>
           </label>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
             <div>
               <label htmlFor="agreement-date" className={labelClass}>
                 Date
@@ -408,7 +408,7 @@ const VolunteerForm = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? "Submitting..." : "Submit Registration"}
         </button>

@@ -13,10 +13,10 @@ type PartnerFormProps = {
 };
 
 const fieldClass =
-  "w-full rounded-2xl border border-primary/20 bg-white px-5 py-3 text-sm text-body-color outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15";
-const labelClass = "block text-sm font-semibold text-dark";
+  "w-full rounded-lg border border-stroke bg-white px-3 py-2 text-sm text-dark outline-none transition placeholder:text-body-color/60 focus:border-primary focus:ring-2 focus:ring-primary/15";
+const labelClass = "mb-1 block text-xs font-semibold text-dark";
 const sectionCardClass =
-  "grid gap-4 rounded-2xl border border-primary/15 bg-white p-6 shadow-sm";
+  "grid gap-3 border-t border-stroke pt-5 first:border-t-0 first:pt-0";
 
 const useWeb3FormSubmit = (
   formType: string,
@@ -88,12 +88,12 @@ const EducationalInstitutionForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-8 rounded-3xl border border-primary/15 bg-white p-8 shadow-two"
+      className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
     >
       <input type="hidden" name="formType" value="institution-collaboration" />
 
       <header className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
           NGreenTech Collaboration Form For Educational Institutions
         </p>
         <h3 className="text-2xl font-semibold text-dark">
@@ -106,10 +106,10 @@ const EducationalInstitutionForm = () => {
       </header>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 1: Institution Details
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div className="md:col-span-2">
             <label htmlFor="institution-name" className={labelClass}>
               Name of Institution / School / College
@@ -213,10 +213,10 @@ const EducationalInstitutionForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 2: Contact Person Details
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div>
             <label htmlFor="contact-full-name" className={labelClass}>
               Full Name
@@ -278,7 +278,7 @@ const EducationalInstitutionForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 3: Proposed Collaboration Area
         </h4>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -293,7 +293,7 @@ const EducationalInstitutionForm = () => {
           ].map((label) => (
             <label
               key={label}
-              className="flex items-start gap-3 text-sm text-body-color"
+              className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
             >
               <input
                 type="checkbox"
@@ -308,10 +308,10 @@ const EducationalInstitutionForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 4: Expected Outcomes
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div>
             <label htmlFor="expected-students" className={labelClass}>
               Student participation numbers (approx.)
@@ -376,11 +376,11 @@ const EducationalInstitutionForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 5: Terms & Confirmation
         </h4>
         <div className="space-y-3">
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="detailsAccurate"
@@ -390,7 +390,7 @@ const EducationalInstitutionForm = () => {
             />
             <span>I confirm the above details are accurate.</span>
           </label>
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="authorizedRequest"
@@ -442,7 +442,7 @@ const EducationalInstitutionForm = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Submitting..." : "Submit Collaboration Request"}
       </button>
@@ -459,12 +459,12 @@ const OrganizationCollaborationForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-8 rounded-3xl border border-primary/15 bg-white p-8 shadow-two"
+      className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
     >
       <input type="hidden" name="formType" value="organization-collaboration" />
 
       <header className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
           NGreenTech Collaboration & Sponsorship Form For Organizations &
           Industries
         </p>
@@ -478,10 +478,10 @@ const OrganizationCollaborationForm = () => {
       </header>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 1: Organization / Institution Details
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div className="md:col-span-2">
             <label htmlFor="org-name" className={labelClass}>
               Organization / Institution Name
@@ -586,10 +586,10 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 2: Contact Person Details
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div>
             <label htmlFor="org-contact-name" className={labelClass}>
               Full Name
@@ -651,7 +651,7 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 3: Area of Interest / Collaboration
         </h4>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -667,7 +667,7 @@ const OrganizationCollaborationForm = () => {
           ].map((label) => (
             <label
               key={label}
-              className="flex items-start gap-3 text-sm text-body-color"
+              className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
             >
               <input
                 type="checkbox"
@@ -725,7 +725,7 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 4: Sponsorship / Support Preferences (optional)
         </h4>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -739,7 +739,7 @@ const OrganizationCollaborationForm = () => {
           ].map((label) => (
             <label
               key={label}
-              className="flex items-start gap-3 text-sm text-body-color"
+              className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
             >
               <input
                 type="checkbox"
@@ -774,11 +774,11 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 5: Sustainability Goals Alignment
         </h4>
         <div className="grid gap-4">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
             <div>
               <label
                 htmlFor="org-existing-sustainability"
@@ -828,7 +828,7 @@ const OrganizationCollaborationForm = () => {
               ].map((label) => (
                 <label
                   key={label}
-                  className="flex items-start gap-3 text-sm text-body-color"
+                  className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
                 >
                   <input
                     type="checkbox"
@@ -845,7 +845,7 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 6: Impact Area Preference
         </h4>
         <div>
@@ -873,7 +873,7 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 7: Preferred Timeline
         </h4>
         <div className="grid gap-4 md:grid-cols-3">
@@ -922,11 +922,11 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 8: Terms & Confirmation
         </h4>
         <div className="space-y-3">
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="informationAccurate"
@@ -939,7 +939,7 @@ const OrganizationCollaborationForm = () => {
               knowledge.
             </span>
           </label>
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="bindingAgreement"
@@ -953,7 +953,7 @@ const OrganizationCollaborationForm = () => {
             </span>
           </label>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div>
             <label htmlFor="org-signature-name" className={labelClass}>
               Name (Digital Signature)
@@ -981,7 +981,7 @@ const OrganizationCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Optional Add-ons
         </h4>
         <div className="grid gap-4">
@@ -1001,7 +1001,7 @@ const OrganizationCollaborationForm = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Submitting..." : "Submit Collaboration Form"}
       </button>
@@ -1018,12 +1018,12 @@ const GovernmentCollaborationForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-8 rounded-3xl border border-primary/15 bg-white p-8 shadow-two"
+      className="flex flex-col gap-5 rounded-2xl border border-stroke bg-white p-5 shadow-one sm:p-6"
     >
       <input type="hidden" name="formType" value="government-collaboration" />
 
       <header className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
           NGreenTech Government Collaboration Form
         </p>
         <h3 className="text-2xl font-semibold text-dark">
@@ -1036,10 +1036,10 @@ const GovernmentCollaborationForm = () => {
       </header>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 1: Department / Institution Details
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div className="md:col-span-2">
             <label htmlFor="gov-department-name" className={labelClass}>
               Department / Institution Name
@@ -1129,10 +1129,10 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 2: Nodal Officer / Authorized Contact
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div>
             <label htmlFor="gov-officer-name" className={labelClass}>
               Full Name of Officer
@@ -1204,7 +1204,7 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 3: Area of Collaboration
         </h4>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -1221,7 +1221,7 @@ const GovernmentCollaborationForm = () => {
           ].map((label) => (
             <label
               key={label}
-              className="flex items-start gap-3 text-sm text-body-color"
+              className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
             >
               <input
                 type="checkbox"
@@ -1297,7 +1297,7 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 4: Government Objectives & SDG Alignment
         </h4>
         <div className="grid gap-4">
@@ -1347,7 +1347,7 @@ const GovernmentCollaborationForm = () => {
               ].map((label) => (
                 <label
                   key={label}
-                  className="flex items-start gap-3 text-sm text-body-color"
+                  className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
                 >
                   <input
                     type="checkbox"
@@ -1364,7 +1364,7 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 5: Target Beneficiaries / Institutions
         </h4>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -1378,7 +1378,7 @@ const GovernmentCollaborationForm = () => {
           ].map((label) => (
             <label
               key={label}
-              className="flex items-start gap-3 text-sm text-body-color"
+              className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
             >
               <input
                 type="checkbox"
@@ -1400,7 +1400,7 @@ const GovernmentCollaborationForm = () => {
             className={fieldClass}
           />
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div>
             <label htmlFor="gov-beneficiaries" className={labelClass}>
               Estimated number of beneficiaries
@@ -1427,7 +1427,7 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 6: Type of Support Offered by the Government
         </h4>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -1442,7 +1442,7 @@ const GovernmentCollaborationForm = () => {
           ].map((label) => (
             <label
               key={label}
-              className="flex items-start gap-3 text-sm text-body-color"
+              className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color"
             >
               <input
                 type="checkbox"
@@ -1478,7 +1478,7 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 8: Preferred Timeline
         </h4>
         <div className="grid gap-4 md:grid-cols-3">
@@ -1529,11 +1529,11 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 9: Terms & Confirmation
         </h4>
         <div className="space-y-3">
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="governmentAccuracy"
@@ -1546,7 +1546,7 @@ const GovernmentCollaborationForm = () => {
               the concerned department.
             </span>
           </label>
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="governmentAgreement"
@@ -1599,10 +1599,10 @@ const GovernmentCollaborationForm = () => {
       </section>
 
       <section className={sectionCardClass}>
-        <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
           Section 10: Additional Details
         </h4>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-3 md:grid-cols-2">
           <div>
             <label htmlFor="gov-referral" className={labelClass}>
               How did you learn about NGreenTech?
@@ -1623,7 +1623,7 @@ const GovernmentCollaborationForm = () => {
               <option value="other">Other</option>
             </select>
           </div>
-          <label className="flex items-start gap-3 text-sm text-body-color">
+          <label className="flex items-start gap-2.5 text-[13px] leading-snug text-body-color">
             <input
               type="checkbox"
               name="newsletterOptIn"
@@ -1640,7 +1640,7 @@ const GovernmentCollaborationForm = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting
           ? "Submitting..."

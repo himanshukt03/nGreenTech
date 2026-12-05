@@ -1,13 +1,17 @@
+"use client";
+
 import {
   ArrowRight,
   Building2,
   Check,
+  ChevronDown,
   Landmark,
   School,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import Eyebrow from "../Common/Eyebrow";
 
 type Tile = {
@@ -33,20 +37,6 @@ const tiles: Tile[] = [
     Icon: Users,
   },
   {
-    eyebrow: "Institutional partners",
-    title: "Empower changemakers in your campus.",
-    bulletPoints: [
-      "Join hands with NGreenTech to empower young changemakers in your institution.",
-      "Host e-waste collection drives and sustainability workshops.",
-      "Collaborate on awareness programs, research, and innovation projects.",
-      "Access NGreenTech's resources, training, and recognition framework.",
-      "Become a certified nGreenTech Institutional Partner championing responsible recycling.",
-    ],
-    ctaLabel: "Explore partnership",
-    href: "/partner-with-us?type=institution",
-    Icon: School,
-  },
-  {
     eyebrow: "Corporate & industry",
     title: "Advance your sustainability and EPR goals.",
     bulletPoints: [
@@ -59,6 +49,20 @@ const tiles: Tile[] = [
     ctaLabel: "Partner with us",
     href: "/partner-with-us?type=organization",
     Icon: Building2,
+  },
+  {
+    eyebrow: "Institutional partners",
+    title: "Empower changemakers in your campus.",
+    bulletPoints: [
+      "Join hands with NGreenTech to empower young changemakers in your institution.",
+      "Host e-waste collection drives and sustainability workshops.",
+      "Collaborate on awareness programs, research, and innovation projects.",
+      "Access NGreenTech's resources, training, and recognition framework.",
+      "Become a certified nGreenTech Institutional Partner championing responsible recycling.",
+    ],
+    ctaLabel: "Explore partnership",
+    href: "/partner-with-us?type=institution",
+    Icon: School,
   },
   {
     eyebrow: "Government & policy",
@@ -92,7 +96,7 @@ const JoinUs = () => {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
           {tiles.map((tile) => (
             <JoinTile key={tile.eyebrow} {...tile} />
           ))}
@@ -110,38 +114,54 @@ const JoinTile = ({
   href,
   Icon,
 }: Tile) => {
+  const [open, setOpen] = useState(false);
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-stroke bg-white p-6 shadow-one transition hover:shadow-two sm:p-8">
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+    <article className="rounded-2xl border border-stroke bg-white transition hover:border-primary/30 hover:shadow-two">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-4 rounded-2xl p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
-        <p className="text-sm font-semibold text-primary">{eyebrow}</p>
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-semibold text-primary">{eyebrow}</span>
+          <span className="mt-0.5 block text-base font-semibold leading-snug text-dark sm:text-lg">
+            {title}
+          </span>
+        </span>
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 text-body-color transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+      >
+        <div className="overflow-hidden">
+          <ul className="space-y-2 px-5 pb-4 text-[13px] leading-relaxed text-body-color sm:pl-[76px]">
+            {bulletPoints.map((point) => (
+              <li key={point} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      <h3 className="mt-5 text-xl font-semibold leading-snug text-dark sm:text-2xl">
-        {title}
-      </h3>
-
-      <ul className="mt-5 flex-1 space-y-3 text-sm leading-relaxed text-body-color">
-        {bulletPoints.map((point) => (
-          <li key={point} className="flex items-start gap-3">
-            <Check
-              className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-
-      <Link
-        href={href}
-        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90 sm:w-auto sm:self-start"
-      >
-        {ctaLabel}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </Link>
+      <div className="px-5 pb-5 sm:pl-[76px]">
+        <Link
+          href={href}
+          className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-primary/90"
+        >
+          {ctaLabel}
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      </div>
     </article>
   );
 };
