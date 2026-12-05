@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
-import { ArrowRight, CheckCircle2, GraduationCap, Factory } from "lucide-react"
+import { SuccessMark } from "@/components/gp/success-mark"
+import { ArrowRight, GraduationCap, Factory } from "lucide-react"
 import { HOST_CATEGORIES } from "@/lib/gp/config"
 import { post } from "@/lib/gp/client"
 import { cn } from "@/lib/utils"
@@ -36,14 +37,7 @@ export function RegisterForm() {
   if (done)
     return (
       <div className="motion-safe:animate-gp-rise bg-card rounded-2xl lg:rounded-3xl p-8 shadow-sm border border-border text-center" role="status">
-        <div className="relative w-16 h-16 mx-auto mb-4">
-          <span aria-hidden="true" className="motion-safe:animate-gp-ring absolute inset-0 rounded-full bg-primary/25 motion-reduce:hidden" />
-          <div className="motion-safe:animate-gp-pop relative w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-            <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray="26" className="motion-safe:animate-gp-draw" />
-            </svg>
-          </div>
-        </div>
+        <SuccessMark />
         <h3 className="motion-safe:animate-gp-rise text-2xl font-bold text-foreground" style={{ animationDelay: ".2s" }}>Thank you for registering!</h3>
         <p className="motion-safe:animate-gp-rise mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed" style={{ animationDelay: ".3s" }}>
           The nGreenTech team will review your details and email you a detailed form. Once you are enrolled, your Super Admin receives a link to set up the Green Passport dashboard.

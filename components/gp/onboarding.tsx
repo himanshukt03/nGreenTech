@@ -1,5 +1,6 @@
 "use client"
 import * as React from "react"
+import { SuccessMark, rise } from "@/components/gp/success-mark"
 import { Building2, ClipboardList, Compass, IndianRupee, KeyRound, MapPin, Truck, User, type LucideIcon } from "lucide-react"
 import { HOST_CATEGORIES } from "@/lib/gp/config"
 import { get, parseLatLng, post } from "@/lib/gp/client"
@@ -100,15 +101,13 @@ export function OnboardingForm({ token }: { token: string }) {
 
   if (done || reg.status === "approved")
     return (
-      <div className="max-w-xl mx-auto mt-12 bg-card rounded-3xl border border-border p-8 text-center shadow-sm">
-        <div className="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
-          <ClipboardList className="w-8 h-8" />
-        </div>
-        <h1 className="text-2xl font-bold text-foreground">{reg.status === "approved" ? "You are enrolled" : "Thank you!"}</h1>
-        <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+      <div role="status" className="motion-safe:animate-gp-rise max-w-xl mx-auto mt-12 bg-card rounded-3xl border border-border p-8 text-center shadow-sm">
+        <SuccessMark />
+        <h1 className="motion-safe:animate-gp-rise text-2xl font-bold text-foreground" style={rise(0.2)}>{reg.status === "approved" ? "You are enrolled" : "Thank you!"}</h1>
+        <p className="motion-safe:animate-gp-rise mt-2 text-sm text-muted-foreground leading-relaxed" style={rise(0.3)}>
           {reg.status === "approved"
             ? "Your Green Passport account is active. Please check your email for the link to set your password."
-            : "We have received your detailed form. The nGreenTech team will review it and send your Super Admin a link to set up the dashboard."}
+            : "We have received your detailed form. The nGreenTech team will review it and email the dashboard login details to the person you named."}
         </p>
       </div>
     )
