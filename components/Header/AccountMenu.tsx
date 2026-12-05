@@ -2,7 +2,7 @@
 import { ChevronDown, KeyRound, LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { clearSessionHint, hasSessionHint } from "@/lib/gp/session-hint";
+import { clearSessionHint, markAnonymous, setSessionHint, shouldCheckSession } from "@/lib/gp/session-hint";
 
 type Me = { name: string; email: string; orgType: "school" | "host" | "reverta"; orgName: string };
 
@@ -25,15 +25,21 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" }
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!hasSessionHint()) {
+    if (!shouldCheckSession()) {
       setReady(true);
       return;
     }
     let live = true;
     fetch("/api/gp/auth/me", { credentials: "same-origin", cache: "no-store" })
       .then(async (r) => {
-        if (r.ok) return (await r.json()).user as Me;
-        if (r.status === 401) clearSessionHint();
+        if (r.ok) {
+          setSessionHint();
+          return (await r.json()).user as Me;
+        }
+        if (r.status === 401) {
+          clearSessionHint();
+          markAnonymous();
+        }
         return null;
       })
       .catch(() => null)
