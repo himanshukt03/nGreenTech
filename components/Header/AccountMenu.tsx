@@ -1,5 +1,5 @@
 "use client";
-import { KeyRound, LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -162,14 +162,6 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
           <div className="p-1.5 text-sm">
             <Link role="menuitem" href={dash} onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-dark hover:bg-primary/5">
               <LayoutDashboard className="h-4 w-4 text-primary" aria-hidden="true" /> Dashboard
-            </Link>
-            <Link
-              role="menuitem"
-              href="/green-passport/change-password"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-dark hover:bg-primary/5"
-            >
-              <KeyRound className="h-4 w-4 text-primary" aria-hidden="true" /> Change password
             </Link>
             <button role="menuitem" onClick={signOut} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-dark hover:bg-primary/5">
               <LogOut className="h-4 w-4 text-primary" aria-hidden="true" /> Sign out

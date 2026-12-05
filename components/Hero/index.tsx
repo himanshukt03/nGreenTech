@@ -140,8 +140,8 @@ const Hero = () => {
       </div>
 
       {/* Text */}
-      <div className="container relative z-10 flex h-full flex-col justify-end pb-24 sm:pb-20 md:pb-24">
-        <div className="relative min-h-[270px] sm:min-h-[250px]">
+      <div className="container relative z-10 flex h-full flex-col justify-end pb-16 sm:pb-20 md:pb-24">
+        <div className="relative min-h-[236px] sm:min-h-[250px]">
           {slides.map((slide, index) => {
             const isActive = index === active;
             return (
@@ -154,28 +154,28 @@ const Hero = () => {
                     : "pointer-events-none translate-y-4 opacity-0"
                 }`}
               >
-                <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                <span className="inline-flex rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white backdrop-blur sm:px-3 sm:py-1 sm:text-xs">
                   {slide.tag}
                 </span>
-                <h1 className="mt-4 text-3xl font-bold !leading-[1.1] text-white sm:text-4xl md:text-5xl">
+                <h1 className="mt-3 text-[25px] font-bold !leading-[1.15] tracking-tight text-white sm:mt-4 sm:text-4xl md:text-5xl">
                   <AccentTitle title={slide.title} />
                 </h1>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
+                <p className="mt-2.5 max-w-xl text-[14px] leading-relaxed text-white/80 sm:mt-4 sm:text-base md:text-lg">
                   {slide.description}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <Link
                     href="/join-us"
                     tabIndex={isActive ? 0 : -1}
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 text-[13px] font-semibold text-white shadow-btn transition hover:bg-primary/90 sm:h-11 sm:gap-2 sm:px-6 sm:text-sm"
                   >
                     Join the movement
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/about"
                     tabIndex={isActive ? 0 : -1}
-                    className="inline-flex h-11 items-center rounded-full border border-white/50 px-6 text-sm font-semibold text-white transition hover:bg-white/10"
+                    className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-white/50 bg-white/5 px-3 text-[13px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/10 sm:h-11 sm:px-6 sm:text-sm"
                   >
                     Explore our story
                   </Link>
