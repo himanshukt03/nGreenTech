@@ -51,12 +51,14 @@ export function RegisterForm() {
     )
 
   return (
-    <form onSubmit={submit} className="bg-card rounded-2xl lg:rounded-3xl p-5 sm:p-7 lg:p-8 shadow-sm border border-border space-y-4">
-      <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-muted/60 border border-border/60" role="tablist">
+    <form onSubmit={submit} className="bg-card rounded-2xl lg:rounded-3xl p-4 sm:p-7 lg:p-8 shadow-sm border border-border space-y-3 sm:space-y-4">
+      <div>
+      <div id="represent-label" className="text-xs font-medium text-foreground mb-1.5">I represent:</div>
+      <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-muted/60 border border-border/60" role="tablist" aria-labelledby="represent-label">
         {(
           [
-            ["school", "I represent a school", GraduationCap],
-            ["host", "I represent a host institution", Factory],
+            ["school", "School", GraduationCap],
+            ["host", "Host institution", Factory],
           ] as const
         ).map(([v, label, Icon]) => (
           <button
@@ -68,54 +70,55 @@ export function RegisterForm() {
               setType(v)
               setErr("")
             }}
-            className={cn("flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors", type === v ? "bg-card text-primary shadow-xs" : "text-muted-foreground hover:text-foreground")}
+            className={cn("flex items-center justify-center gap-2 px-2 py-2 sm:py-2.5 whitespace-nowrap rounded-lg text-xs sm:text-sm font-semibold transition-colors", type === v ? "bg-card text-primary shadow-xs" : "text-muted-foreground hover:text-foreground")}
           >
-            <Icon className="w-4 h-4 hidden sm:block" />
+            <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
             {label}
           </button>
         ))}
+      </div>
       </div>
 
       <div className="hidden" aria-hidden="true">
         <input tabIndex={-1} autoComplete="off" value={f.company} onChange={set("company")} name="company" />
       </div>
 
-      <Grid>
-        <Field label={type === "school" ? "School name" : "Organisation name"} required>
+      <Grid className="max-sm:grid-cols-2 max-sm:gap-x-2.5 max-sm:gap-y-3">
+        <Field className="max-sm:col-span-2" label={type === "school" ? "School name" : "Organisation name"} required>
           <TextInput value={f.orgName} onChange={set("orgName")} required />
         </Field>
-        <Field label="Area or locality in Bengaluru" required>
+        <Field className="max-sm:col-span-2" label="Area or locality in Bengaluru" required>
           <TextInput value={f.area} onChange={set("area")} placeholder="For example: Whitefield" required />
         </Field>
         <Field label="Contact person" required>
           <TextInput value={f.contactPerson} onChange={set("contactPerson")} required />
         </Field>
         <Field label="Designation">
-          <TextInput value={f.designation} onChange={set("designation")} placeholder={type === "school" ? "For example: Principal" : "For example: CSR Manager"} />
+          <TextInput value={f.designation} onChange={set("designation")} placeholder={type === "school" ? "e.g. Principal" : "e.g. CSR Manager"} />
         </Field>
-        <Field label="Phone" required>
+        <Field className={type === "host" ? "max-sm:col-span-2" : undefined} label="Phone" required>
           <TextInput type="tel" value={f.phone} onChange={set("phone")} required />
         </Field>
-        <Field label="Email" required>
+        <Field className="max-sm:col-span-2 max-sm:order-last" label="Email" required>
           <TextInput type="email" value={f.email} onChange={set("email")} required />
         </Field>
         {type === "school" ? (
-          <Field label="Approx. students in Grades 4 to 9">
+          <Field label="Students (Gr. 4–9)">
             <TextInput type="number" min={0} value={f.students} onChange={set("students")} />
           </Field>
         ) : (
           <>
-            <Field label="Category" required>
+            <Field className="max-sm:col-span-2" label="Category" required>
               <Select value={f.category} onChange={set("category")} placeholder="Choose a category" options={HOST_CATEGORIES.map((c) => ({ value: c.key, label: c.name }))} required />
             </Field>
-            <Field label="Website">
+            <Field className="max-sm:col-span-2" label="Website">
               <TextInput value={f.website} onChange={set("website")} placeholder="https://" />
             </Field>
           </>
         )}
       </Grid>
       <Field label={type === "school" ? "Anything you'd like us to know?" : "What could students see at your site?"}>
-        <TextArea rows={3} value={f.note} onChange={set("note")} />
+        <TextArea rows={2} value={f.note} onChange={set("note")} />
       </Field>
       <label className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed cursor-pointer">
         <input type="checkbox" className="mt-0.5 accent-[var(--primary)]" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} required />

@@ -4,6 +4,7 @@ import { ArrowRight, Check, Compass, MapPin, Package, Scale } from "lucide-react
 import { Button } from "@/components/ui/button"
 import { ListingCard, type ListingSummary } from "@/components/gp/shared"
 import { RegisterForm } from "@/components/gp/register-form"
+import { CategoryChips } from "@/components/gp/category-chips"
 import { GpFaq } from "@/components/gp/public-faq"
 import { PassportSpread, StampMarker, WeighmentSlip } from "@/components/gp/passport"
 import { serverApi } from "@/lib/gp/server-api"
@@ -82,7 +83,7 @@ export default async function GreenPassportPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="relative pt-[88px] pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-10 lg:min-h-[100svh] lg:flex lg:items-center px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative pt-[88px] pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-10 max-sm:min-h-[100svh] max-sm:flex max-sm:flex-col lg:min-h-[100svh] lg:flex lg:items-center px-4 sm:px-6 lg:px-8 overflow-hidden">
         {/* Same background treatment as the home hero: soft gradient, dithered by a faint pattern so it does not band */}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" aria-hidden="true" />
         <div
@@ -92,7 +93,7 @@ export default async function GreenPassportPage() {
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23000000' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           }}
         />
-        <div className="relative max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-10 lg:gap-16 items-center">
+        <div className="relative max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-10 lg:gap-16 items-center max-sm:flex-1 max-sm:content-evenly">
           <div className="order-2 lg:order-1">
             <div className="hidden sm:block">
               <Eyebrow>Green Passport · for Bengaluru schools</Eyebrow>
@@ -100,10 +101,10 @@ export default async function GreenPassportPage() {
             <h1 className="text-[28px] sm:text-4xl lg:text-[44px] font-semibold text-foreground leading-[1.1] tracking-tight text-balance">
               Old gadgets become <span className="text-primary">field trips</span> for students
             </h1>
-            <p className="mt-3 sm:mt-5 text-[15px] sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+            <p className="mt-5 text-[15px] sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
               Every kilogram of e-waste your students collect earns nGreen Credits, which unlock visits to factories, labs and tech companies.
             </p>
-            <div className="mt-5 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3">
+            <div className="mt-8 grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3">
               <Button size="lg" className="h-10 sm:h-12 rounded-lg sm:rounded-xl px-2 has-[>svg]:px-2 sm:px-6 sm:has-[>svg]:px-6 gap-1.5 sm:gap-2 text-[13px] sm:text-sm font-semibold" asChild>
                 <Link href="#register">
                   <span>Register <span className="hidden sm:inline">your </span>school</span>
@@ -116,7 +117,7 @@ export default async function GreenPassportPage() {
                 </Link>
               </Button>
             </div>
-            <p className="mt-3 sm:mt-5 text-sm text-muted-foreground">
+            <p className="mt-5 text-sm text-muted-foreground">
               Already enrolled?{" "}
               <Link href="/green-passport/login" className="text-primary font-medium hover:underline">
                 Sign in
@@ -155,28 +156,30 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#EAF2EC] border-y border-[#D9E7DE]">
+      <section id="how" className="py-12 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#EAF2EC] border-y border-[#D9E7DE]">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-2xl">
             <Eyebrow>How it works</Eyebrow>
             <H2>Four steps from a drawer at home to a day out</H2>
           </div>
-          <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <ol className="mt-6 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {STEPS.map(([title, text, Icon], i) => (
               <li
                 key={title}
-                className="group relative rounded-2xl border border-[#D2E3D8] bg-white p-6 shadow-[0_1px_2px_rgba(15,61,36,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_-12px_rgba(15,61,36,0.25)]"
+                className="group relative rounded-2xl border border-[#D2E3D8] bg-white p-4 sm:p-6 max-sm:flex max-sm:items-start max-sm:gap-3.5 shadow-[0_1px_2px_rgba(15,61,36,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_-12px_rgba(15,61,36,0.25)]"
               >
                 <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
                   <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
-                  <span className="absolute right-3 top-1 select-none text-7xl font-bold leading-none text-primary/[0.08]">{i + 1}</span>
+                  <span className="absolute right-3 top-1 select-none text-5xl sm:text-7xl font-bold leading-none text-primary/[0.08]">{i + 1}</span>
                 </div>
-                <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
+                <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white">
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                 </div>
-                <p className="relative mt-5 text-xs font-semibold uppercase tracking-wider text-primary">Step {i + 1}</p>
-                <h3 className="relative mt-1 text-lg font-semibold text-foreground">{title}</h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <div className="relative min-w-0 sm:mt-5">
+                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-primary">Step {i + 1}</p>
+                  <h3 className="mt-0.5 sm:mt-1 text-base sm:text-lg font-semibold text-foreground">{title}</h3>
+                  <p className="mt-1 sm:mt-2 text-[13px] sm:text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </div>
                 {i < STEPS.length - 1 && (
                   <ArrowRight className="absolute -right-[18px] top-1/2 z-10 hidden h-4 w-4 -translate-y-1/2 rounded-full bg-[#EAF2EC] text-primary lg:block" aria-hidden="true" />
                 )}
@@ -260,23 +263,9 @@ export default async function GreenPassportPage() {
               Host institutions in and around Bengaluru, from assembly lines to research campuses. Each listing shows what students will see and learn. Host names and addresses stay private until a school&apos;s booking is confirmed.
             </p>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-2.5">
-            {HOST_CATEGORIES.map((c) => {
-              const live = hostCounts[c.key] ?? 0
-              return (
-                <li
-                  key={c.key}
-                  title={c.subs.join(", ")}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/15 bg-primary/5 text-sm font-medium text-foreground"
-                >
-                  {c.name}
-                  {live > 0 && <span className="text-xs font-semibold text-primary tabular-nums">{live}</span>}
-                </li>
-              )
-            })}
-          </ul>
+          <CategoryChips items={HOST_CATEGORIES.map((c) => ({ key: c.key, name: c.name, title: c.subs.join(", "), live: hostCounts[c.key] ?? 0 }))} />
 
-          <div className="mt-14 mb-6 flex items-baseline justify-between gap-4">
+          <div className="mt-8 sm:mt-14 mb-4 sm:mb-6 flex items-baseline justify-between gap-4">
             <h3 className="text-xl font-semibold tracking-tight text-foreground">Visits open now</h3>
             {featured.length > 0 && <span className="text-sm text-muted-foreground tabular-nums">{featured.length} {featured.length === 1 ? "host" : "hosts"}</span>}
           </div>
@@ -337,7 +326,7 @@ export default async function GreenPassportPage() {
       </section>
 
       {/* Register */}
-      <section id="register" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-border/60">
+      <section id="register" className="py-12 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-border/60">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
           <div className="lg:col-span-2">
             <Eyebrow>Join Green Passport</Eyebrow>
