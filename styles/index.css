@@ -8,6 +8,11 @@
   body {
     font-family: "Inter", sans-serif;
   }
+
+  /* Page sections that links jump to (#register, #how) start just below the fixed 76px header, not under it. */
+  section[id] {
+    scroll-margin-top: 76px;
+  }
 }
 
 @layer components {

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
+import HashLinkScroller from "@/components/HashLinkScroller";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 
@@ -15,6 +16,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   if (DASHBOARD.test(pathname)) return <>{children}</>;
   return (
     <>
+      <HashLinkScroller />
       <Header />
       {children}
       <Footer />

@@ -134,7 +134,14 @@ const Header = () => {
             : "invisible max-h-0 opacity-0"
         }`}
       >
-        <nav aria-label="Mobile" className="px-4 pb-5 pt-3 sm:px-6">
+        <nav
+          aria-label="Mobile"
+          className="px-4 pb-5 pt-3 sm:px-6"
+          // A link to a section of the current page doesn't change the pathname, so close the menu on any link click.
+          onClick={(e) => {
+            if ((e.target as Element).closest("a")) setOpen(false);
+          }}
+        >
           <AccountMenu variant="mobile-top" />
           <ul className="mt-1 divide-y divide-stroke/60">
             {menuData.map((item) => {
