@@ -11,6 +11,7 @@ export async function POST(request: NextRequest) {
 
   try {
     revalidatePath('/')
+    revalidatePath('/ngreen-army')
     return NextResponse.json({ revalidated: true, now: Date.now() })
   } catch (err) {
     return NextResponse.json({ message: 'Error revalidating' }, { status: 500 })

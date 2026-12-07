@@ -496,7 +496,10 @@ export function SchoolTrip({ id }: { id: string }) {
     setPaying(true)
     try {
       const o = await post<any>(`/school/bookings/${t.id}/pay`)
-      if (o.demo) return setDemo({ amount: o.amount })
+      if (o.demo) {
+        setPaying(false)
+        return setDemo({ amount: o.amount })
+      }
       await loadRazorpay()
       const rzp = new window.Razorpay!({
         key: o.keyId,
@@ -514,15 +517,15 @@ export function SchoolTrip({ id }: { id: string }) {
           } catch (e) {
             toast.error((e as Error).message)
           }
+          setPaying(false)
           reload()
         },
         modal: { ondismiss: () => setPaying(false) },
       })
       rzp.on("payment.failed", (r) => toast.error(r?.error?.description || "Payment failed"))
-      rzp.open()
+      rzp.open() // stays "paying" until the checkout is dismissed or completed, so it cannot be opened twice
     } catch (e) {
       toast.error((e as Error).message)
-    } finally {
       setPaying(false)
     }
   }

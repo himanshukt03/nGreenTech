@@ -57,6 +57,7 @@ const useWeb3FormSubmit = (
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
 

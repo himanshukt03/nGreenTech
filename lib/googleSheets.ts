@@ -87,8 +87,8 @@ export async function fetchLeaderboard(sheetId = process.env.GOOGLE_SHEET_ID!): 
         position: r.position ? Number(r.position) : undefined,
         name: r.name ?? '',
         // Handle "16 kgs" format - extract just the number
-        kgs: r.kgs ? Number(String(r.kgs).replace(/[^\d.]/g, '')) : 0,
-        points: r.points ? Number(r.points) : undefined,
+        kgs: Number(String(r.kgs ?? '').replace(/[^\d.]/g, '')) || 0,
+        points: Number(String(r.points ?? '').replace(/[^\d.]/g, '')) || 0,
       }))
       .sort((a, b) => (a.position ?? 999) - (b.position ?? 999))
   } catch {

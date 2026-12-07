@@ -8,6 +8,9 @@ export default function robots(): MetadataRoute.Robots {
       // Green Passport dashboards, account pages and the API proxy are private.
       disallow: [
         "/api/",
+        "/blog",
+        "/blog-details",
+        "/blog-sidebar",
         "/green-passport/school",
         "/green-passport/host",
         "/green-passport/reverta",

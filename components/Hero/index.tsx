@@ -129,8 +129,8 @@ const Hero = () => {
       aria-roledescription="carousel"
       aria-label="nGreenTech focus areas"
       className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-neutral-900 pt-[76px]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onPointerEnter={(e) => e.pointerType !== "touch" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType !== "touch" && setPaused(false)}
     >
       {/* Photos */}
       <div className="absolute inset-0">

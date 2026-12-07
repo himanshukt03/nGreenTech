@@ -326,9 +326,12 @@ export function RevertaSchool({ id }: { id: string }) {
   const [tab, setTab] = React.useState<"trips" | "pickups" | "ledger" | "users">("trips")
   const [adj, setAdj] = React.useState<{ delta: string; note: string } | null>(null)
   const [link, setLink] = React.useState<{ link?: string | null; emailed?: boolean } | null>(null)
+  const [adjBusy, setAdjBusy] = React.useState(false)
   if (!s) return <Loading />
   const p = s.profile
   const adjust = async () => {
+    if (adjBusy) return // a double click must not apply the credit change twice
+    setAdjBusy(true)
     try {
       await post(`/admin/schools/${s.id}/adjust`, adj)
       toast.success("Credits adjusted")
@@ -336,6 +339,8 @@ export function RevertaSchool({ id }: { id: string }) {
       reload()
     } catch (e) {
       toast.error((e as Error).message)
+    } finally {
+      setAdjBusy(false)
     }
   }
   const setStatus = async (status: string) => {
@@ -380,7 +385,7 @@ export function RevertaSchool({ id }: { id: string }) {
         {tab === "ledger" && <Table rows={s.ledger} columns={[{ label: "Date", render: (x: any) => fmtDate(x.createdAt) }, { label: "Reason", render: (x: any) => x.reason }, { label: "Note", render: (x: any) => x.note }, { label: "Credits", align: "right", render: (x: any) => <b className={x.delta > 0 ? "text-primary" : "text-destructive"}>{x.delta > 0 ? "+" : ""}{x.delta}</b> }]} />}
         {tab === "users" && <OrgUsersManager orgId={s.id} orgType="school" users={s.users} onChanged={reload} />}
       </Card>
-      <Modal open={!!adj} onClose={() => setAdj(null)} title="Adjust nGreen Credits" footer={<><Btn variant="outline" onClick={() => setAdj(null)}>Cancel</Btn><Btn onClick={adjust}>Save adjustment</Btn></>}>
+      <Modal open={!!adj} onClose={() => setAdj(null)} title="Adjust nGreen Credits" footer={<><Btn variant="outline" onClick={() => setAdj(null)}>Cancel</Btn><Btn loading={adjBusy} onClick={adjust}>Save adjustment</Btn></>}>
         {adj && (
           <>
             <Field label="Change" hint="Use a minus sign to deduct."><TextInput type="number" value={adj.delta} onChange={(e) => setAdj({ ...adj, delta: e.target.value })} /></Field>
@@ -676,7 +681,8 @@ export function RevertaFinance() {
     }
   }
   const refundDone = async (b: AdminBooking) => {
-    const r = window.prompt("Bank or UPI reference for the refund (optional)") ?? ""
+    const r = window.prompt("Bank or UPI reference for the refund (optional)")
+    if (r === null) return // Cancel: nothing was refunded, so do not record it
     try {
       await post(`/admin/bookings/${b.id}/refund-done`, { ref: r })
       reload()

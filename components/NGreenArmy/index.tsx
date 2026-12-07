@@ -234,7 +234,7 @@ const NGreenArmy = ({ leaderboard: sheetLeaderboard }: NGreenArmyProps) => {
                         {leader.name}
                       </p>
                       <p className="shrink-0 text-sm text-body-color">
-                        {leader.kgs} kg
+                        {leader.kgs ?? 0} kg
                       </p>
                     </div>
                     <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-primary/10">
@@ -245,7 +245,7 @@ const NGreenArmy = ({ leaderboard: sheetLeaderboard }: NGreenArmyProps) => {
                     </div>
                   </div>
                   <p className="w-16 shrink-0 text-right text-sm font-semibold text-primary sm:w-20">
-                    {leader.points} pts
+                    {leader.points ?? 0} pts
                   </p>
                 </li>
               );

@@ -102,7 +102,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
     // A signed-in visitor: keep a quiet circle in the slot until the profile arrives, rather than flashing "Sign in".
     if (pending && !mobile) return (
         <span
-          className="hidden h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary ring-1 ring-primary/15 xl:flex"
+          className="hidden h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary ring-1 ring-primary/15 lg:flex"
           aria-hidden="true"
         >
           {hinted}
@@ -114,7 +114,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
         className={
           mobile
             ? "flex h-10 items-center justify-center rounded-full border border-primary text-sm font-semibold text-primary transition hover:bg-primary/5"
-            : "hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-dark/80 transition-colors hover:bg-primary/5 hover:text-primary xl:block"
+            : "hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-dark/80 transition-colors hover:bg-primary/5 hover:text-primary lg:block xl:px-4"
         }
       >
         Sign in
@@ -155,7 +155,7 @@ const AccountMenu = ({ variant = "desktop" }: { variant?: "desktop" | "mobile" |
   }
 
   return (
-    <div ref={box} className="relative hidden xl:block">
+    <div ref={box} className="relative hidden lg:block">
       <button
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"

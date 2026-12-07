@@ -128,8 +128,8 @@ export function downloadCsv(name: string, rows: Record<string, unknown>[]) {
   const keys = Object.keys(rows[0])
   const cell = (v: unknown) => {
     let s = String(v ?? "")
-    // Prevent spreadsheet formula injection.
-    if (/^[=+\-@]/.test(s)) s = "'" + s
+    // Prevent spreadsheet formula injection (text only: real negative numbers stay numbers).
+    if (typeof v === "string" && /^[=+\-@]/.test(s)) s = "'" + s
     return `"${s.replace(/"/g, '""')}"`
   }
   const blob = new Blob([[keys.join(","), ...rows.map((r) => keys.map((k) => cell(r[k])).join(","))].join("\n")], { type: "text/csv" })
@@ -137,4 +137,5 @@ export function downloadCsv(name: string, rows: Record<string, unknown>[]) {
   a.href = URL.createObjectURL(blob)
   a.download = name
   a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }

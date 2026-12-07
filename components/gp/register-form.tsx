@@ -123,11 +123,7 @@ export function RegisterForm() {
       <label className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed cursor-pointer">
         <input type="checkbox" className="mt-0.5 accent-[var(--primary)]" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} required />
         <span>
-          I agree that nGreenTech may contact me about Green Passport and store these details as described in the{" "}
-          <a href="/privacy" className="text-primary font-medium hover:underline">
-            privacy policy
-          </a>
-          .
+          I agree that nGreenTech may contact me about Green Passport and store these details to process my registration.
         </span>
       </label>
       <ErrorNote>{err}</ErrorNote>

@@ -467,6 +467,7 @@ export function ManageBooking({ b, onClose, onChanged }: { b: any | null; onClos
   }, [b?.id])
   if (!b) return <Modal open={false} onClose={onClose} title="" children={null} />
   const run = async (key: string, fn: () => Promise<unknown>, ok: string) => {
+    if (busy) return // one action at a time: Accept and Decline (or Cancel and Complete) must never both go out
     setErr("")
     setBusy(key)
     try {
