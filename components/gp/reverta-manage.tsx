@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Pencil, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { can, HOST_CATEGORIES, ROLES, ROLE_LABELS, type Role } from "@/lib/gp/config"
-import { fmtDate, fmtDay, get, inr, parseLatLng, patch, post, del, useApi } from "@/lib/gp/client"
+import { fmtDate, fmtDay, get, inr, parseLatLng, patch, post, del, useApi, useOnce } from "@/lib/gp/client"
 import { Badge, Btn, Card, ErrorNote, Field, Grid, Loading, Modal, Muted, Notice, Select, StatusBadge, Table, TextArea, TextInput, useForm } from "./ui"
 import { CredentialsResult, LinkResult, PhotoUploader, type Credentials, type Photo } from "./shared"
 import { useGpUser } from "./session"
@@ -62,6 +62,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => <div class
 
 // ---------------------------------------------------------------- add a school
 export function AddSchool() {
+  const once = useOnce()
   const router = useRouter()
   const [open, setOpen] = React.useState(false)
   const [name, setName] = React.useState("")
@@ -70,7 +71,7 @@ export function AddSchool() {
   const [err, setErr] = React.useState("")
   const [busy, setBusy] = React.useState(false)
   const [done, setDone] = React.useState<(Link & { orgId?: number }) | null>(null)
-  const save = async () => {
+  const save = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -82,7 +83,7 @@ export function AddSchool() {
     } finally {
       setBusy(false)
     }
-  }
+  })
   return (
     <>
       <Btn icon={Plus} onClick={() => { setName(""); setProfile({}); sa.setV({ superAdminName: "", superAdminEmail: "", superAdminPhone: "" }); setErr(""); setOpen(true) }}>Add school</Btn>
@@ -105,12 +106,13 @@ export function AddSchool() {
 
 // ---------------------------------------------------------------- edit an organisation's name, contact and bank details
 export function EditOrg({ orgId, type, name, profile, onSaved }: { orgId: number; type: "school" | "host"; name: string; profile: Record<string, string>; onSaved: () => void }) {
+  const once = useOnce()
   const [open, setOpen] = React.useState(false)
   const [n, setN] = React.useState(name)
   const [p, setP] = React.useState<Record<string, string>>({})
   const [err, setErr] = React.useState("")
   const [busy, setBusy] = React.useState(false)
-  const save = async () => {
+  const save = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -123,7 +125,7 @@ export function EditOrg({ orgId, type, name, profile, onSaved }: { orgId: number
     } finally {
       setBusy(false)
     }
-  }
+  })
   return (
     <>
       <Btn size="sm" variant="outline" icon={Pencil} onClick={() => { setN(name); setP(Object.fromEntries(Object.entries(profile ?? {}).map(([k, v]) => [k, v == null ? "" : String(v)]))); setErr(""); setOpen(true) }}>Edit details</Btn>
@@ -138,6 +140,7 @@ export function EditOrg({ orgId, type, name, profile, onSaved }: { orgId: number
 
 // ---------------------------------------------------------------- add a host (organisation, listing and Super Admin)
 export function AddHost() {
+  const once = useOnce()
   const router = useRouter()
   const [open, setOpen] = React.useState(false)
   const blank = { name: "", category: "research", subcategory: "", tripType: "regular", hostPrice: "", title: "", overview: "", whatYouSee: "", experience: "", duration: "", minGroup: "40", maxGroup: "60", facilities: "", siteRules: "", area: "", address: "", publish: false }
@@ -151,7 +154,7 @@ export function AddHost() {
   const [done, setDone] = React.useState<(Link & { listingId?: number }) | null>(null)
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setV((s) => ({ ...s, [k]: e.target.value }))
   const cat = HOST_CATEGORIES.find((c) => c.key === v.category)
-  const save = async () => {
+  const save = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -189,7 +192,7 @@ export function AddHost() {
     } finally {
       setBusy(false)
     }
-  }
+  })
   return (
     <>
       <Btn icon={Plus} onClick={() => { setV(blank); setProfile({}); setPhotos([]); setMapText(""); sa.setV({ superAdminName: "", superAdminEmail: "", superAdminPhone: "" }); setErr(""); setOpen(true) }}>Add host</Btn>
@@ -241,11 +244,12 @@ export function AddHost() {
 
 // ---------------------------------------------------------------- availability of a listing
 export function SlotsManager({ listingId, slots, onChanged }: { listingId: number; slots: any[]; onChanged: () => void }) {
+  const once = useOnce()
   const user = useGpUser()
   const editable = can(user, "listings")
   const f = useForm({ date: tomorrowIst(), startTime: "10:00", endTime: "12:00", repeatWeeks: "1" })
   const [busy, setBusy] = React.useState(false)
-  const add = async () => {
+  const add = once(async () => {
     setBusy(true)
     try {
       const r = await post<{ created: number; skipped: number }>(`/admin/listings/${listingId}/slots`, f.v)
@@ -256,15 +260,15 @@ export function SlotsManager({ listingId, slots, onChanged }: { listingId: numbe
     } finally {
       setBusy(false)
     }
-  }
-  const remove = async (id: number) => {
+  })
+  const remove = once(async (id: number) => {
     try {
       await del(`/admin/listings/${listingId}/slots/${id}`)
       onChanged()
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
   return (
     <div>
       {editable && (
@@ -292,6 +296,7 @@ export function SlotsManager({ listingId, slots, onChanged }: { listingId: numbe
 
 // ---------------------------------------------------------------- users of any organisation
 export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: number; orgType: "school" | "host"; users: any[]; onChanged: () => void }) {
+  const once = useOnce()
   const me = useGpUser()
   const manage = can(me, "orgs")
   const [adding, setAdding] = React.useState(false)
@@ -301,7 +306,7 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
   const [busy, setBusy] = React.useState(false)
   const roles = ROLES[orgType]
   const f = useForm({ name: "", email: "", phone: "", role: "admin" as string })
-  const add = async () => {
+  const add = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -314,8 +319,8 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
     } finally {
       setBusy(false)
     }
-  }
-  const update = async (u: any, body: { role?: string; active?: boolean }) => {
+  })
+  const update = once(async (u: any, body: { role?: string; active?: boolean }) => {
     try {
       await patch(`/admin/orgs/${orgId}/users/${u.id}`, body)
       toast.success("User updated")
@@ -323,8 +328,8 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const tempPassword = async (u: any) => {
+  })
+  const tempPassword = once(async (u: any) => {
     if (!window.confirm(`Issue a new temporary password for ${u.name}? Their current password will stop working immediately.`)) return
     try {
       setCred(await post(`/admin/orgs/${orgId}/users/${u.id}/temp-password`))
@@ -332,14 +337,14 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const reset = async (u: any) => {
+  })
+  const reset = once(async (u: any) => {
     try {
       setLink(await post(`/admin/orgs/${orgId}/users/${u.id}/reset-password`))
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
   return (
     <div>
       {manage && (
@@ -384,7 +389,8 @@ export function OrgUsersManager({ orgId, orgType, users, onChanged }: { orgId: n
 
 // ---------------------------------------------------------------- book a trip for a school
 export function NewTrip({ schoolId, schoolName, available, onDone }: { schoolId: number; schoolName: string; available: number; onDone: () => void }) {
-  const { data: hosts } = useApi<any[]>("/admin/hosts")
+  const once = useOnce()
+  const { data: hosts, error } = useApi<any[]>("/admin/hosts")
   const [open, setOpen] = React.useState(false)
   const [listingId, setListingId] = React.useState("")
   const [slots, setSlots] = React.useState<any[] | null>(null)
@@ -405,7 +411,7 @@ export function NewTrip({ schoolId, schoolName, available, onDone }: { schoolId:
     }
   }
   const chosen = choices.find((h) => String(h.id) === listingId)
-  const save = async () => {
+  const save = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -418,14 +424,14 @@ export function NewTrip({ schoolId, schoolName, available, onDone }: { schoolId:
     } finally {
       setBusy(false)
     }
-  }
+  })
   return (
     <>
       <Btn size="sm" variant="outline" icon={Plus} onClick={() => { setListingId(""); setSlots(null); f.setV({ slotId: "", students: "40", teachers: "2", notes: "" }); setErr(""); setOpen(true) }}>Book a trip</Btn>
       <Modal open={open} onClose={() => setOpen(false)} title={`Book a trip for ${schoolName}`} footer={<><Btn variant="outline" onClick={() => setOpen(false)}>Cancel</Btn><Btn loading={busy} disabled={!listingId || !f.v.slotId} onClick={save}>Request trip</Btn></>}>
         <Notice>The school has {available} available credits. The trip uses the school&apos;s credits and follows the normal flow: the host accepts, then payment confirms it.</Notice>
         {!hosts ? (
-          <Loading />
+          <Loading error={error} />
         ) : (
           <>
             <Field label="Host" required>
@@ -503,7 +509,7 @@ export function ManageBooking({ b, onClose, onChanged }: { b: any | null; onClos
       )}
 
       {canPay && b.status === "awaiting_payment" && (
-        <Card title="Record a payment received outside Razorpay" sub={`Bank transfer, cheque or cash for ${inr(b.amount)}. This confirms the trip and uses the school's credits.`}>
+        <Card title="Record a bank transfer received" sub={`Bank transfer, cheque or cash for ${inr(b.amount)}. This confirms the trip and uses the school's credits.`}>
           <Field label="Reference" required hint="UTR, cheque number or receipt number"><TextInput value={ref} onChange={(e) => setRef(e.target.value)} /></Field>
           <div className="mt-3"><Btn disabled={ref.trim().length < 3} loading={busy === "pay"} onClick={() => run("pay", () => post(`/admin/bookings/${b.id}/mark-paid`, { ref }), "Payment recorded. Trip confirmed.")}>Record payment and confirm</Btn></div>
         </Card>
@@ -518,7 +524,7 @@ export function ManageBooking({ b, onClose, onChanged }: { b: any | null; onClos
 
       {canBook && ["requested", "awaiting_payment", "confirmed"].includes(b.status) && (
         <Card title="Cancel this trip">
-          {b.paidAt && <Notice tone="warn">This trip is paid. The school&apos;s {b.creditsCost} credits will be returned and {inr(b.paidAmount)} refunded{b.razorpayPaymentId?.startsWith("offline_") ? " manually (it was paid outside Razorpay)" : ""}.</Notice>}
+          {b.paidAt && <Notice tone="warn">This trip is paid. The school&apos;s {b.creditsCost} credits will be returned and {inr(b.paidAmount)} refunded by bank transfer (record it under Finance once sent).</Notice>}
           <Field label="Reason (shared with the school and host)" required><TextArea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
           <div className="mt-3"><Btn variant="destructive" disabled={reason.trim().length < 3} loading={busy === "cancel"} onClick={() => run("cancel", () => post(`/admin/bookings/${b.id}/cancel`, { reason }), "Trip cancelled")}>Cancel trip</Btn></div>
         </Card>

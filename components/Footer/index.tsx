@@ -176,8 +176,11 @@ const Footer = () => {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/10 py-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} nGreenTech. All rights reserved.</p>
-          <p>
-            A company registered under Section 8 of the Companies Act, 2013.
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>A company registered under Section 8 of the Companies Act, 2013.</span>
+            <Link href="/privacy" className="transition hover:text-white">
+              Privacy Policy
+            </Link>
           </p>
         </div>
       </div>

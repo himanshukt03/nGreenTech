@@ -6,7 +6,7 @@ import { CalendarDays, CheckCircle2, Coins, Compass, Lock, Map, Printer, Recycle
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { can, EWASTE_CATEGORIES } from "@/lib/gp/config"
-import { fmtDate, fmtDay, inr, num, patch, post, tripTypeLabel, useApi } from "@/lib/gp/client"
+import { fmtDate, fmtDay, inr, num, patch, post, tripTypeLabel, useApi, useOnce } from "@/lib/gp/client"
 import {
   Badge,
   Btn,
@@ -326,6 +326,7 @@ type ListingDetail = ListingSummary & {
 }
 
 export function SchoolListing({ id }: { id: string }) {
+  const once = useOnce()
   const user = useGpUser()
   const router = useRouter()
   const { data: l, error } = useApi<ListingDetail>(`/school/listings/${id}`)
@@ -343,7 +344,7 @@ export function SchoolListing({ id }: { id: string }) {
       </div>
     )
   const students = Number(f.students) || 0
-  const request = async () => {
+  const request = once(async () => {
     setErr("")
     if (!slot) return setErr("Please choose a date.")
     setBusy(true)
@@ -355,7 +356,7 @@ export function SchoolListing({ id }: { id: string }) {
       setErr((e as Error).message)
       setBusy(false)
     }
-  }
+  })
   return (
     <div>
       <PageHeader back={{ href: `${base}/explore`, label: "Explore trips" }} title={l.title} sub={`${l.categoryName} · ${l.subcategory} · ${l.area}`} action={<Badge tone={l.tripType === "high" ? "dark" : "green"}>{tripTypeLabel(l.tripType)} host</Badge>} />
@@ -420,7 +421,7 @@ export function SchoolListing({ id }: { id: string }) {
             ) : (
               <Notice>Your role can view trips. Ask your Super Admin or an Admin to request one.</Notice>
             )}
-            <Muted>You won&apos;t pay yet. The host confirms the date first; then you pay online to confirm.</Muted>
+            <Muted>You won&apos;t pay yet. The host confirms the date first; then you pay by bank transfer to confirm.</Muted>
           </div>
         </Card>
       </div>
@@ -457,23 +458,6 @@ export function SchoolTrips() {
   )
 }
 
-declare global {
-  interface Window {
-    Razorpay?: new (opts: Record<string, unknown>) => { open: () => void; on: (e: string, cb: (r: any) => void) => void }
-  }
-}
-
-function loadRazorpay() {
-  return new Promise<void>((resolve, reject) => {
-    if (window.Razorpay) return resolve()
-    const s = document.createElement("script")
-    s.src = "https://checkout.razorpay.com/v1/checkout.js"
-    s.onload = () => resolve()
-    s.onerror = () => reject(new Error("Could not load the payment window. Please check your connection."))
-    document.body.appendChild(s)
-  })
-}
-
 const STEPS: [string, string][] = [
   ["requested", "Requested"],
   ["awaiting_payment", "Host accepted"],
@@ -482,64 +466,16 @@ const STEPS: [string, string][] = [
 ]
 
 export function SchoolTrip({ id }: { id: string }) {
+  const once = useOnce()
   const user = useGpUser()
   const { data: t, error, reload } = useApi<Trip>(`/school/bookings/${id}`)
-  const [paying, setPaying] = React.useState(false)
-  const [demo, setDemo] = React.useState<{ amount: number } | null>(null)
   const [withdraw, setWithdraw] = React.useState(false)
   const [fb, setFb] = React.useState({ rating: 0, feedback: "" })
   if (error) return <ErrorNote>{error}</ErrorNote>
   if (!t) return <Loading />
   const stepIndex = STEPS.findIndex(([s]) => s === t.status)
 
-  const pay = async () => {
-    setPaying(true)
-    try {
-      const o = await post<any>(`/school/bookings/${t.id}/pay`)
-      if (o.demo) {
-        setPaying(false)
-        return setDemo({ amount: o.amount })
-      }
-      await loadRazorpay()
-      const rzp = new window.Razorpay!({
-        key: o.keyId,
-        amount: o.amount * 100,
-        currency: "INR",
-        order_id: o.orderId,
-        name: "nGreenTech · Green Passport",
-        description: `Trip ${o.code}`,
-        prefill: { name: o.schoolName, email: o.email, contact: o.phone },
-        theme: { color: "#059669" },
-        handler: async (res: Record<string, string>) => {
-          try {
-            await post(`/school/bookings/${t.id}/verify`, res)
-            toast.success("Payment successful. Your trip is confirmed.")
-          } catch (e) {
-            toast.error((e as Error).message)
-          }
-          setPaying(false)
-          reload()
-        },
-        modal: { ondismiss: () => setPaying(false) },
-      })
-      rzp.on("payment.failed", (r) => toast.error(r?.error?.description || "Payment failed"))
-      rzp.open() // stays "paying" until the checkout is dismissed or completed, so it cannot be opened twice
-    } catch (e) {
-      toast.error((e as Error).message)
-      setPaying(false)
-    }
-  }
-  const demoPay = async () => {
-    try {
-      await post(`/school/bookings/${t.id}/verify`, { demo: true })
-      setDemo(null)
-      toast.success("Demo payment recorded. Trip confirmed.")
-      reload()
-    } catch (e) {
-      toast.error((e as Error).message)
-    }
-  }
-  const doWithdraw = async () => {
+  const doWithdraw = once(async () => {
     try {
       await post(`/school/bookings/${t.id}/cancel`, { reason: "Withdrawn by the school" })
       setWithdraw(false)
@@ -548,8 +484,8 @@ export function SchoolTrip({ id }: { id: string }) {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const sendFeedback = async () => {
+  })
+  const sendFeedback = once(async () => {
     try {
       await post(`/school/bookings/${t.id}/feedback`, fb)
       toast.success("Thank you for your feedback")
@@ -557,7 +493,7 @@ export function SchoolTrip({ id }: { id: string }) {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
 
   return (
     <div>
@@ -566,16 +502,10 @@ export function SchoolTrip({ id }: { id: string }) {
         <div className="space-y-5">
           {t.status === "awaiting_payment" && (
             <Notice tone="warn">
-              <b>The host has accepted your request.</b> Pay {inr(t.amount)} to confirm the trip.
+              <b>The host has accepted your request.</b> Please pay {inr(t.amount)} by bank transfer to confirm the trip.
               {t.hostNote && <> Host&apos;s note: “{t.hostNote}”</>}
-              <div className="mt-3">
-                {can(user, "pay") ? (
-                  <Btn loading={paying} onClick={pay}>
-                    Pay {inr(t.amount)} online
-                  </Btn>
-                ) : (
-                  <span>Ask your Super Admin or Finance user to complete the payment.</span>
-                )}
+              <div className="mt-3 text-sm">
+                Payment is made by bank transfer, not on this site. The nGreenTech team will share the bank details with you; once your transfer is received, they confirm the trip.
               </div>
             </Notice>
           )}
@@ -669,10 +599,6 @@ export function SchoolTrip({ id }: { id: string }) {
         </div>
       </div>
 
-      <Modal open={!!demo} onClose={() => setDemo(null)} title="Demo payment" footer={<><Btn variant="outline" onClick={() => setDemo(null)}>Cancel</Btn><Btn onClick={demoPay}>Simulate successful payment</Btn></>}>
-        <Notice tone="warn">Razorpay keys are not configured, so this environment is in demo payment mode. No money will be charged.</Notice>
-        <p className="text-sm">Amount: <b>{demo && inr(demo.amount)}</b> for trip {t.code}.</p>
-      </Modal>
       <Modal open={withdraw} onClose={() => setWithdraw(false)} title="Withdraw this request?" footer={<><Btn variant="outline" onClick={() => setWithdraw(false)}>Keep it</Btn><Btn variant="destructive" onClick={doWithdraw}>Withdraw</Btn></>}>
         <p className="text-sm text-muted-foreground">Your reserved credits will be released and the date offered to other schools.</p>
       </Modal>
@@ -682,9 +608,9 @@ export function SchoolTrip({ id }: { id: string }) {
 
 export function SchoolPrint({ id, kind }: { id: string; kind: "certificate" | "receipt" }) {
   const user = useGpUser()
-  const { data: t } = useApi<Trip>(`/school/bookings/${id}`)
+  const { data: t, error } = useApi<Trip>(`/school/bookings/${id}`)
   const [name, setName] = React.useState("")
-  if (!t) return <Loading />
+  if (!t) return <Loading error={error} />
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3 mb-6 print:hidden">
@@ -744,13 +670,13 @@ export function SchoolPrint({ id, kind }: { id: string; kind: "certificate" | "r
 type PickupRow = { id: number; scheduledDate: string; status: string; weights: Record<string, number>; totalKg: number | null; credits: number | null }
 
 export function SchoolPickups() {
-  const { data } = useApi<PickupRow[]>("/school/pickups")
+  const { data, error } = useApi<PickupRow[]>("/school/pickups")
   const [slip, setSlip] = React.useState<PickupRow | null>(null)
   return (
     <div>
       <PageHeader title="E-waste pickups" sub="nGreenTech collects from your school every month. One nGreen Credit for every kilogram of total weight." />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={data}
             empty="No pickups yet."
@@ -784,7 +710,7 @@ const LEDGER: Record<string, string> = { pickup: "E-waste pickup", trip: "Trip b
 
 export function SchoolCredits() {
   const { data: s } = useApi<Summary>("/school/summary")
-  const { data } = useApi<{ id: number; delta: number; reason: string; note: string | null; createdAt: string }[]>("/school/ledger")
+  const { data, error } = useApi<{ id: number; delta: number; reason: string; note: string | null; createdAt: string }[]>("/school/ledger")
   return (
     <div>
       <PageHeader title="nGreen Credits" sub="Every credit earned and spent." action={s && <TierBadge tier={s.tier} />} />
@@ -797,7 +723,7 @@ export function SchoolCredits() {
         </div>
       )}
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={data}
             empty="No credit activity yet."
@@ -814,12 +740,13 @@ export function SchoolCredits() {
 }
 
 export function SchoolProfile() {
+  const once = useOnce()
   const user = useGpUser()
-  const { data: p, reload } = useApi<Record<string, string>>("/school/profile")
+  const { data: p, reload, error } = useApi<Record<string, string>>("/school/profile")
   const [edit, setEdit] = React.useState<Record<string, string> | null>(null)
   const [err, setErr] = React.useState("")
-  if (!p) return <Loading />
-  const save = async () => {
+  if (!p) return <Loading error={error} />
+  const save = once(async () => {
     setErr("")
     try {
       await patch("/school/profile", edit)
@@ -829,7 +756,7 @@ export function SchoolProfile() {
     } catch (e) {
       setErr((e as Error).message)
     }
-  }
+  })
   const fld = (k: string, label: string) => (
     <Field label={label}>
       <TextInput value={edit?.[k] ?? ""} onChange={(e) => setEdit({ ...edit!, [k]: e.target.value })} />

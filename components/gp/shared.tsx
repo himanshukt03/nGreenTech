@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ImagePlus, Lock, MapPin, Tr
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { ROLE_DESCRIPTIONS, ROLE_LABELS, type OrgType, type Role } from "@/lib/gp/config"
-import { fmtDate, inr, patch, post, tripTypeLabel, uploadPhoto, useApi } from "@/lib/gp/client"
+import { fmtDate, inr, patch, post, tripTypeLabel, uploadPhoto, useApi, useOnce } from "@/lib/gp/client"
 import { Badge, Btn, Card, ErrorNote, Field, Loading, Modal, Notice, PageHeader, Select, StatusBadge, Table, TextInput, useForm, Muted, KV } from "./ui"
 import { useGpUser } from "./session"
 
@@ -275,6 +275,7 @@ export function CredentialsResult({ result, onClose, title }: { result: Credenti
 type OrgUser = { id: number; name: string; email: string; role: Role; active: boolean; lastLoginAt: string | null; hasPassword: boolean }
 
 export function UsersPage() {
+  const once = useOnce()
   const me = useGpUser()
   const { data, error, reload } = useApi<{ users: OrgUser[]; roles: Role[] }>("/org/users")
   const [adding, setAdding] = React.useState(false)
@@ -285,7 +286,7 @@ export function UsersPage() {
   const isSuper = me.role === "super_admin"
   const desc = ROLE_DESCRIPTIONS[me.orgType as OrgType]
 
-  const add = async () => {
+  const add = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -298,8 +299,8 @@ export function UsersPage() {
     } finally {
       setBusy(false)
     }
-  }
-  const update = async (u: OrgUser, body: Partial<OrgUser>) => {
+  })
+  const update = once(async (u: OrgUser, body: Partial<OrgUser>) => {
     try {
       await patch(`/org/users/${u.id}`, body)
       toast.success("User updated")
@@ -307,14 +308,14 @@ export function UsersPage() {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const reset = async (u: OrgUser) => {
+  })
+  const reset = once(async (u: OrgUser) => {
     try {
       setResult(await post(`/org/users/${u.id}/reset-password`))
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
 
   return (
     <div>

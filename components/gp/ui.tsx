@@ -173,7 +173,9 @@ export function Notice({ tone = "info", children, className }: { tone?: "info" |
 
 export const ErrorNote = ({ children }: { children?: React.ReactNode }) => (children ? <Notice tone="error">{children}</Notice> : null)
 
-export function Loading({ label = "Loading…" }: { label?: string }) {
+/** A spinner, or the reason loading failed (pass the `error` from useApi so a failed request never spins forever). */
+export function Loading({ label = "Loading…", error }: { label?: string; error?: string | null }) {
+  if (error) return <Notice tone="error">{error}</Notice>
   return (
     <div className="flex items-center justify-center gap-2 py-16 text-sm text-muted-foreground">
       <Loader2 className="w-4 h-4 animate-spin text-primary" />

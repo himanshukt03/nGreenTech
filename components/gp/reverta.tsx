@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Building2, Coins, Compass, Download, IndianRupee, Map, Plus, Recycle, Send, Truck, Users } from "lucide-react"
 import { toast } from "sonner"
 import { can, EWASTE_CATEGORIES, HOST_CATEGORIES, type Settings } from "@/lib/gp/config"
-import { downloadCsv, fmtDate, fmtDay, inr, num, patch, post, put, tripTypeLabel, useApi } from "@/lib/gp/client"
+import { downloadCsv, fmtDate, fmtDay, inr, num, patch, post, put, tripTypeLabel, useApi, useOnce } from "@/lib/gp/client"
 import {
   Badge,
   Btn,
@@ -145,7 +145,7 @@ type Reg = { id: number; type: string; status: string; basic: Record<string, str
 
 export function RevertaRegistrations() {
   const [tab, setTab] = React.useState<"open" | "approved" | "rejected">("open")
-  const { data } = useApi<Reg[]>("/admin/registrations")
+  const { data, error } = useApi<Reg[]>("/admin/registrations")
   const groups = {
     open: (data ?? []).filter((r) => ["new", "detailed_sent", "detailed_submitted"].includes(r.status)),
     approved: (data ?? []).filter((r) => r.status === "approved"),
@@ -156,7 +156,7 @@ export function RevertaRegistrations() {
       <PageHeader title="Registrations" sub="Basic form → send detailed form → review → approve and email the Super Admin a temporary password." />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "open", label: "In progress", count: groups.open.length }, { value: "approved", label: "Approved", count: groups.approved.length }, { value: "rejected", label: "Rejected" }]} />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={groups[tab]}
             empty="No registrations here."
@@ -176,6 +176,7 @@ export function RevertaRegistrations() {
 }
 
 export function RevertaRegistration({ id }: { id: string }) {
+  const once = useOnce()
   const { data: settings } = useApi<Settings>("/admin/settings")
   const { data: r, reload, error } = useApi<Reg>(`/admin/registrations/${id}`)
   const [link, setLink] = React.useState<{ link?: string | null; emailed?: boolean } | null>(null)
@@ -192,7 +193,7 @@ export function RevertaRegistration({ id }: { id: string }) {
   const d = r.detailed
   const mult = settings?.priceMultiplier ?? 2
 
-  const send = async () => {
+  const send = once(async () => {
     setBusy(true)
     try {
       setLink(await post(`/admin/registrations/${r.id}/send-detailed`))
@@ -202,8 +203,8 @@ export function RevertaRegistration({ id }: { id: string }) {
     } finally {
       setBusy(false)
     }
-  }
-  const approve = async () => {
+  })
+  const approve = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -216,8 +217,8 @@ export function RevertaRegistration({ id }: { id: string }) {
     } finally {
       setBusy(false)
     }
-  }
-  const reject = async () => {
+  })
+  const reject = once(async () => {
     try {
       await post(`/admin/registrations/${r.id}/reject`, { notes })
       setRejecting(false)
@@ -225,7 +226,7 @@ export function RevertaRegistration({ id }: { id: string }) {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
 
   return (
     <div>
@@ -293,14 +294,14 @@ function RegPhotos({ urls, title }: { urls: string[]; title: string }) {
 // ---------------------------------------------------------------- schools
 export function RevertaSchools() {
   const user = useGpUser()
-  const { data } = useApi<any[]>("/admin/schools")
+  const { data, error } = useApi<any[]>("/admin/schools")
   const [q, setQ] = React.useState("")
   const rows = (data ?? []).filter((s) => !q || `${s.name} ${s.area}`.toLowerCase().includes(q.toLowerCase()))
   return (
     <div>
       <PageHeader title="Schools" sub={`${data?.length ?? "…"} enrolled schools`} action={<><TextInput className="w-60" placeholder="Search schools" value={q} onChange={(e) => setQ(e.target.value)} />{can(user, "orgs") && <AddSchool />}</>} />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={rows}
             empty="No schools yet."
@@ -321,13 +322,14 @@ export function RevertaSchools() {
 }
 
 export function RevertaSchool({ id }: { id: string }) {
+  const once = useOnce()
   const user = useGpUser()
-  const { data: s, reload } = useApi<any>(`/admin/schools/${id}`)
+  const { data: s, reload, error } = useApi<any>(`/admin/schools/${id}`)
   const [tab, setTab] = React.useState<"trips" | "pickups" | "ledger" | "users">("trips")
   const [adj, setAdj] = React.useState<{ delta: string; note: string } | null>(null)
   const [link, setLink] = React.useState<{ link?: string | null; emailed?: boolean } | null>(null)
   const [adjBusy, setAdjBusy] = React.useState(false)
-  if (!s) return <Loading />
+  if (!s) return <Loading error={error} />
   const p = s.profile
   const adjust = async () => {
     if (adjBusy) return // a double click must not apply the credit change twice
@@ -343,7 +345,7 @@ export function RevertaSchool({ id }: { id: string }) {
       setAdjBusy(false)
     }
   }
-  const setStatus = async (status: string) => {
+  const setStatus = once(async (status: string) => {
     try {
       await post(`/admin/orgs/${s.id}/status`, { status })
       toast.success(status === "active" ? "School reactivated" : "School suspended")
@@ -351,7 +353,7 @@ export function RevertaSchool({ id }: { id: string }) {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
   return (
     <div>
       <PageHeader
@@ -401,12 +403,12 @@ export function RevertaSchool({ id }: { id: string }) {
 // ---------------------------------------------------------------- hosts & listings
 export function RevertaHosts() {
   const user = useGpUser()
-  const { data } = useApi<any[]>("/admin/hosts")
+  const { data, error } = useApi<any[]>("/admin/hosts")
   return (
     <div>
       <PageHeader title="Hosts and listings" sub={`${data?.length ?? "…"} host listings`} action={can(user, "orgs") && <AddHost />} />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={data}
             empty="No hosts yet."
@@ -428,15 +430,16 @@ export function RevertaHosts() {
 }
 
 export function RevertaListing({ id }: { id: string }) {
+  const once = useOnce()
   const user = useGpUser()
   const { data: settings } = useApi<Settings>("/admin/settings")
-  const { data: l, reload } = useApi<any>(`/admin/listings/${id}`)
+  const { data: l, reload, error } = useApi<any>(`/admin/listings/${id}`)
   const [tab, setTab] = React.useState<"bookings" | "slots" | "users">("bookings")
   const [link, setLink] = React.useState<{ link?: string | null; emailed?: boolean } | null>(null)
-  if (!l) return <Loading />
+  if (!l) return <Loading error={error} />
   const p = l.orgProfile
   const mult = settings?.priceMultiplier ?? 2
-  const setStatus = async (status: string) => {
+  const setStatus = once(async (status: string) => {
     try {
       await patch(`/admin/listings/${l.id}`, { status })
       toast.success("Listing updated")
@@ -444,7 +447,7 @@ export function RevertaListing({ id }: { id: string }) {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
   const editable = can(user, "listings")
   return (
     <div>
@@ -510,9 +513,10 @@ export function RevertaListing({ id }: { id: string }) {
 
 // ---------------------------------------------------------------- pickups & weighment
 export function RevertaPickups() {
+  const once = useOnce()
   const user = useGpUser()
   const [month, setMonth] = React.useState(todayIst().slice(0, 7))
-  const { data, reload } = useApi<any[]>(`/admin/pickups?month=${month}`)
+  const { data, reload, error } = useApi<any[]>(`/admin/pickups?month=${month}`)
   const { data: schools } = useApi<any[]>("/admin/schools")
   const [sched, setSched] = React.useState<{ date: string; all: boolean; schoolIds: number[] } | null>(null)
   const [rec, setRec] = React.useState<any | null>(null)
@@ -520,7 +524,7 @@ export function RevertaPickups() {
   const [note, setNote] = React.useState("")
   const total = Math.round(Object.values(weights).reduce((a, v) => a + (Number(v) || 0), 0) * 10) / 10
   const editable = can(user, "pickups")
-  const schedule = async () => {
+  const schedule = once(async () => {
     try {
       const r = await post<{ created: number; skipped: number }>("/admin/pickups/schedule", sched)
       toast.success(`${r.created} pickup${r.created === 1 ? "" : "s"} scheduled${r.skipped ? `, ${r.skipped} already had one this month` : ""}`)
@@ -529,8 +533,8 @@ export function RevertaPickups() {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const record = async () => {
+  })
+  const record = once(async () => {
     try {
       const r = await post<{ total: number; credits: number }>(`/admin/pickups/${rec.id}/record`, { weights, notes: note })
       toast.success(`${r.total} kg recorded. ${r.credits} credits added.`)
@@ -539,15 +543,15 @@ export function RevertaPickups() {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const cancel = async (p: any) => {
+  })
+  const cancel = once(async (p: any) => {
     try {
       await patch(`/admin/pickups/${p.id}`, { cancel: true })
       reload()
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
   return (
     <div>
       <PageHeader
@@ -561,7 +565,7 @@ export function RevertaPickups() {
         }
       />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={data}
             empty="No pickups this month."
@@ -624,7 +628,7 @@ export function RevertaPickups() {
 // ---------------------------------------------------------------- bookings
 export function RevertaBookings() {
   const user = useGpUser()
-  const { data, reload } = useApi<AdminBooking[]>("/admin/bookings")
+  const { data, reload, error } = useApi<AdminBooking[]>("/admin/bookings")
   const [tab, setTab] = React.useState<"active" | "completed" | "closed">("active")
   const [sel, setSel] = React.useState<AdminBooking | null>(null)
   const groups = {
@@ -637,7 +641,7 @@ export function RevertaBookings() {
       <PageHeader title="Trips and bookings" sub="Every trip request across all schools and hosts." />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "active", label: "Active", count: groups.active.length }, { value: "completed", label: "Completed", count: groups.completed.length }, { value: "closed", label: "Cancelled, declined or expired" }]} />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={groups[tab]}
             empty="No trips here."
@@ -660,16 +664,17 @@ export function RevertaBookings() {
 
 // ---------------------------------------------------------------- finance
 export function RevertaFinance() {
-  const { data, reload } = useApi<{ payments: AdminBooking[]; payoutsDue: AdminBooking[]; refunds: AdminBooking[] }>("/admin/finance")
+  const once = useOnce()
+  const { data, reload, error } = useApi<{ payments: AdminBooking[]; payoutsDue: AdminBooking[]; refunds: AdminBooking[] }>("/admin/finance")
   const [tab, setTab] = React.useState<"payouts" | "payments" | "refunds">("payouts")
   const [sel, setSel] = React.useState<AdminBooking | null>(null)
   const [ref, setRef] = React.useState("")
-  if (!data) return <Loading />
+  if (!data) return <Loading error={error} />
   const live = data.payments.filter((p) => p.status !== "cancelled")
   const collected = live.reduce((a, p) => a + p.paidAmount, 0)
   const cost = live.reduce((a, p) => a + p.hostPayout, 0)
   const pendingRefunds = data.refunds.filter((r) => r.refundStatus !== "refunded")
-  const payout = async () => {
+  const payout = once(async () => {
     try {
       await post(`/admin/bookings/${sel!.id}/payout`, { ref })
       toast.success("Payout recorded")
@@ -679,8 +684,8 @@ export function RevertaFinance() {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const refundDone = async (b: AdminBooking) => {
+  })
+  const refundDone = once(async (b: AdminBooking) => {
     const r = window.prompt("Bank or UPI reference for the refund (optional)")
     if (r === null) return // Cancel: nothing was refunded, so do not record it
     try {
@@ -689,21 +694,12 @@ export function RevertaFinance() {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
-  const retry = async (b: AdminBooking) => {
-    try {
-      const r = await post<{ refundStatus: string }>(`/admin/bookings/${b.id}/refund-retry`)
-      toast[r.refundStatus === "refunded" ? "success" : "error"](r.refundStatus === "refunded" ? "Refund sent" : "Refund failed again")
-      reload()
-    } catch (e) {
-      toast.error((e as Error).message)
-    }
-  }
+  })
   return (
     <div>
       <PageHeader
         title="Finance"
-        sub="School payments (Razorpay), host payouts and refunds."
+        sub="School payments (bank transfer), host payouts and refunds."
         action={
           <Btn
             variant="outline"
@@ -738,7 +734,7 @@ export function RevertaFinance() {
               { label: "Amount", align: "right", render: (b) => inr(b.paidAmount) },
               { label: "Reason", render: (b) => b.cancelReason ?? "Payment after cancellation" },
               { label: "Status", render: (b) => <StatusBadge status={b.refundStatus!} /> },
-              { label: "", align: "right", render: (b) => (b.refundStatus === "manual_refund_required" ? <Btn size="sm" onClick={() => refundDone(b)}>Mark refunded</Btn> : b.refundStatus === "failed" ? <Btn size="sm" onClick={() => retry(b)}>Retry refund</Btn> : null) },
+              { label: "", align: "right", render: (b) => (b.refundStatus === "manual_refund_required" || b.refundStatus === "failed" ? <Btn size="sm" onClick={() => refundDone(b)}>Mark refunded</Btn> : null) },
             ]}
           />
         )}
@@ -757,13 +753,14 @@ export function RevertaFinance() {
 
 // ---------------------------------------------------------------- settings & audit
 export function RevertaSettings() {
+  const once = useOnce()
   const user = useGpUser()
-  const { data, reload } = useApi<Settings>("/admin/settings")
+  const { data, reload, error } = useApi<Settings>("/admin/settings")
   const { data: audit } = useApi<any[]>(user.role === "super_admin" ? "/admin/audit" : null)
   const [edit, setEdit] = React.useState<Settings | null>(null)
   const [err, setErr] = React.useState("")
   const router = useRouter()
-  if (!data) return <Loading />
+  if (!data) return <Loading error={error} />
   const s = edit ?? data
   const isSuper = user.role === "super_admin"
   const set = (path: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -774,7 +771,7 @@ export function RevertaSettings() {
     o[keys.at(-1)!] = e.target.value
     setEdit(next)
   }
-  const save = async () => {
+  const save = once(async () => {
     setErr("")
     try {
       await put("/admin/settings", edit)
@@ -785,7 +782,7 @@ export function RevertaSettings() {
     } catch (e) {
       setErr((e as Error).message)
     }
-  }
+  })
   const num = (path: string, label: string, hint?: string, step?: number) => {
     const v = path.split(".").reduce((o: any, k) => o[k], s)
     return (

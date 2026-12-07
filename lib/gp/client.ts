@@ -62,6 +62,28 @@ export function useApi<T = any>(path: string | null) {
   return { ...state, reload: load, setData: (fn: (d: T | null) => T | null) => setState((s) => ({ ...s, data: fn(s.data) })) }
 }
 
+/**
+ * Wraps an async handler so it cannot run twice at once: a second click (or Enter) while the first request is still going is ignored.
+ * One lock per component, so related actions (Accept / Decline, Save / Cancel trip) also cannot overlap. Use for anything that spends
+ * money or credits, records a payment, or changes a booking.
+ */
+export function useOnce() {
+  const running = useRef(false)
+  return useCallback(
+    <A extends unknown[]>(fn: (...a: A) => Promise<unknown>) =>
+      async (...a: A): Promise<void> => {
+        if (running.current) return
+        running.current = true
+        try {
+          await fn(...a)
+        } finally {
+          running.current = false
+        }
+      },
+    [],
+  )
+}
+
 // ---------------------------------------------------------------- formatters
 export const inr = (n: number | null | undefined) => "₹" + Number(n ?? 0).toLocaleString("en-IN")
 export const num = (n: number | null | undefined) => Number(n ?? 0).toLocaleString("en-IN")

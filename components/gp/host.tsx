@@ -4,7 +4,7 @@ import Link from "next/link"
 import { CalendarDays, CheckCircle2, IndianRupee, Inbox, Pencil, Plus, Users } from "lucide-react"
 import { toast } from "sonner"
 import { can } from "@/lib/gp/config"
-import { del, fmtDate, fmtDay, inr, num, parseLatLng, patch, post, tripTypeLabel, useApi } from "@/lib/gp/client"
+import { del, fmtDate, fmtDay, inr, num, parseLatLng, patch, post, tripTypeLabel, useApi, useOnce } from "@/lib/gp/client"
 import { Badge, Btn, Card, ErrorNote, Field, Gallery, Grid, KV, Loading, MapEmbed, Modal, Muted, Notice, PageHeader, Select, StatCard, StatusBadge, Stars, Table, Tabs, TextArea, TextInput } from "./ui"
 import { ListingSections, PhotoUploader, type Photo } from "./shared"
 import { useGpUser } from "./session"
@@ -86,13 +86,14 @@ export function HostOverview() {
 }
 
 export function HostRequests() {
+  const once = useOnce()
   const user = useGpUser()
-  const { data, reload } = useApi<Visit[]>("/host/bookings")
+  const { data, reload, error } = useApi<Visit[]>("/host/bookings")
   const [sel, setSel] = React.useState<Visit | null>(null)
   const [note, setNote] = React.useState("")
   const [busy, setBusy] = React.useState(false)
   const rows = (data ?? []).filter((v) => v.status === "requested")
-  const respond = async (accept: boolean) => {
+  const respond = once(async (accept: boolean) => {
     setBusy(true)
     try {
       await post(`/host/bookings/${sel!.id}/respond`, { accept, note })
@@ -105,12 +106,12 @@ export function HostRequests() {
     } finally {
       setBusy(false)
     }
-  }
+  })
   return (
     <div>
       <PageHeader title="Visit requests" sub="Schools request one of your open dates. Accept to confirm the date; the school then completes payment with nGreenTech. Requests expire if they are not answered within a few days." />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={rows}
             empty="No requests waiting."
@@ -154,8 +155,9 @@ export function HostRequests() {
 }
 
 export function HostVisits() {
+  const once = useOnce()
   const user = useGpUser()
-  const { data, reload } = useApi<Visit[]>("/host/bookings")
+  const { data, reload, error } = useApi<Visit[]>("/host/bookings")
   const [tab, setTab] = React.useState<"upcoming" | "completed" | "other">("upcoming")
   const [sel, setSel] = React.useState<Visit | null>(null)
   const [attended, setAttended] = React.useState("")
@@ -164,7 +166,7 @@ export function HostVisits() {
     completed: (data ?? []).filter((v) => v.status === "completed"),
     other: (data ?? []).filter((v) => ["declined", "cancelled", "expired"].includes(v.status)),
   }
-  const complete = async () => {
+  const complete = once(async () => {
     try {
       await post(`/host/bookings/${sel!.id}/complete`, { attended })
       toast.success("Visit marked as completed")
@@ -173,13 +175,13 @@ export function HostVisits() {
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
   return (
     <div>
       <PageHeader title="Visits" sub="Confirmed visits show the school's coordinator. After each visit, mark it completed with the attendance so nGreenTech can pay you." />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "upcoming", label: "Upcoming", count: groups.upcoming.length }, { value: "completed", label: "Completed", count: groups.completed.length }, { value: "other", label: "Declined or cancelled" }]} />
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={groups[tab]}
             empty="No visits here."
@@ -216,12 +218,13 @@ export function HostVisits() {
 type SlotRow = { id: number; date: string; startTime: string; endTime: string; status: string; bookingCode: string | null; bookingStatus: string | null }
 
 export function HostAvailability() {
+  const once = useOnce()
   const user = useGpUser()
-  const { data, reload } = useApi<SlotRow[]>("/host/slots")
+  const { data, reload, error } = useApi<SlotRow[]>("/host/slots")
   const [f, setF] = React.useState({ date: "", startTime: "10:00", endTime: "12:30", repeatWeeks: "1" })
   const [err, setErr] = React.useState("")
   const editable = can(user, "listing")
-  const add = async (e: React.FormEvent) => {
+  const add = once(async (e: React.FormEvent) => {
     e.preventDefault()
     setErr("")
     try {
@@ -231,15 +234,15 @@ export function HostAvailability() {
     } catch (e) {
       setErr((e as Error).message)
     }
-  }
-  const remove = async (s: SlotRow) => {
+  })
+  const remove = once(async (s: SlotRow) => {
     try {
       await del(`/host/slots/${s.id}`)
       reload()
     } catch (e) {
       toast.error((e as Error).message)
     }
-  }
+  })
   return (
     <div className="space-y-6">
       <PageHeader title="Availability" sub="Add the dates and times you can host a school group. Schools can only request these dates." />
@@ -259,7 +262,7 @@ export function HostAvailability() {
         </Card>
       )}
       <Card title="Your dates" pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={data}
             empty="No dates added yet."
@@ -302,6 +305,7 @@ type HostListing = {
 }
 
 export function ListingEditor({ l, path, onSaved, extra, initialExtra }: { l: HostListing; path: string; onSaved: () => void; extra?: (v: Record<string, any>, set: (k: string, val: any) => void) => React.ReactNode; initialExtra?: Record<string, any> }) {
+  const once = useOnce()
   const [open, setOpen] = React.useState(false)
   const [v, setV] = React.useState<Record<string, any>>({})
   const [photos, setPhotos] = React.useState<Photo[]>([])
@@ -317,7 +321,7 @@ export function ListingEditor({ l, path, onSaved, extra, initialExtra }: { l: Ho
     setErr("")
     setOpen(true)
   }
-  const save = async () => {
+  const save = once(async () => {
     setErr("")
     setBusy(true)
     try {
@@ -330,7 +334,7 @@ export function ListingEditor({ l, path, onSaved, extra, initialExtra }: { l: Ho
     } finally {
       setBusy(false)
     }
-  }
+  })
   return (
     <>
       <Btn icon={Pencil} onClick={start}>Edit listing</Btn>
@@ -401,7 +405,7 @@ export function HostListingPage() {
 }
 
 export function HostPayouts() {
-  const { data } = useApi<Visit[]>("/host/bookings")
+  const { data, error } = useApi<Visit[]>("/host/bookings")
   const rows = (data ?? []).filter((v) => ["completed", "confirmed"].includes(v.status))
   const due = rows.filter((v) => v.payoutStatus === "due").reduce((a, v) => a + v.payoutAmount, 0)
   const paid = rows.filter((v) => v.payoutStatus === "paid").reduce((a, v) => a + v.payoutAmount, 0)
@@ -414,7 +418,7 @@ export function HostPayouts() {
         <StatCard icon={Users} label="Students hosted" value={num(rows.filter((v) => v.status === "completed").reduce((a, v) => a + (v.attended ?? 0), 0))} />
       </div>
       <Card pad={false}>
-        {!data ? <Loading /> : (
+        {!data ? <Loading error={error} /> : (
           <Table
             rows={rows}
             empty="No payments yet."

@@ -55,7 +55,7 @@ const STEPS = [
   ["Collect", "Students bring old phones, cables and gadgets from home. The school sorts them and nGreenTech collects once a month.", Package],
   ["Weigh and earn", "We weigh it at the school. Every kilogram adds one nGreen Credit.", Scale],
   ["Unlock hosts", "Credits unveil host institutions, regular hosts first and then high-demand ones. Browse by category and pick a visit.", Compass],
-  ["Book and go", "Request a date, pay online once the host confirms, and the class heads out.", MapPin],
+  ["Book and go", "Request a date, pay by bank transfer once the host confirms, and the class heads out.", MapPin],
 ] as const
 
 const SCHOOL_FAQ: [string, string][] = [
