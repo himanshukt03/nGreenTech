@@ -385,26 +385,45 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
   const [open, setOpen] = React.useState<number | null>(null)
   if (!photos.length)
     return (
-      <div className="aspect-[16/7] rounded-2xl bg-muted/60 border border-border/60 flex items-center justify-center text-muted-foreground">
-        <ImagePlus className="w-8 h-8" />
+      <div className="h-32 sm:h-40 rounded-2xl bg-muted/60 border border-dashed border-border flex items-center justify-center gap-2 text-sm text-muted-foreground">
+        <ImagePlus className="w-5 h-5" /> No photos yet
       </div>
     )
-  const [first, ...rest] = photos
+  // Google Business style: one large photo, with up to two stacked beside it. Compact on every screen size.
+  const shown = photos.slice(0, 3)
+  const extra = photos.length - shown.length
+  const cols = shown.length === 1 ? "grid-cols-1" : shown.length === 2 ? "grid-cols-2" : "grid-cols-[2fr_1fr]"
+  const tile = "relative overflow-hidden bg-muted group min-h-0 outline-none focus-visible:ring-2 focus-visible:ring-primary"
+  const img = "absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
   return (
     <>
-      <div className={cn("grid gap-2 rounded-2xl overflow-hidden h-64 sm:h-96", rest.length ? "sm:grid-cols-[2fr_1fr]" : "grid-cols-1")}>
-        <button className="relative overflow-hidden bg-muted group min-h-0" onClick={() => setOpen(0)}>
-          <img src={first} alt={`${title} photo 1`} className="w-full h-full object-cover" />
+      <div className={cn("relative grid grid-rows-1 gap-1.5 rounded-2xl overflow-hidden h-52 sm:h-64 lg:h-72", cols)}>
+        <button type="button" className={tile} onClick={() => setOpen(0)} aria-label={`Open photo 1 of ${photos.length}`}>
+          <img src={shown[0]} alt={`${title} photo 1`} className={img} />
         </button>
-        {rest.length > 0 && (
-          <div className="hidden sm:grid gap-2 min-h-0 h-full" style={{ gridTemplateRows: `repeat(${Math.min(rest.length, 2)}, minmax(0, 1fr))` }}>
-            {rest.slice(0, 2).map((p, i) => (
-              <button key={p} className="relative overflow-hidden bg-muted group min-h-0" onClick={() => setOpen(i + 1)}>
-                <img src={p} alt={`${title} photo ${i + 2}`} className="w-full h-full object-cover" />
-                {i === 1 && rest.length > 2 && <span className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-card/95 text-xs font-semibold">+{rest.length - 2} more</span>}
+        {shown.length === 3 ? (
+          <div className="grid grid-rows-2 gap-1.5 min-h-0 h-full">
+            {shown.slice(1).map((p, i) => (
+              <button key={p} type="button" className={tile} onClick={() => setOpen(i + 1)} aria-label={`Open photo ${i + 2} of ${photos.length}`}>
+                <img src={p} alt={`${title} photo ${i + 2}`} className={img} />
               </button>
             ))}
           </div>
+        ) : (
+          shown.slice(1).map((p, i) => (
+            <button key={p} type="button" className={tile} onClick={() => setOpen(i + 1)} aria-label={`Open photo ${i + 2} of ${photos.length}`}>
+              <img src={p} alt={`${title} photo ${i + 2}`} className={img} />
+            </button>
+          ))
+        )}
+        {photos.length > 1 && (
+          <button
+            type="button"
+            onClick={() => setOpen(0)}
+            className="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-card/95 text-xs font-semibold text-foreground shadow-sm hover:bg-card transition-colors"
+          >
+            {extra > 0 ? `Show all ${photos.length} photos` : "View photos"}
+          </button>
         )}
       </div>
       <Modal

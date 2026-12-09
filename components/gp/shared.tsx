@@ -24,21 +24,25 @@ export type ListingSummary = {
   creditsNeeded?: number
   pricePerStudent?: number
   openSlotCount?: number
+  /** Shown on the public page when the host's listing is paused in the admin panel. */
+  closed?: boolean
 }
 
 export function ListingCard({ l, href, showPrice }: { l: ListingSummary; href?: string; showPrice?: boolean }) {
   const locked = l.unlocked === false
+  const closed = l.closed === true
   const body = (
-    <div className={cn("group h-full bg-card rounded-2xl border border-border/80 overflow-hidden shadow-xs transition-all", href && !locked && "hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-md")}>
+    <div className={cn("group h-full bg-card rounded-2xl border border-border/80 overflow-hidden shadow-xs transition-all", href && !locked && !closed && "hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-md", closed && "bg-card/70")}>
       <div className="relative aspect-[4/3] bg-muted overflow-hidden">
         {l.cover ? (
-          <img src={l.cover} alt="" loading="lazy" className={cn("w-full h-full object-cover", locked && "blur-md scale-110 grayscale-[30%]")} />
+          <img src={l.cover} alt="" loading="lazy" className={cn("w-full h-full object-cover", locked && "blur-md scale-110 grayscale-[30%]", closed && "grayscale opacity-60")} />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 via-muted to-primary/5 text-primary/40">
             <ImagePlus className="w-7 h-7" />
           </div>
         )}
         <span className={cn("absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold", l.tripType === "high" ? "bg-foreground text-background" : "bg-card/95 text-foreground")}>{tripTypeLabel(l.tripType)}</span>
+        {closed && <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-foreground/85 text-background">Closed</span>}
         {locked && (
           <div className="absolute inset-0 bg-foreground/45 flex flex-col items-center justify-center gap-3 text-center p-4">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-card/95 text-foreground shadow-md">
@@ -52,7 +56,7 @@ export function ListingCard({ l, href, showPrice }: { l: ListingSummary; href?: 
         <div className="text-xs text-muted-foreground truncate">
           {l.categoryName} · {l.subcategory}
         </div>
-        <h3 className="font-semibold text-foreground mt-1 leading-snug line-clamp-2">{l.title}</h3>
+        <h3 className={cn("font-semibold mt-1 leading-snug line-clamp-2", closed ? "text-foreground/60" : "text-foreground")}>{l.title}</h3>
         <div className="flex items-center gap-1 text-xs text-muted-foreground mt-1.5">
           <MapPin className="w-3.5 h-3.5" />
           {l.area || "Bengaluru"}

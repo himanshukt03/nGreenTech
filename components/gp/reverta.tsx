@@ -61,6 +61,8 @@ type AdminBooking = {
   hostPayout: number
   revertaShare: number
   paidAt: string | null
+  acceptedAt?: string | null
+  financeNote?: string
   razorpayPaymentId: string | null
   payoutStatus: string
   payoutRef: string | null
@@ -665,10 +667,17 @@ export function RevertaBookings() {
 // ---------------------------------------------------------------- finance
 export function RevertaFinance() {
   const once = useOnce()
-  const { data, reload, error } = useApi<{ payments: AdminBooking[]; payoutsDue: AdminBooking[]; refunds: AdminBooking[] }>("/admin/finance")
-  const [tab, setTab] = React.useState<"payouts" | "payments" | "refunds">("payouts")
+  const { data, reload, error } = useApi<{ payments: AdminBooking[]; payoutsDue: AdminBooking[]; refunds: AdminBooking[]; awaiting: AdminBooking[] }>("/admin/finance")
+  const [tab, setTab] = React.useState<"awaiting" | "payouts" | "payments" | "refunds">("awaiting")
   const [sel, setSel] = React.useState<AdminBooking | null>(null)
   const [ref, setRef] = React.useState("")
+  // A bank transfer received for a trip the host has accepted (with an optional note), and free-text notes on any trip.
+  const [payFor, setPayFor] = React.useState<AdminBooking | null>(null)
+  const [payRef, setPayRef] = React.useState("")
+  const [payNote, setPayNote] = React.useState("")
+  const [noteFor, setNoteFor] = React.useState<AdminBooking | null>(null)
+  const [noteText, setNoteText] = React.useState("")
+  const [formErr, setFormErr] = React.useState("")
   if (!data) return <Loading error={error} />
   const live = data.payments.filter((p) => p.status !== "cancelled")
   const collected = live.reduce((a, p) => a + p.paidAmount, 0)
@@ -685,6 +694,42 @@ export function RevertaFinance() {
       toast.error((e as Error).message)
     }
   })
+  const recordPayment = once(async () => {
+    setFormErr("")
+    if (payRef.trim().length < 3) return setFormErr("Please enter the bank transfer reference (UTR, cheque or receipt number).")
+    try {
+      await post(`/admin/bookings/${payFor!.id}/mark-paid`, { ref: payRef, note: payNote })
+      toast.success("Payment recorded. The trip is confirmed.")
+      setPayFor(null)
+      setPayRef("")
+      setPayNote("")
+      reload()
+    } catch (e) {
+      setFormErr((e as Error).message)
+    }
+  })
+  const saveNote = once(async () => {
+    setFormErr("")
+    try {
+      await patch(`/admin/bookings/${noteFor!.id}/finance-note`, { note: noteText })
+      toast.success("Note saved")
+      setNoteFor(null)
+      reload()
+    } catch (e) {
+      setFormErr((e as Error).message)
+    }
+  })
+  const notesCol = {
+    label: "Notes",
+    render: (b: AdminBooking) => (
+      <div className="min-w-[10rem] max-w-[18rem]">
+        {b.financeNote ? <div className="text-xs whitespace-pre-line line-clamp-3">{b.financeNote}</div> : null}
+        <button type="button" className="text-xs font-medium text-primary hover:underline" onClick={() => { setFormErr(""); setNoteText(b.financeNote ?? ""); setNoteFor(b) }}>
+          {b.financeNote ? "Edit note" : "Add note"}
+        </button>
+      </div>
+    ),
+  }
   const refundDone = once(async (b: AdminBooking) => {
     const r = window.prompt("Bank or UPI reference for the refund (optional)")
     if (r === null) return // Cancel: nothing was refunded, so do not record it
@@ -707,7 +752,7 @@ export function RevertaFinance() {
             onClick={() =>
               downloadCsv(
                 "green-passport-payments.csv",
-                data.payments.map((p) => ({ code: p.code, school: p.schoolName, host: p.hostName, visit_date: p.date, students: p.students, attended: p.attended ?? "", listed_price: p.listedPrice, host_price: p.hostPrice, amount_paid: p.paidAmount, host_payout: p.hostPayout, reverta_share: p.revertaShare, paid_at: p.paidAt, payment_id: p.razorpayPaymentId, payout_status: p.payoutStatus, payout_ref: p.payoutRef ?? "", status: p.status, refund_status: p.refundStatus ?? "" })),
+                data.payments.map((p) => ({ code: p.code, school: p.schoolName, host: p.hostName, visit_date: p.date, students: p.students, attended: p.attended ?? "", listed_price: p.listedPrice, host_price: p.hostPrice, amount_paid: p.paidAmount, host_payout: p.hostPayout, reverta_share: p.revertaShare, paid_at: p.paidAt, payment_id: p.razorpayPaymentId, payout_status: p.payoutStatus, payout_ref: p.payoutRef ?? "", notes: p.financeNote ?? "", status: p.status, refund_status: p.refundStatus ?? "" })),
               )
             }
           >
@@ -721,10 +766,25 @@ export function RevertaFinance() {
         <StatCard emphasis icon={Coins} label="Net margin" value={inr(collected - cost)} />
         <StatCard icon={IndianRupee} label="Payouts due" value={inr(data.payoutsDue.reduce((a, b) => a + b.hostPayout, 0))} sub={`${data.payoutsDue.length} visits`} />
       </div>
-      <Tabs value={tab} onChange={setTab} tabs={[{ value: "payouts", label: "Host payouts due", count: data.payoutsDue.length }, { value: "payments", label: "All payments", count: data.payments.length }, { value: "refunds", label: "Refunds", count: pendingRefunds.length }]} />
+      <Tabs value={tab} onChange={setTab} tabs={[{ value: "awaiting", label: "Awaiting payment", count: data.awaiting.length }, { value: "payouts", label: "Host payouts due", count: data.payoutsDue.length }, { value: "payments", label: "All payments", count: data.payments.length }, { value: "refunds", label: "Refunds", count: pendingRefunds.length }]} />
       <Card pad={false}>
-        {tab === "payouts" && <Table rows={data.payoutsDue} empty="No payouts due." columns={[{ label: "Visit", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{fmtDay(b.date)}</Muted></>) }, { label: "Host", render: (b) => b.hostName }, { label: "Attended", align: "center", render: (b) => b.attended }, { label: "Rate", align: "right", render: (b) => inr(b.hostPrice) }, { label: "Payout", align: "right", render: (b) => <b>{inr(b.hostPayout)}</b> }, { label: "", align: "right", render: (b) => <Btn size="sm" onClick={() => setSel(b)}>Mark paid</Btn> }]} />}
-        {tab === "payments" && <Table rows={data.payments} columns={[{ label: "Trip", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{b.razorpayPaymentId}</Muted></>) }, { label: "School", render: (b) => b.schoolName }, { label: "Paid on", render: (b) => fmtDate(b.paidAt) }, { label: "Amount", align: "right", render: (b) => inr(b.paidAmount) }, { label: "Host payout", align: "right", render: (b) => inr(b.hostPayout) }, { label: "nGreenTech", align: "right", render: (b) => inr(b.revertaShare) }, { label: "Status", render: (b) => <StatusBadge status={b.status} /> }, { label: "Payout", render: (b) => <StatusBadge status={b.payoutStatus} /> }]} />}
+        {tab === "awaiting" && (
+          <Table
+            rows={data.awaiting}
+            empty="No trips are waiting for a bank transfer."
+            columns={[
+              { label: "Trip", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{b.schoolName}</Muted></>) },
+              { label: "Host", render: (b) => b.hostName },
+              { label: "Visit", render: (b) => fmtDay(b.date) },
+              { label: "Amount due", align: "right", render: (b) => <b>{inr(b.amount)}</b> },
+              { label: "Host accepted", render: (b) => fmtDate(b.acceptedAt) },
+              notesCol,
+              { label: "", align: "right", render: (b) => <Btn size="sm" onClick={() => { setFormErr(""); setPayRef(""); setPayNote(""); setPayFor(b) }}>Record payment</Btn> },
+            ]}
+          />
+        )}
+        {tab === "payouts" && <Table rows={data.payoutsDue} empty="No payouts due." columns={[{ label: "Visit", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{fmtDay(b.date)}</Muted></>) }, { label: "Host", render: (b) => b.hostName }, { label: "Attended", align: "center", render: (b) => b.attended }, { label: "Rate", align: "right", render: (b) => inr(b.hostPrice) }, { label: "Payout", align: "right", render: (b) => <b>{inr(b.hostPayout)}</b> }, { label: "", align: "right", render: (b) => <Btn size="sm" onClick={() => setSel(b)}>Mark paid</Btn> }, notesCol]} />}
+        {tab === "payments" && <Table rows={data.payments} columns={[{ label: "Trip", render: (b) => (<><div className="font-semibold">{b.code}</div><Muted>{b.razorpayPaymentId}</Muted></>) }, { label: "School", render: (b) => b.schoolName }, { label: "Paid on", render: (b) => fmtDate(b.paidAt) }, { label: "Amount", align: "right", render: (b) => inr(b.paidAmount) }, { label: "Host payout", align: "right", render: (b) => inr(b.hostPayout) }, { label: "nGreenTech", align: "right", render: (b) => inr(b.revertaShare) }, { label: "Status", render: (b) => <StatusBadge status={b.status} /> }, { label: "Payout", render: (b) => <StatusBadge status={b.payoutStatus} /> }, notesCol]} />}
         {tab === "refunds" && (
           <Table
             rows={data.refunds}
@@ -735,10 +795,40 @@ export function RevertaFinance() {
               { label: "Reason", render: (b) => b.cancelReason ?? "Payment after cancellation" },
               { label: "Status", render: (b) => <StatusBadge status={b.refundStatus!} /> },
               { label: "", align: "right", render: (b) => (b.refundStatus === "manual_refund_required" || b.refundStatus === "failed" ? <Btn size="sm" onClick={() => refundDone(b)}>Mark refunded</Btn> : null) },
+              notesCol,
             ]}
           />
         )}
       </Card>
+      <Modal
+        open={!!payFor}
+        onClose={() => setPayFor(null)}
+        title={`Record bank transfer for ${payFor?.code}`}
+        footer={<><Btn variant="outline" onClick={() => setPayFor(null)}>Cancel</Btn><Btn onClick={recordPayment}>Record payment</Btn></>}
+      >
+        {payFor && (
+          <>
+            <p className="text-sm"><b>{inr(payFor.amount)}</b> from {payFor.schoolName}. Recording it confirms the trip and uses the school&apos;s credits.</p>
+            <Field label="Bank transfer reference" required hint="UTR, cheque number or receipt number"><TextInput value={payRef} onChange={(e) => setPayRef(e.target.value)} /></Field>
+            <Field label="Note (optional)" hint="For example: part of a combined transfer, or received on a given date."><TextArea rows={3} maxLength={500} value={payNote} onChange={(e) => setPayNote(e.target.value)} /></Field>
+            <ErrorNote>{formErr}</ErrorNote>
+          </>
+        )}
+      </Modal>
+      <Modal
+        open={!!noteFor}
+        onClose={() => setNoteFor(null)}
+        title={`Note for ${noteFor?.code}`}
+        footer={<><Btn variant="outline" onClick={() => setNoteFor(null)}>Cancel</Btn><Btn onClick={saveNote}>Save note</Btn></>}
+      >
+        {noteFor && (
+          <>
+            <p className="text-sm text-muted-foreground">Only the nGreenTech finance team sees this. Use it for things like &ldquo;transfer promised for Friday&rdquo;, &ldquo;part payment received&rdquo; or &ldquo;refund sent&rdquo;.</p>
+            <Field label="Note"><TextArea rows={4} maxLength={1000} value={noteText} onChange={(e) => setNoteText(e.target.value)} /></Field>
+            <ErrorNote>{formErr}</ErrorNote>
+          </>
+        )}
+      </Modal>
       <Modal open={!!sel} onClose={() => setSel(null)} title={`Pay host for ${sel?.code}`} footer={<><Btn variant="outline" onClick={() => setSel(null)}>Cancel</Btn><Btn onClick={payout}>Record payout</Btn></>}>
         {sel && (
           <>

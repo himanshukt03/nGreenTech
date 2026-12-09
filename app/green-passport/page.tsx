@@ -2,10 +2,11 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Check, Compass, MapPin, Package, Scale } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ListingCard, type ListingSummary } from "@/components/gp/shared"
+import { type ListingSummary } from "@/components/gp/shared"
 import { RegisterForm } from "@/components/gp/register-form"
 import { CategoryChips } from "@/components/gp/category-chips"
 import { GpFaq } from "@/components/gp/public-faq"
+import { OpenVisits } from "@/components/gp/open-visits"
 import { PassportSpread, StampMarker, WeighmentSlip } from "@/components/gp/passport"
 import { serverApi } from "@/lib/gp/server-api"
 import { EWASTE_CATEGORIES, HOST_CATEGORIES, type Settings, DEFAULT_SETTINGS } from "@/lib/gp/config"
@@ -265,21 +266,7 @@ export default async function GreenPassportPage() {
           </div>
           <CategoryChips items={HOST_CATEGORIES.map((c) => ({ key: c.key, name: c.name, title: c.subs.join(", "), live: hostCounts[c.key] ?? 0 }))} />
 
-          <div className="mt-8 sm:mt-14 mb-4 sm:mb-6 flex items-baseline justify-between gap-4">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground">Visits open now</h3>
-            {featured.length > 0 && <span className="text-sm text-muted-foreground tabular-nums">{featured.length} {featured.length === 1 ? "host" : "hosts"}</span>}
-          </div>
-          {featured.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {featured.map((l) => (
-                <ListingCard key={l.id} l={l} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-12 text-center text-sm text-muted-foreground">
-              Host institutions are joining now. Their visits will appear here as soon as they are published.
-            </div>
-          )}
+          <OpenVisits initial={featured} />
         </div>
       </section>
 
