@@ -28,7 +28,7 @@ export type ListingSummary = {
   closed?: boolean
 }
 
-export function ListingCard({ l, href, showPrice }: { l: ListingSummary; href?: string; showPrice?: boolean }) {
+export function ListingCard({ l, href, showPrice, onOpen }: { l: ListingSummary; href?: string; showPrice?: boolean; onOpen?: () => void }) {
   const locked = l.unlocked === false
   const closed = l.closed === true
   const body = (
@@ -73,6 +73,12 @@ export function ListingCard({ l, href, showPrice }: { l: ListingSummary; href?: 
       </div>
     </div>
   )
+  if (onOpen)
+    return (
+      <button type="button" onClick={onOpen} aria-haspopup="dialog" className="block h-full w-full text-left rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer hover:[&>div]:border-primary/40 hover:[&>div]:-translate-y-0.5 hover:[&>div]:shadow-md">
+        {body}
+      </button>
+    )
   return href && !locked ? (
     <Link href={href} className="block h-full">
       {body}
