@@ -39,7 +39,7 @@ function initial(reg: Reg) {
       }
     : {
         schoolName: b.orgName, board: "", address: "", area: b.area, pincode: "", phone: b.phone, principalName: "", coordinatorName: b.contactPerson,
-        coordinatorPhone: b.phone, coordinatorEmail: b.email, students: b.students, sections: "", storage: "Yes", preferredPickupDay: "",
+        coordinatorPhone: b.phone, coordinatorEmail: b.email, students: b.students, sections: "", storage: "Yes", preferredPickupDay: "", driveFrequency: "", firstDriveDate: "",
         billingName: b.orgName, gstin: "", superAdminName: b.contactPerson, superAdminEmail: b.email, superAdminPhone: b.phone,
       }
 }
@@ -247,6 +247,8 @@ export function OnboardingForm({ token }: { token: string }) {
             <Grid>
               <Field label="Covered storage for 7 collection bins?"><Select value={d.storage ?? ""} onChange={set("storage")} options={["Yes", "No", "Can arrange"]} /></Field>
               <Field label="Preferred pickup day"><Select value={d.preferredPickupDay ?? ""} onChange={set("preferredPickupDay")} placeholder="Any day" options={["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]} /></Field>
+              <Field label="Frequency of e-waste drive" required><Select value={d.driveFrequency ?? ""} onChange={set("driveFrequency")} placeholder="Choose" options={["Once every two months", "Once every three months"]} required /></Field>
+              <Field label="Date for first e-waste drive" required><TextInput type="date" min={new Date().toISOString().slice(0, 10)} value={d.firstDriveDate ?? ""} onChange={set("firstDriveDate")} required /></Field>
               <Field label="Billing name"><TextInput value={d.billingName ?? ""} onChange={set("billingName")} /></Field>
               <Field label="GSTIN (if any)"><TextInput value={d.gstin ?? ""} onChange={set("gstin")} /></Field>
             </Grid>

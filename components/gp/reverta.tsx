@@ -251,7 +251,7 @@ export function RevertaRegistration({ id }: { id: string }) {
           {!d ? (
             <Empty title="Not submitted yet">{r.status === "new" ? "Send the detailed form link to continue." : "Waiting for the organisation to complete the form."}</Empty>
           ) : r.type === "school" ? (
-            <KV rows={[["School", d.schoolName], ["Board", d.board], ["Address", [d.address, d.area, d.pincode].filter(Boolean).join(", ")], ["Principal", d.principalName], ["Coordinator", [d.coordinatorName, d.coordinatorPhone, d.coordinatorEmail].filter(Boolean).join(" · ")], ["Students", d.students], ["Sections", d.sections], ["Storage", d.storage], ["Pickup day", d.preferredPickupDay], ["Billing", d.billingName], ["GSTIN", d.gstin], ["Super Admin", `${d.superAdminName} · ${d.superAdminEmail}`]]} />
+            <KV rows={[["School", d.schoolName], ["Board", d.board], ["Address", [d.address, d.area, d.pincode].filter(Boolean).join(", ")], ["Principal", d.principalName], ["Coordinator", [d.coordinatorName, d.coordinatorPhone, d.coordinatorEmail].filter(Boolean).join(" · ")], ["Students", d.students], ["Sections", d.sections], ["Storage", d.storage], ["Pickup day", d.preferredPickupDay], ["Drive frequency", d.driveFrequency], ["First drive", d.firstDriveDate], ["Billing", d.billingName], ["GSTIN", d.gstin], ["Super Admin", `${d.superAdminName} · ${d.superAdminEmail}`]]} />
           ) : (
             <KV rows={[["Organisation", d.orgName], ["Contact", [d.contactPerson, d.phone, d.email].filter(Boolean).join(" · ")], ["Category", `${catName(d.category)} › ${d.subcategory}`], ["Listing title", d.publicTitle], ["Address", [d.address, d.area, d.city, d.pincode].filter(Boolean).join(", ")], ["Group size", `${d.minGroup} to ${d.maxGroup}`], ["Preferred days", d.availableDays], ["Host price per student", d.expectedPrice && inr(d.expectedPrice)], ["Bank", d.bankAccountName && `${d.bankAccountName} · ${d.bankAccountNumber} · ${d.bankIfsc}`], ["GSTIN / PAN", [d.gstin, d.pan].filter(Boolean).join(" / ")], ["Super Admin", `${d.superAdminName} · ${d.superAdminEmail}`]]} />
           )}
@@ -271,7 +271,7 @@ export function RevertaRegistration({ id }: { id: string }) {
         <p className="text-sm">This creates the {r.type === "host" ? "host account and publishes the listing" : "school account"}, and emails a temporary password to <b>{d?.superAdminEmail}</b>. They must choose their own password at first sign-in.</p>
         {r.type === "host" && (
           <>
-            <Field label="Host type" hint={`Regular hosts need ${settings?.thresholds.regular ?? 300} credits per trip; high-demand hosts need ${settings?.thresholds.high ?? 500}. Any category can be either.`}>
+            <Field label="Host type" hint={`Regular hosts need ${settings?.thresholds.regular ?? 100} credits per trip; high-demand hosts need ${settings?.thresholds.high ?? 200}. Any category can be either.`}>
               <Select value={opts.tripType} onChange={(e) => setOpts({ ...opts, tripType: e.target.value })} options={[{ value: "regular", label: "Regular" }, { value: "high", label: "High-demand" }]} />
             </Field>
             <Field label="Host price per student (₹)" hint="What nGreenTech pays the host per student.">
@@ -380,7 +380,7 @@ export function RevertaSchool({ id }: { id: string }) {
         <StatCard icon={Map} label="Trips" value={s.bookings.filter((b: any) => ["confirmed", "completed"].includes(b.status)).length} />
       </div>
       <Card title="Profile" className="mb-6">
-        <KV rows={[["Board", p.board], ["Address", [p.address, p.area, p.pincode].filter(Boolean).join(", ")], ["Principal", p.principalName], ["Coordinator", [p.coordinatorName, p.coordinatorPhone, p.coordinatorEmail].filter(Boolean).join(" · ")], ["Students", p.students], ["Pickup day", p.preferredPickupDay], ["Billing", p.billingName], ["GSTIN", p.gstin]]} />
+        <KV rows={[["Board", p.board], ["Address", [p.address, p.area, p.pincode].filter(Boolean).join(", ")], ["Principal", p.principalName], ["Coordinator", [p.coordinatorName, p.coordinatorPhone, p.coordinatorEmail].filter(Boolean).join(" · ")], ["Students", p.students], ["Pickup day", p.preferredPickupDay], ["Drive frequency", p.driveFrequency], ["First drive", p.firstDriveDate], ["Billing", p.billingName], ["GSTIN", p.gstin]]} />
       </Card>
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "trips", label: "Trips", count: s.bookings.length }, { value: "pickups", label: "Pickups", count: s.pickups.length }, { value: "ledger", label: "Credit ledger" }, { value: "users", label: "Users" }]} />
       <Card pad={false}>
@@ -489,7 +489,7 @@ export function RevertaListing({ id }: { id: string }) {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <StatCard icon={IndianRupee} label="Host price per student" value={inr(l.hostPrice)} sub="Paid to the host" />
         <StatCard emphasis icon={IndianRupee} label="Listed price per student" value={inr(l.listedPrice)} sub="Shown to schools" />
-        <StatCard icon={Compass} label="Host type" value={<span className="text-lg">{tripTypeLabel(l.tripType)}</span>} sub={`${l.tripType === "high" ? settings?.thresholds.high ?? 500 : settings?.thresholds.regular ?? 300} credits per trip`} />
+        <StatCard icon={Compass} label="Host type" value={<span className="text-lg">{tripTypeLabel(l.tripType)}</span>} sub={`${l.tripType === "high" ? settings?.thresholds.high ?? 200 : settings?.thresholds.regular ?? 100} credits per trip`} />
         <StatCard icon={Map} label="Open dates · visits completed" value={`${l.slots.filter((s: any) => s.status === "open").length} · ${l.bookings.filter((b: any) => b.status === "completed").length}`} />
       </div>
       <Gallery photos={l.photos} title={l.title} />

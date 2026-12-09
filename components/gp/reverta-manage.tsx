@@ -28,6 +28,8 @@ export const SCHOOL_FIELDS: [string, string][] = [
   ["sections", "Number of sections"],
   ["storage", "E-waste storage space"],
   ["preferredPickupDay", "Preferred pickup day"],
+  ["driveFrequency", "E-waste drive frequency"],
+  ["firstDriveDate", "First e-waste drive date"],
   ["billingName", "Billing name"],
   ["gstin", "GSTIN"],
 ]

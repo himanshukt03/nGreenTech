@@ -63,7 +63,7 @@ const SCHOOL_FAQ: [string, string][] = [
   ["Does it cost anything to join?", "No. Joining, the dashboard and monthly e-waste pickups are free. A per-student fee applies only when your school books a field trip."],
   ["How are nGreen Credits calculated?", "One nGreen Credit for every kilogram of e-waste, based on the total weight collected at each monthly pickup. Credits never expire."],
   ["Why sort the e-waste if credits are based on weight?", "Sorting keeps the collection safe and helps send each material to the right downstream partner. Your credits are still based on total weight."],
-  ["How many credits does a trip need?", "300 nGreen Credits for a regular host and 500 for a high-demand host. Each trip needs a group of at least 40 students from Grades 4 to 9."],
+  ["How many credits does a trip need?", "100 nGreen Credits for a regular host and 200 for a high-demand host. Each trip needs a group of at least 40 students from Grades 4 to 9."],
   ["When do we see the host's name and address?", "As soon as your booking is confirmed and paid. Before that, you see everything about the visit: photos, what students will see and learn, the area and the price per student."],
   ["Who arranges transport and supervision?", "Your school arranges transport and supervises students throughout the visit. The host briefs the group on site safety."],
 ]

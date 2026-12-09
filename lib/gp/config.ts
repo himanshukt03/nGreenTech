@@ -43,7 +43,7 @@ export type Settings = {
 
 export const DEFAULT_SETTINGS: Settings = {
   creditsPerKg: 1,
-  thresholds: { regular: 300, high: 500 },
+  thresholds: { regular: 100, high: 200 },
   tiers: { silver: 1000, gold: 3000 },
   minStudents: 40,
   priceMultiplier: 2, // listed price to schools = host price × multiplier (internal only)

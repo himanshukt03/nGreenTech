@@ -775,6 +775,8 @@ export function SchoolProfile() {
             ["Coordinator", [p.coordinatorName, p.coordinatorPhone, p.coordinatorEmail].filter(Boolean).join(" · ")],
             ["Students (Grades 4 to 9)", p.students],
             ["Preferred pickup day", p.preferredPickupDay || "Any"],
+            ["E-waste drive frequency", p.driveFrequency],
+            ["First e-waste drive", p.firstDriveDate],
             ["Billing name", p.billingName || p.name],
             ["GSTIN", p.gstin],
           ]}
