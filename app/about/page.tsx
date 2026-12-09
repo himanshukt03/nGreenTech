@@ -14,10 +14,9 @@ const AboutPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="Our Story"
         title="About nGreenTech"
         description="nGreenTech is a youth-led climate action movement founded by children. Discover the spark behind our mission, meet the founder, and learn how we are shaping circular economies one school at a time."
-        image="/images/about/about-image-2-dark.svg"
+        image="/images/hero/about-ewaste.jpg"
         actions={[{ label: "Meet the nGreenArmy", href: "/ngreen-army" }]}
       />
       <AboutSectionOne showVideo={false} />

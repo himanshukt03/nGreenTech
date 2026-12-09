@@ -4,7 +4,6 @@ import Contact from "@/components/Contact";
 import Events from "@/components/Events";
 import Hero from "@/components/Hero";
 import Impact from "@/components/Impact";
-import JoinCTA from "@/components/JoinUs/HomeCTA";
 import Partners from "@/components/Partners";
 import Testimonials from "@/components/Testimonials";
 import { fetchEvents } from "@/lib/googleSheets";
@@ -29,7 +28,6 @@ export default async function Home() {
       <Hero />
       <HomeAbout />
       <Impact />
-      <JoinCTA />
       <Events sheetEvents={sheetEvents} />
       <Partners />
       <Testimonials />

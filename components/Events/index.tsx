@@ -1,7 +1,8 @@
+import { CalendarDays, MapPin } from "lucide-react";
 import { getImagePath } from "@/lib/utils";
 import { EventRow } from "@/lib/googleSheets";
 import Image from "next/image";
-import SectionTitle from "../Common/SectionTitle";
+import Eyebrow from "../Common/Eyebrow";
 
 type EventItem = {
   id: string;
@@ -21,7 +22,8 @@ const featuredEvents: EventItem[] = [
     title: "TEDx Youth Talk by Nayan Adithya",
     date: "19 November 2025",
     location: "TBD",
-    description: "Nayan Adithya presents a youth-led perspective on climate action and circular economies.",
+    description:
+      "Nayan Adithya presents a youth-led perspective on climate action and circular economies.",
     badge: "Featured",
     image: getImagePath("/images/events/nayan-tedx.jpeg"),
     imageAlt: "TEDx Youth Talk by Nayan Adithya banner",
@@ -35,7 +37,8 @@ const staticUpcomingEvents: EventItem[] = [
     title: "My Story — Motivational Talk by Nayan Adithya",
     date: "22 November 2025",
     location: "KSIT (Sri Krishna Institute of Technology), Bengaluru",
-    description: "An inspiring session for engineering students on youth leadership and sustainable innovation.",
+    description:
+      "An inspiring session for engineering students on youth leadership and sustainable innovation.",
   },
 ];
 
@@ -57,102 +60,103 @@ const Events = ({ sheetEvents }: EventsProps) => {
         }))
       : staticUpcomingEvents;
 
-  // Helper to render an event card
-  const renderEventCard = (event: EventItem) => (
-    <article
-      key={event.id}
-      className="rounded-2xl border border-primary/10 bg-white/95 p-6 shadow-btn-light transition hover:-translate-y-1 hover:shadow-one"
-    >
-      <div
-        className={
-          event.image
-            ? "grid gap-6 lg:grid-cols-[minmax(0,260px)_1fr] lg:items-center"
-            : "space-y-4"
-        }
+  const renderEventRow = (event: EventItem) => {
+    const hasVenue = event.location && event.location.toUpperCase() !== "TBD";
+    return (
+      <article
+        key={event.id}
+        className="flex flex-col gap-6 rounded-2xl border border-stroke bg-white p-6 shadow-one transition hover:shadow-two sm:flex-row sm:items-start sm:gap-8 sm:p-8"
       >
         {event.image && (
-          <div className="relative overflow-hidden rounded-3xl border border-primary/10 bg-primary/5 shadow-two lg:max-w-[260px]">
-            <div className="relative aspect-[7/8] w-full">
-              <Image
-                src={event.image}
-                alt={event.imageAlt ?? event.title}
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 260px, (min-width: 768px) 45vw, 85vw"
-                priority={event.id === "tedx-youth-2025"}
-              />
-            </div>
+          <div className="relative aspect-[7/8] w-full max-w-[160px] shrink-0 overflow-hidden rounded-xl bg-primary/5">
+            <Image
+              src={event.image}
+              alt={event.imageAlt ?? event.title}
+              fill
+              className="object-cover"
+              sizes="160px"
+              priority={event.id === "tedx-youth-2025"}
+            />
           </div>
         )}
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {event.badge ? (
-              <span className="inline-flex items-center rounded-full border border-primary/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.35em] text-primary">
-                {event.badge}
-              </span>
-            ) : (
-              <span className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.35em] text-primary/70">
-                Upcoming
-              </span>
-            )}
-            <span className="text-sm font-semibold uppercase tracking-[0.18em] text-dark/70">
-              {event.date}
+
+        <div className="min-w-0 flex-1">
+          {event.badge && (
+            <span className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
+              {event.badge}
             </span>
-          </div>
-          <h4 className="text-[26px] font-semibold leading-snug text-dark md:text-[28px]">
+          )}
+
+          <h3 className={`${event.badge ? "mt-4 " : ""}text-xl font-semibold leading-snug text-dark md:text-2xl`}>
             {event.title}
-          </h4>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/70">
-            {event.location}
-          </p>
-          <p className="text-sm leading-relaxed text-body-color md:text-base">
+          </h3>
+
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-dark/70">
+            {event.date && (
+              <li className="flex items-center gap-2">
+                <CalendarDays
+                  className="h-4 w-4 text-primary"
+                  aria-hidden="true"
+                />
+                {event.date}
+              </li>
+            )}
+            {hasVenue && (
+              <li className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+                {event.location}
+              </li>
+            )}
+          </ul>
+
+          <p className="mt-5 max-w-2xl text-[15px] leading-7 text-body-color">
             {event.description}
           </p>
         </div>
-      </div>
-    </article>
-  );
+      </article>
+    );
+  };
 
   return (
-    <section id="events" className="bg-white py-16 md:py-20 lg:py-28">
+    <section id="events" className="bg-gray-light/60 py-14 md:py-20">
       <div className="container">
-        <SectionTitle
-          center
-          title="Key Events"
-          paragraph=""
-          mb="56px"
-        />
-
-        <div className="rounded-3xl border border-primary/15 bg-white/90 p-8 shadow-two lg:p-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-primary/10 pb-6">
-            <h3 className="text-xl font-semibold text-dark">Next activations</h3>
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary/70">
-              More announcements soon
-            </span>
-          </div>
-          <div className="mt-6 space-y-6">
-            {/* Featured events (static, always shown) */}
-            {featuredEvents.map(renderEventCard)}
-            
-            {/* Dynamic events from Google Sheets */}
-            {dynamicEvents.length > 0 ? (
-              dynamicEvents.map(renderEventCard)
-            ) : (
-              <div className="rounded-2xl border border-primary/10 bg-white/95 p-6 text-sm leading-relaxed text-body-color shadow-btn-light">
-                More events coming soon. Explore our past events for inspiration from the journey so far.
-              </div>
-            )}
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/10 bg-primary/5 p-6">
-            <p className="text-sm text-body-color">
-              Want to co-host an activation with us? Reach out and we will help design the programme with your team.
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Eyebrow>Key events</Eyebrow>
+            <h2 className="text-3xl font-bold !leading-tight text-black sm:text-4xl">
+              Next activations
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-body-color">
+              Talks, summits and student-led drives where nGreenTech shows up.
+              Want to co-host one with us? We will help design the programme
+              with your team.
             </p>
-            <a
-              href="/events"
-              className="inline-flex items-center rounded-full bg-primary px-6 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-primary/90"
-            >
-              View Past Events
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="/events"
+                className="inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+              >
+                View past events
+              </a>
+              <a
+                href="/contact"
+                className="inline-flex items-center rounded-full border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5"
+              >
+                Co-host with us
+              </a>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {featuredEvents.map(renderEventRow)}
+            {dynamicEvents.length > 0 ? (
+              dynamicEvents.map(renderEventRow)
+            ) : (
+              <p className="rounded-2xl border border-stroke bg-white p-6 text-sm text-body-color">
+                More events coming soon. Explore our past events for inspiration
+                from the journey so far.
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -1,6 +1,4 @@
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import ScrollToTop from "@/components/ScrollToTop";
+import SiteChrome from "@/components/SiteChrome";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
@@ -103,12 +101,9 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Ngreentech" />
       </head>
 
-      <body className={`bg-[#F9FCFA] text-dark ${inter.className}`}>
+      <body className={`bg-[#F9FCFA] text-dark ${inter.className}`} suppressHydrationWarning>
         <Providers>
-          <Header />
-          {children}
-          <Footer />
-          <ScrollToTop />
+          <SiteChrome>{children}</SiteChrome>
         </Providers>
         <Analytics />
         <SpeedInsights />

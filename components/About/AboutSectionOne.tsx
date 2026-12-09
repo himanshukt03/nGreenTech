@@ -1,137 +1,153 @@
+import {
+  Eye,
+  Factory,
+  GraduationCap,
+  Leaf,
+  Recycle,
+  Target,
+  Truck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import Image from "next/image";
+import Eyebrow from "../Common/Eyebrow";
 
 type AboutSectionOneProps = {
   showVideo?: boolean;
 };
 
-const AboutSectionOne = ({ showVideo = true }: AboutSectionOneProps) => {
-  const gridClasses = showVideo
-    ? "grid gap-10 lg:grid-cols-[1.2fr,0.8fr]"
-    : "grid gap-10";
+type Point = { text: string; Icon: LucideIcon };
 
+const vision: Point[] = [
+  { text: "Environment Protection", Icon: Leaf },
+  { text: "Building Future Leaders", Icon: GraduationCap },
+  { text: "Promoting Circular Economy", Icon: Recycle },
+];
+const mission: Point[] = [
+  { text: "Building 1 Lakh Volunteers", Icon: Users },
+  { text: "E-Waste Collection Drives", Icon: Truck },
+  {
+    text: "Industrial visits and other engagements for Volunteers",
+    Icon: Factory,
+  },
+];
+
+const AboutSectionOne = ({ showVideo = true }: AboutSectionOneProps) => {
   return (
-    <section id="about" className="pt-12 md:pt-16 lg:pt-20">
-      <div className="container">
-        <div className="mt-6">
-          <div className={gridClasses}>
-            {/* Founder Section */}
-            <article
-              className={`relative isolate w-full overflow-hidden rounded-[36px] border border-primary/10 bg-white/95 p-6 shadow-two md:p-10 ${
-                showVideo ? "lg:max-w-none" : "lg:col-span-full"
-              }`}
-            >
-              <div
-                className="absolute inset-0 -z-[1] bg-gradient-to-br from-primary/5 via-white to-white/80"
+    <>
+      {/* Founder */}
+      <section id="about" className="bg-white py-14 md:py-20">
+        <div className="container">
+          <div
+            className={`grid items-center gap-10 lg:gap-16 ${
+              showVideo
+                ? "lg:grid-cols-[1.2fr_0.8fr]"
+                : "lg:grid-cols-[1fr_auto]"
+            }`}
+          >
+            <div className="order-2 lg:order-1">
+              <Eyebrow>Our founder</Eyebrow>
+              <h2 className="text-3xl font-bold !leading-tight text-black sm:text-4xl">
+                Nayan Adithya Tangutooru
+              </h2>
+              <p className="mt-2 text-sm font-semibold text-primary">
+                Founder &amp; CEO, nGreenTech
+              </p>
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-body-color">
+                <p>
+                  Nayan Adithya Tangutooru, a 10-year-old student of Bangalore
+                  International Academy, is the Founder &amp; CEO of nGreenTech.
+                  With a vision far beyond his age, he started nGreenTech to
+                  empower children to collect and recycle e-waste responsibly.
+                </p>
+                <p>
+                  Nayan has shared his ideas on global platforms, including a
+                  presentation at Texas State University, USA, where he
+                  impressed audiences with his clarity, passion, and commitment.
+                  Under his leadership, nGreenTech has grown into a movement
+                  that nurtures youth leadership, sustainability, and
+                  innovation—proving that age is no barrier to making a global
+                  impact.
+                </p>
+              </div>
+            </div>
+
+            <figure className="order-1 mx-auto w-full max-w-[280px] overflow-hidden rounded-2xl bg-primary/5 shadow-two sm:max-w-[320px] lg:order-2 lg:mx-0">
+              <Image
+                src="/images/about/nayan_adithya.jpg"
+                alt="Portrait of Nayan Adithya Tangutooru"
+                width={320}
+                height={400}
+                className="aspect-[4/5] w-full object-cover"
+                sizes="(min-width: 640px) 320px, 280px"
+                priority
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Vision & mission */}
+      <section className="bg-gray-light/60 py-14 md:py-20">
+        <div className="container">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            {/* Vision */}
+            <article className="relative overflow-hidden rounded-3xl bg-[#1D2430] p-8 text-white md:p-10">
+              <Eye
+                className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 text-white/[0.06]"
+                strokeWidth={1}
                 aria-hidden="true"
               />
-
-              <div className="grid gap-6 sm:grid-cols-[1fr,auto] sm:items-start">
-                {/* Left Column: Title and Content */}
-                <div className="flex flex-col gap-6">
-                  <div className="text-left">
-                    <h3 className="text-[2.25rem] font-semibold leading-tight text-dark sm:text-[2.5rem] md:text-[2.75rem]">
-                      Nayan Adithya Tangutooru
-                    </h3>
-                    <span className="mt-3 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-primary">
-                      Founder
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col gap-4 text-base leading-relaxed text-body-color sm:text-lg">
-                    <p>
-                      Nayan Adithya Tangutooru, a 10-year-old student of Bangalore International Academy, is the Founder &amp; CEO of nGreenTech. With a vision far beyond his age, he started nGreenTech to empower children to collect and recycle e-waste responsibly.
-                    </p>
-                    <p>
-                      Nayan has shared his ideas on global platforms, including a presentation at Texas State University, USA, where he impressed audiences with his clarity, passion, and commitment. Under his leadership, nGreenTech has grown into a movement that nurtures youth leadership, sustainability, and innovation—proving that age is no barrier to making a global impact.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right Column: Image */}
-                <figure className="group relative mx-auto w-full max-w-[200px] overflow-hidden rounded-[24px] border border-primary/15 bg-primary/5 shadow-two sm:mx-0 sm:max-w-[240px] md:max-w-[280px]">
-                  <Image
-                    src="/images/about/nayan_adithya.jpg"
-                    alt="Portrait of Nayan Adithya Tangutooru"
-                    width={280}
-                    height={350}
-                    className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105"
-                    sizes="(min-width: 768px) 280px, 200px"
-                    priority={showVideo}
-                  />
-                </figure>
+              <div className="relative">
+                <h2 className="text-2xl font-bold sm:text-3xl">Our vision</h2>
+                <ul className="mt-8 space-y-3">
+                  {vision.map(({ text, Icon }) => (
+                    <li
+                      key={text}
+                      className="flex items-center gap-4 rounded-2xl bg-white/[0.07] px-4 py-4 transition hover:bg-white/[0.12]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#6FD18A]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="text-base font-medium leading-snug sm:text-lg">
+                        {text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </article>
 
-            {showVideo && (
-              <div className="mt-10 w-full max-w-[560px] justify-self-center lg:mt-24 lg:justify-self-end">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-primary/20 shadow-two">
-                  <iframe
-                    src="https://www.youtube.com/embed/ApniMHLPgLo"
-                    title="nGreenTech founder message"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="absolute inset-0 h-full w-full"
-                  />
-                </div>
+            {/* Mission */}
+            <article className="relative overflow-hidden rounded-3xl border border-stroke bg-white p-8 shadow-one md:p-10">
+              <Target
+                className="pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 text-primary/[0.06]"
+                strokeWidth={1}
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <h2 className="text-2xl font-bold text-dark sm:text-3xl">Our mission</h2>
+                <ul className="mt-8 space-y-3">
+                  {mission.map(({ text, Icon }) => (
+                    <li
+                      key={text}
+                      className="flex items-center gap-4 rounded-2xl bg-gray-light/70 px-4 py-4 transition hover:bg-primary/[0.07]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="text-base font-medium leading-snug text-dark sm:text-lg">
+                        {text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            )}
+            </article>
           </div>
         </div>
-
-        <div className="mt-12 rounded-3xl border border-primary/15 bg-white/90 p-8 shadow-btn-light">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Vision</p>
-              <div className="mt-4 space-y-3">
-                {["Environment Protection", "Building Future Leaders", "Promoting Circular Economy"].map((item, index) => (
-                  <div
-                    key={item}
-                    className={`flex items-center gap-4 rounded-2xl px-4 py-3 text-sm font-semibold text-white ${
-                      index === 0
-                        ? "bg-[#f4b000]"
-                        : index === 1
-                          ? "bg-[#0096d6]"
-                          : "bg-[#009952]"
-                    }`}
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-base">
-                      {index + 1}
-                    </span>
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Mission</p>
-              <div className="mt-4 space-y-3">
-                {[
-                  "Building 1 Lakh Volunteers",
-                  "E-Waste Collection Drives",
-                  "Industrial visits and other engagements for Volunteers",
-                ].map((item, index) => (
-                  <div
-                    key={item}
-                    className={`flex items-center gap-4 rounded-2xl px-4 py-3 text-sm font-semibold text-white ${
-                      index === 0
-                        ? "bg-[#f4b000]"
-                        : index === 1
-                          ? "bg-[#0096d6]"
-                          : "bg-[#009952]"
-                    }`}
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-base">
-                      {index + 1}
-                    </span>
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
 

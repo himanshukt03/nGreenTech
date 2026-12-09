@@ -7,7 +7,8 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Blog Page | Free Next.js Template for Startup and SaaS",
   description: "This is Blog Page for Startup Nextjs Template",
-  // other metadata
+  // Template placeholder page: keep it out of search results.
+  robots: { index: false, follow: false },
 };
 
 const Blog = () => {

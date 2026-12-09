@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import SectionTitle from "../Common/SectionTitle";
+import Eyebrow from "../Common/Eyebrow";
 
 type Metric = {
   id: string;
@@ -33,7 +33,8 @@ const metrics: Metric[] = [
 
 const animationDuration = 1600;
 
-const Impact = () => {
+const Impact = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
+  const light = tone === "light";
   const [counts, setCounts] = useState<number[]>(() => metrics.map(() => 0));
   const hasAnimated = useRef(false);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -74,7 +75,7 @@ const Impact = () => {
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
 
     observer.observe(node);
@@ -88,33 +89,51 @@ const Impact = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="impact" className="bg-gray-light/70 py-16 md:py-20 lg:py-24">
+    <section
+      ref={sectionRef}
+      id="impact"
+      className={`py-12 md:py-16 ${light ? "bg-white text-dark" : "bg-[#1D2430] text-white"}`}
+    >
       <div className="container">
-        <SectionTitle
-          center
-          title="Impact that compounds"
-          paragraph="Each partnership turns discarded devices into community assets and climate confidence for young people."
-          mb="48px"
-        />
-        <div className="grid gap-8 md:grid-cols-3">
-          {metrics.map((metric, index) => (
-            <div
-              key={metric.id}
-              className="rounded-3xl border border-primary/15 bg-white px-8 py-10 text-center shadow-two transition hover:-translate-y-1 hover:shadow-one"
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+          <div className="max-w-md">
+            <Eyebrow light={!light}>Our impact</Eyebrow>
+            <h2 className="text-2xl font-bold !leading-tight sm:text-3xl">
+              Impact that compounds
+            </h2>
+            <p
+              className={`mt-3 text-sm leading-relaxed ${light ? "text-body-color" : "text-white/70"}`}
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-primary/70">
-                {metric.label}
-              </p>
-              <p className="mt-4 text-4xl font-semibold text-dark">
-                {counts[index].toLocaleString()}
-                {metric.suffix ? (
-                  <span className="ml-2 align-middle text-3xl font-semibold text-primary/80">
-                    {metric.suffix}
-                  </span>
-                ) : null}
-              </p>
-            </div>
-          ))}
+              Each partnership turns discarded devices into community assets and
+              climate confidence for young people.
+            </p>
+          </div>
+          <dl
+            className={`grid flex-1 grid-cols-1 divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:max-w-2xl ${light ? "divide-stroke" : "divide-white/15"}`}
+          >
+            {metrics.map((metric, index) => (
+              <div
+                key={metric.id}
+                className="flex flex-row-reverse items-baseline justify-between gap-4 py-4 first:pt-0 last:pb-0 sm:block sm:px-6 sm:py-0 sm:text-center"
+              >
+                <dd className="whitespace-nowrap text-3xl font-semibold tabular-nums sm:text-4xl">
+                  {counts[index].toLocaleString()}
+                  {metric.suffix ? (
+                    <span
+                      className={`ml-1 text-lg font-semibold sm:text-2xl ${light ? "text-primary" : "text-[#6FD18A]"}`}
+                    >
+                      {metric.suffix}
+                    </span>
+                  ) : null}
+                </dd>
+                <dt
+                  className={`text-sm sm:mt-1.5 ${light ? "text-body-color" : "text-white/70"}`}
+                >
+                  {metric.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

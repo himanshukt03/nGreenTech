@@ -7,80 +7,92 @@ type Action = {
 };
 
 type PageHeroProps = {
-  eyebrow?: string;
   title: string;
   description: string;
-  image: string;
+  /** Optional background photo, shown softly behind the text. */
+  image?: string;
+  /** CSS object-position for the photo, to keep faces in view (vertical focus by default). */
+  imagePosition?: string;
   actions?: Action[];
-  sectionClassName?: string;
-  imageClassName?: string;
-  overlayClassName?: string;
 };
 
+/**
+ * Shared hero for inner pages. Same container and left edge as the page content,
+ * dark-green like the home page "Impact" band, with a breadcrumb back to Home.
+ */
 const PageHero = ({
-  eyebrow,
   title,
   description,
   image,
+  imagePosition = "center 28%",
   actions = [],
-  sectionClassName,
-  imageClassName,
-  overlayClassName,
 }: PageHeroProps) => {
-  const sectionClasses = `relative overflow-hidden bg-dark/90 pb-20 pt-28 text-white md:pb-24 md:pt-36 lg:pb-28 lg:pt-40 ${
-    sectionClassName ?? ""
-  }`;
-  const imageClasses = `object-cover opacity-50 ${imageClassName ?? ""}`;
-  const overlayClasses = `absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/60 ${
-    overlayClassName ?? ""
-  }`;
-
   return (
-    <section className={sectionClasses}>
-      <div className="absolute inset-0">
-        <Image
-          src={image}
-          alt=""
-          fill
-          priority
-          className={imageClasses}
-        />
-        <div className={overlayClasses} />
-      </div>
-
-      <div className="relative z-10">
-        <div className="container max-w-5xl">
-          <div className="space-y-6">
-            {eyebrow && (
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-primary">
-                {eyebrow}
-              </p>
-            )}
-            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl md:text-[2.75rem]">
-              {title}
-            </h1>
-            <p className="max-w-3xl text-base leading-relaxed text-white/85 md:text-lg">
-              {description}
-            </p>
-            {actions.length > 0 && (
-              <div className="flex flex-wrap gap-4">
-                {actions.map((action) => (
-                  <Link
-                    key={action.href}
-                    href={action.href}
-                    className="inline-flex items-center rounded-full bg-primary px-6 py-2 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-primary/90"
-                  >
-                    {action.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+    <section className="relative overflow-hidden bg-[#1D2430] pb-14 pt-32 text-white md:pb-20 md:pt-40">
+      {image && (
+        <div
+          className="absolute inset-y-0 right-0 w-full md:w-[70%]"
+          aria-hidden="true"
+        >
+          <Image
+            src={image}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 768px) 62vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: imagePosition }}
+          />
+          {/* Eased fade: solid behind the text, dissolving gradually into the photo with no visible edge */}
+          <div
+            className="absolute inset-0 hidden md:block"
+            style={{
+              background:
+                "linear-gradient(to right, rgb(29,36,48) 0%, rgba(29,36,48,.95) 10%, rgba(29,36,48,.84) 22%, rgba(29,36,48,.68) 34%, rgba(29,36,48,.5) 46%, rgba(29,36,48,.33) 58%, rgba(29,36,48,.19) 70%, rgba(29,36,48,.08) 82%, rgba(29,36,48,.02) 92%, rgba(29,36,48,0) 100%)",
+            }}
+          />
+          {/* On small screens the text spans the full width, so keep the photo subtle */}
+          <div className="absolute inset-0 bg-[#1D2430]/70 md:hidden" />
         </div>
-      </div>
+      )}
 
-      <div className="absolute -bottom-24 left-0 right-0 flex justify-center">
-        <div className="h-44 w-[120%] rounded-[50%] bg-white/10 blur-3xl" aria-hidden="true" />
+      <div className="container relative z-10">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 flex items-center gap-2 text-sm text-white/70"
+        >
+          <Link href="/" className="transition hover:text-white">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-white">{title}</span>
+        </nav>
+
+        <div className="max-w-3xl">
+          <h1 className="text-3xl font-bold !leading-tight sm:text-4xl md:text-5xl">
+            {title}
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-white/80 md:text-lg">
+            {description}
+          </p>
+          {actions.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {actions.map((action, i) => (
+                <Link
+                  key={action.href}
+                  href={action.href}
+                  className={
+                    i === 0
+                      ? "inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+                      : "inline-flex items-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  }
+                >
+                  {action.label}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -16,8 +16,12 @@ const SingleTestimonial = ({ testimonial }: { testimonial: Testimonial }) => {
         {content}
       </p>
       <div className="flex flex-col">
-        <span className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">{name}</span>
-        <span className="text-sm text-body-color dark:text-white/70">{designation}</span>
+        <span className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+          {name}
+        </span>
+        <span className="text-sm text-body-color dark:text-white/70">
+          {designation}
+        </span>
       </div>
       <span className="pointer-events-none absolute -bottom-4 right-6 text-primary/10">
         {quoteIcon}

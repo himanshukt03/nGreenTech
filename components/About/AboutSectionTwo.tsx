@@ -1,21 +1,17 @@
-import SectionTitle from "../Common/SectionTitle";
+import Eyebrow from "../Common/Eyebrow";
 import AboutVideoShowcase from "./AboutVideoShowcase";
 
 const AboutSectionTwo = () => {
   return (
-    <section className="pt-12 pb-20">
+    <section className="bg-white py-14 md:py-20">
       <div className="container">
-        <div className="rounded-3xl bg-white/90 px-6 py-12 shadow-one backdrop-blur-sm md:px-14 md:py-16">
-          <SectionTitle
-            title="Video Highlights"
-            paragraph=""
-            width="720px"
-            center
-            mb="40px"
-          />
-
-          <AboutVideoShowcase />
+        <div className="max-w-2xl">
+          <Eyebrow>Watch</Eyebrow>
+          <h2 className="text-3xl font-bold !leading-tight text-black sm:text-4xl">
+            Video highlights
+          </h2>
         </div>
+        <AboutVideoShowcase />
       </div>
     </section>
   );

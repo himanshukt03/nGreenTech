@@ -1,3 +1,6 @@
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
 /**
  * Get the correct image path based on the environment
  * @param imagePath - The image path starting with /images/
@@ -44,6 +47,53 @@ type BuildWeb3FormPayloadOptions = {
 
 const DEFAULT_NAME_FIELDS = ["contactFullName", "fullName", "officerName", "signatureName", "confirmationName"];
 const DEFAULT_EMAIL_FIELDS = ["contactEmail", "email", "officerEmail"];
+
+const MAX_VALUE = 2000;
+const MAX_TOTAL = 30000;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE = /^[0-9+\-\s()]{8,20}$/;
+
+/**
+ * Checks a form before it is sent to the form service: nothing absurdly long, emails and phone numbers look like emails and phone
+ * numbers. Returns a message for the visitor, or null when everything is fine.
+ */
+export function validateWeb3Submission(formData: FormData): string | null {
+  let total = 0;
+  for (const [key, value] of Array.from(formData.entries())) {
+    if (typeof value !== "string") continue;
+    const v = value.trim();
+    total += v.length;
+    if (v.length > MAX_VALUE) return "One of your answers is too long. Please shorten it and try again.";
+    if (!v) continue;
+    if (/email/i.test(key) && !EMAIL.test(v)) return "Please enter a valid email address.";
+    if (/(phone|mobile)/i.test(key) && !PHONE.test(v)) return "Please enter a valid phone number.";
+  }
+  if (total > MAX_TOTAL) return "Your submission is too long. Please shorten your answers and try again.";
+  return null;
+}
+
+const COOLDOWN_MS = 20_000;
+/** True when this browser sent a form less than 20 seconds ago (stops double clicks and quick repeats). */
+export function submittedTooRecently(): boolean {
+  try {
+    return Date.now() - Number(localStorage.getItem("ng_form_last") || 0) < COOLDOWN_MS;
+  } catch {
+    return false;
+  }
+}
+export function markSubmitted() {
+  try {
+    localStorage.setItem("ng_form_last", String(Date.now()));
+  } catch {
+    /* private mode: no cooldown, the form service still rate-limits */
+  }
+}
+
+/** True when the hidden honeypot field was filled in, which only automated form fillers do. */
+export function looksLikeBot(formData: FormData): boolean {
+  const trap = formData.get("homepage");
+  return typeof trap === "string" && trap.trim() !== "";
+}
 
 /**
  * Convert FormData into a payload accepted by Web3Forms
@@ -93,4 +143,9 @@ export function buildWeb3FormPayload(formData: FormData, options: BuildWeb3FormP
     from_email: fromEmail,
     ...data,
   };
+}
+
+/** Merge conditional class names (clsx) and resolve Tailwind conflicts (tailwind-merge). */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
 }

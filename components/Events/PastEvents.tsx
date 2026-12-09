@@ -1,5 +1,5 @@
 import Image from "next/image";
-import SectionTitle from "../Common/SectionTitle";
+import Eyebrow from "../Common/Eyebrow";
 
 type PastEvent = {
   id: string;
@@ -26,7 +26,8 @@ const pastEvents: PastEvent[] = [
     title: "Podcast at SKIT",
     date: "2025",
     location: "SKIT",
-    description: "Listen in through our LinkedIn posts for session highlights and behind-the-scenes moments.",
+    description:
+      "Listen in through our LinkedIn posts for session highlights and behind-the-scenes moments.",
     link: "https://www.linkedin.com/company/ngreen-tech/",
     image: "/images/blog/blog-03.jpg",
   },
@@ -35,7 +36,8 @@ const pastEvents: PastEvent[] = [
     title: "Singularity Summit 2025",
     date: "2025",
     location: "Global Innovation Forum",
-    description: "Students presented circular innovations alongside global futurists.",
+    description:
+      "Students presented circular innovations alongside global futurists.",
     link: "https://www.linkedin.com/posts/ngreen-tech_youthleadership-isfjunicorn-innovation-activity-7370077677908590592-vsdB",
     image: "/images/events/singularity.jpeg",
   },
@@ -54,7 +56,8 @@ const pastEvents: PastEvent[] = [
     title: "August Fest 2025",
     date: "2025",
     location: "Hyderabad, India",
-    description: "Showcased e-waste recovery playbooks to startup founders and investors.",
+    description:
+      "Showcased e-waste recovery playbooks to startup founders and investors.",
     link: "https://www.linkedin.com/company/ngreen-tech/",
     image: "/images/hero/Sustainable-cities.jpeg",
   },
@@ -63,7 +66,8 @@ const pastEvents: PastEvent[] = [
     title: "ISF JUNICORN event at Texas State University",
     date: "2025",
     location: "Texas, USA",
-    description: "nGreenTech teams collaborated with global peers on circular economy solutions.",
+    description:
+      "nGreenTech teams collaborated with global peers on circular economy solutions.",
     link: "https://www.linkedin.com/company/ngreen-tech/",
     image: "/images/events/isf.jpg",
   },
@@ -71,51 +75,59 @@ const pastEvents: PastEvent[] = [
 
 const PastEvents = () => {
   return (
-    <section className="bg-white py-16 md:py-20 lg:py-28">
+    <section className="bg-white py-14 md:py-20">
       <div className="container">
-        <SectionTitle
-          center
-          title="Past Events"
-          paragraph="A snapshot of global summits, campus showcases, and community drives our youth squads have powered."
-          mb="56px"
-        />
+        <div className="max-w-2xl">
+          <Eyebrow>Past events</Eyebrow>
+          <h2 className="text-3xl font-bold !leading-tight text-black sm:text-4xl">
+            Where we have shown up
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-body-color">
+            A snapshot of global summits, campus showcases, and community drives
+            our youth squads have powered.
+          </p>
+        </div>
 
-        <div className="grid gap-6 sm:gap-7 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pastEvents.map((event) => (
             <article
               key={event.id}
-              className="flex h-full flex-col overflow-hidden rounded-[26px] border border-primary/15 bg-white/95 shadow-two transition hover:-translate-y-0.5 hover:shadow-one"
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-stroke bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-two"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
-                <Image src={event.image} alt={event.title} fill className="object-cover" sizes="(min-width: 1280px) 320px, (min-width: 768px) 45vw, 100vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-white">
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
+                <Image
+                  src={event.image}
+                  alt={event.title}
+                  fill
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                />
+                <span className="absolute left-2.5 top-2.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
                   {event.date}
-                </div>
+                </span>
               </div>
 
-              <div className="flex flex-col gap-4 px-5 pb-4 pt-3 sm:px-5 sm:pb-5">
-                <div className="space-y-2">
-                  <div className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-primary/70">
-                    {event.location}
-                  </div>
-                  <h3 className="text-xl font-semibold leading-tight text-dark">{event.title}</h3>
-                  <p className="text-[0.92rem] leading-relaxed text-body-color">{event.description}</p>
-                </div>
+              <div className="flex flex-1 flex-col p-4">
+                <div className="text-xs font-medium text-primary">{event.location}</div>
+                <h3 className="mt-1 text-[15px] font-semibold leading-snug text-dark">{event.title}</h3>
+                <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-body-color">
+                  {event.description}
+                </p>
                 {event.link && (
                   <a
                     href={event.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-max items-center rounded-full bg-primary px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-white transition hover:bg-primary/90"
+                    className="mt-auto inline-flex w-max items-center gap-1 pt-3 text-[13px] font-semibold text-primary transition hover:gap-1.5"
                   >
-                    View Highlights
+                    View highlights <span aria-hidden="true">&rarr;</span>
                   </a>
                 )}
               </div>
             </article>
           ))}
         </div>
+
       </div>
     </section>
   );

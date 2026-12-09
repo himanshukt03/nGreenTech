@@ -19,7 +19,7 @@ const videoStories = [
 
 const AboutVideoShowcase = () => {
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-2">
+    <div className="mt-10 grid max-w-4xl gap-6 sm:grid-cols-2 lg:gap-8">
       {videoStories.map((video) => (
         <VideoStoryCard key={video.id} video={video} />
       ))}
@@ -33,8 +33,8 @@ const VideoStoryCard = ({ video }: { video: VideoStory }) => {
   const embedUrl = `https://www.youtube.com/embed/${video.videoId}?rel=0`;
 
   return (
-    <article className="flex flex-col gap-4 rounded-3xl border border-primary/15 bg-white/95 p-4 shadow-two">
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-dark/5">
+    <article className="flex flex-col gap-4">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-black shadow-two">
         <iframe
           src={embedUrl}
           title={video.title}
@@ -44,9 +44,13 @@ const VideoStoryCard = ({ video }: { video: VideoStory }) => {
           className="absolute inset-0 h-full w-full"
         />
       </div>
-      <div className="space-y-2 px-3 pb-4">
-        <h4 className="text-xl font-semibold text-dark">{video.title}</h4>
-        <p className="text-sm leading-relaxed text-body-color">{video.description}</p>
+      <div className="space-y-2">
+        <h3 className="text-lg font-semibold leading-snug text-dark">
+          {video.title}
+        </h3>
+        <p className="text-sm leading-relaxed text-body-color">
+          {video.description}
+        </p>
       </div>
     </article>
   );

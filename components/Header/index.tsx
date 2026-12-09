@@ -3,134 +3,179 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import AccountMenu from "./AccountMenu";
 import menuData from "./menuData";
 
 const Header = () => {
-  // Navbar toggle
-  const [navbarOpen, setNavbarOpen] = useState(false);
-  const navbarToggleHandler = () => {
-    setNavbarOpen(!navbarOpen);
-  };
+  const pathname = usePathname() || "/";
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Sticky Navbar
-  const [sticky, setSticky] = useState(false);
   useEffect(() => {
-    const handleStickyNavbar = () => {
-      if (window.scrollY >= 80) {
-        setSticky(true);
-      } else {
-        setSticky(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleStickyNavbar);
-    return () => {
-      window.removeEventListener("scroll", handleStickyNavbar);
-    };
+    const onScroll = () => setScrolled(window.scrollY >= 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const usePathName = usePathname();
-
+  // Close the mobile menu after navigating, and lock page scroll while it is open.
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    setNavbarOpen(false);
-  }, [usePathName]);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // On Green Passport pages the main action is registering for the programme.
+  const onPassport = pathname.startsWith("/green-passport");
+  const cta = onPassport
+    ? { href: "/green-passport#register", label: "Register" }
+    : { href: "/join-us", label: "Join us" };
+
+  const isActive = (path: string) => {
+    if (path === "/") return pathname === "/";
+    if (path.startsWith("/#")) return false;
+    return pathname.startsWith(path);
+  };
 
   return (
-    <>
-      <header
-        className={`header fixed left-0 top-0 z-[9999] flex w-full items-center border-b border-primary/10 bg-white py-3 transition ${
-          sticky ? "shadow-sticky" : "shadow-sm"
+    <header
+      className={`fixed left-0 top-0 z-[9999] w-full border-b bg-white/95 backdrop-blur transition-shadow duration-300 ${
+        scrolled ? "border-stroke shadow-two" : "border-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
+        {/* Logo */}
+        <Link
+          href="/"
+          aria-label="nGreenTech home"
+          className="relative block h-14 w-40 shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary/50 xl:w-48"
+        >
+          <Image
+            src="/images/logo/Ngreen-logo.png"
+            alt="nGreenTech logo"
+            fill
+            sizes="192px"
+            className="object-contain object-left"
+            priority
+          />
+        </Link>
+
+        {/* Desktop navigation */}
+        <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
+          <ul className="flex items-center gap-0.5 xl:gap-1">
+            {menuData.map((item) => {
+              const active = isActive(item.path);
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={item.path}
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative block whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3.5 xl:text-sm ${
+                      active
+                        ? "bg-primary/10 text-primary"
+                        : "text-dark/80 hover:bg-primary/5 hover:text-primary"
+                    }`}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        {/* Desktop actions */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <AccountMenu />
+          <Link
+            href={cta.href}
+            className="whitespace-nowrap rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90 xl:px-6"
+          >
+            {cta.label}
+          </Link>
+        </div>
+
+        {/* Mobile toggle */}
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-stroke text-dark outline-none transition hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary/50 lg:hidden"
+        >
+          <span className="sr-only">Menu</span>
+          <span
+            className={`absolute h-0.5 w-5 bg-dark transition-all duration-300 ${
+              open ? "rotate-45" : "-translate-y-1.5"
+            }`}
+          />
+          <span
+            className={`absolute h-0.5 w-5 bg-dark transition-all duration-300 ${
+              open ? "opacity-0" : ""
+            }`}
+          />
+          <span
+            className={`absolute h-0.5 w-5 bg-dark transition-all duration-300 ${
+              open ? "-rotate-45" : "translate-y-1.5"
+            }`}
+          />
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        className={`absolute inset-x-0 top-full overflow-y-auto border-t border-stroke bg-white shadow-two transition-all duration-300 lg:hidden ${
+          open
+            ? "visible max-h-[calc(100vh-76px)] opacity-100"
+            : "invisible max-h-0 opacity-0"
         }`}
       >
-        <div className="w-full px-4 xl:px-10 2xl:px-16">
-          <div className="relative -mx-4 flex items-center justify-between">
-            <div className="w-60 max-w-full px-4 xl:mr-12">
-              <Link href="/" className="header-logo block w-full py-2 lg:py-1">
-                <div className="relative h-14 w-full">
-                  <Image
-                    src="/images/logo/Ngreen-logo.png"
-                    alt="nGreenTech logo"
-                    fill
-                    sizes="192px"
-                    className="object-contain object-left"
-                    priority
-                  />
-                </div>
-              </Link>
-            </div>
-            <div className="flex w-full items-center justify-between px-4">
-              <div>
-                <button
-                  onClick={navbarToggleHandler}
-                  id="navbarToggler"
-                  aria-label="Mobile Menu"
-                  className="absolute right-4 top-1/2 block translate-y-[-50%] rounded-lg px-3 py-[6px] ring-primary focus:ring-2 lg:hidden"
-                >
-                  <span
-                    className={`relative my-1.5 block h-0.5 w-[30px] bg-black transition-all duration-300 ${
-                      navbarOpen ? " top-[7px] rotate-45" : " "
+        <nav
+          aria-label="Mobile"
+          className="px-4 pb-5 pt-3 sm:px-6"
+          // A link to a section of the current page doesn't change the pathname, so close the menu on any link click.
+          onClick={(e) => {
+            if ((e.target as Element).closest("a")) setOpen(false);
+          }}
+        >
+          <AccountMenu variant="mobile-top" />
+          <ul className="mt-1 divide-y divide-stroke/60">
+            {menuData.map((item) => {
+              const active = isActive(item.path);
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={item.path}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center justify-between py-3 text-[15px] font-medium ${
+                      active ? "text-primary" : "text-dark"
                     }`}
-                  />
-                  <span
-                    className={`relative my-1.5 block h-0.5 w-[30px] bg-black transition-all duration-300 ${
-                      navbarOpen ? "opacity-0 " : " "
-                    }`}
-                  />
-                  <span
-                    className={`relative my-1.5 block h-0.5 w-[30px] bg-black transition-all duration-300 ${
-                      navbarOpen ? " top-[-8px] -rotate-45" : " "
-                    }`}
-                  />
-                </button>
-                <nav
-                  id="navbarCollapse"
-                  className={`navbar absolute right-0 z-30 w-[250px] rounded border border-body-color/20 bg-white px-6 py-4 duration-300 lg:visible lg:static lg:w-auto lg:border-none lg:!bg-transparent lg:p-0 lg:opacity-100 ${
-                    navbarOpen
-                      ? "visibility top-full opacity-100"
-                      : "invisible top-[120%] opacity-0"
-                  }`}
-                >
-                  <ul className="block lg:flex lg:space-x-6 xl:space-x-12">
-                    {menuData.map((menuItem, index) => {
-                      const isHome = menuItem.path === "/";
-                      const isActive = isHome
-                        ? usePathName === "/"
-                        : usePathName.startsWith(menuItem.path);
-
-                      return (
-                        <li key={index} className="group relative">
-                          <Link
-                            href={menuItem.path}
-                            className={`flex whitespace-nowrap py-2 text-base lg:mr-0 lg:inline-flex lg:px-0 lg:py-4 lg:text-sm xl:text-base ${
-                              isActive
-                                ? "text-primary"
-                                : "text-dark hover:text-primary"
-                            }`}
-                            onClick={() => {
-                              setNavbarOpen(false);
-                            }}
-                          >
-                            {menuItem.title}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-              </div>
-              <div className="hidden items-center justify-end pr-16 lg:flex lg:pr-0 lg:pl-8">
-                <Link
-                  href="/join-us"
-                  className="whitespace-nowrap rounded-full border border-primary px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary transition hover:bg-primary hover:text-white"
-                >
-                  Join us
-                </Link>
-              </div>
-            </div>
+                  >
+                    {item.title}
+                    {active && (
+                      <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-4 grid grid-cols-2 gap-2.5 [&>*:only-child]:col-span-2">
+            <AccountMenu variant="mobile" />
+            <Link
+              href={cta.href}
+              className="flex h-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white shadow-btn transition hover:bg-primary/90"
+            >
+              {cta.label}
+            </Link>
           </div>
-        </div>
-      </header>
-    </>
+        </nav>
+      </div>
+    </header>
   );
 };
 

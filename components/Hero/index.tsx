@@ -1,209 +1,256 @@
 "use client";
 
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Slide = {
   id: string;
+  /** Short label shown above the title, e.g. "SDG 4". */
+  tag: string;
+  /** Title; the last word is highlighted. */
   title: string;
   description: string;
   image: string;
-  mobileImage?: string;
+  /** CSS object-position, to keep the important part of the photo in view when the banner crops it. */
+  position?: string;
+  /** Skip the slow zoom, which would magnify (and soften) a photo that is already small. */
+  still?: boolean;
+  /** Optional slide-specific buttons; the first is the filled one. Defaults to Join the movement / Explore our story. */
+  actions?: { label: string; href: string }[];
 };
 
 const slides: Slide[] = [
   {
-    id: "ngreen-india-challenge",
-    title: "nGreen India Challenge",
-    description: "National Inter school E waste Competiton.",
-    image: "/images/hero/e-waste_challenege.png",
-    mobileImage: "/images/hero/e-waste_challenege-mobile.png",
+    id: "green-passport",
+    tag: "New: Green Passport",
+    title: "Turn e-waste into field trips",
+    description:
+      "Students earn nGreen Credits for every kilogram of e-waste they collect, then unlock visits to real workplaces. Registrations are open for schools and host institutions.",
+    image: "/images/hero/green-passport.webp",
+    position: "50% 36%",
+    still: true,
+    actions: [
+      { label: "Register now", href: "/green-passport#register" },
+      { label: "How it works", href: "/green-passport#how" },
+    ],
   },
   {
     id: "sdg-4",
-    title: "SDG 4 – Quality Education",
-    description: "Promoting environmental education and leadership skills in students.",
+    tag: "SDG 4",
+    title: "Quality Education",
+    description:
+      "Promoting environmental education and leadership skills in students.",
     image: "/images/hero/education.jpg",
   },
   {
     id: "sdg-8",
-    title: "SDG 8 – Decent Work & Economic Growth",
-    description: "Advancing green entrepreneurship and innovation for young leaders.",
+    tag: "SDG 8",
+    title: "Decent Work & Economic Growth",
+    description:
+      "Advancing green entrepreneurship and innovation for young leaders.",
     image: "/images/hero/decent-work.jpg",
   },
   {
     id: "sdg-11",
-    title: "SDG 11 – Sustainable Cities & Communities",
-    description: "Building e-waste solutions with neighbourhoods and civic bodies.",
+    tag: "SDG 11",
+    title: "Sustainable Cities & Communities",
+    description:
+      "Building e-waste solutions with neighbourhoods and civic bodies.",
     image: "/images/hero/Sustainable-cities.jpeg",
   },
   {
     id: "sdg-12",
-    title: "SDG 12 – Responsible Consumption & Production",
+    tag: "SDG 12",
+    title: "Responsible Consumption & Production",
     description: "Scaling formal recycling and circular economy practices.",
     image: "/images/hero/consumption.jpg",
   },
   {
     id: "sdg-13",
-    title: "SDG 13 – Climate Action",
-    description: "Cutting emissions through safe and traceable e-waste recovery.",
+    tag: "SDG 13",
+    title: "Climate Action",
+    description:
+      "Cutting emissions through safe and traceable e-waste recovery.",
     image: "/images/hero/climate-action.jpg",
   },
   {
     id: "sdg-17",
-    title: "SDG 17 – Partnerships for the Goals",
-    description: "Collaborating with schools, industries, and NGOs to amplify impact.",
+    tag: "SDG 17",
+    title: "Partnerships for the Goals",
+    description:
+      "Collaborating with schools, industries, and NGOs to amplify impact.",
     image: "/images/hero/Partnershipsjpeg.jpeg",
   },
 ];
 
+const AUTOPLAY_MS = 7000;
+
+/** Renders a title with its last word highlighted. */
+const AccentTitle = ({ title }: { title: string }) => {
+  const i = title.lastIndexOf(" ");
+  if (i === -1) return <span className="text-[#6FD18A]">{title}</span>;
+  return (
+    <>
+      {title.slice(0, i + 1)}
+      <span className="text-[#6FD18A]">{title.slice(i + 1)}</span>
+    </>
+  );
+};
+
 const Hero = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [shouldAutoRotate, setShouldAutoRotate] = useState(false);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setShouldAutoRotate(!mediaQuery.matches);
-
-    updatePreference();
-
-    if (typeof mediaQuery.addEventListener === "function") {
-      mediaQuery.addEventListener("change", updatePreference);
-      return () => mediaQuery.removeEventListener("change", updatePreference);
-    }
-
-    mediaQuery.addListener(updatePreference);
-    return () => mediaQuery.removeListener(updatePreference);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
+  const go = useCallback(
+    (index: number) => setActive((index + slides.length) % slides.length),
+    [],
+  );
+
   useEffect(() => {
-    if (!shouldAutoRotate) {
-      return undefined;
-    }
-
-    const duration = activeIndex === 0 ? 15000 : 7000; // 15s for first slide (8s more), 7s for others
-
-    const timer = window.setTimeout(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, duration);
-
+    if (reducedMotion || paused) return undefined;
+    const timer = window.setTimeout(() => go(active + 1), AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
-  }, [shouldAutoRotate, activeIndex]);
-
-  const handleIndicatorSelect = (index: number) => {
-    setActiveIndex(index);
-  };
-
-  const activeSlide = slides[activeIndex];
+  }, [active, paused, reducedMotion, go]);
 
   return (
     <section
       id="home"
-      className="relative flex h-screen w-full items-center overflow-hidden bg-dark/80 pt-[88px]"
+      aria-roledescription="carousel"
+      aria-label="nGreenTech focus areas"
+      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-neutral-900 pt-[76px]"
+      onPointerEnter={(e) => e.pointerType !== "touch" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType !== "touch" && setPaused(false)}
     >
+      {/* Photos */}
       <div className="absolute inset-0">
-        {slides.map((slide, index) => {
-          const isFirstSlide = index === 0;
-          return (
-            <div
-              key={slide.id}
-              className={`absolute inset-0 transition-all duration-700 ease-out ${
-                index === activeIndex ? "z-20 opacity-100" : "z-10 opacity-0"
+        {slides.map((slide, index) => (
+          <div
+            key={slide.id}
+            aria-hidden={index !== active}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+              index === active ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={slide.image}
+              alt=""
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              style={slide.position ? { objectPosition: slide.position } : undefined}
+              className={`object-cover ${slide.still ? "" : "[transition-duration:8000ms] transition-transform ease-out"} ${
+                index === active && !slide.still ? "scale-105" : "scale-100"
               }`}
-            >
-              {/* Desktop Image */}
-              <div
-                className={`hidden h-full w-full md:block`}
-                style={{
-                  backgroundImage: `url(${slide.image})`,
-                  backgroundSize: isFirstSlide ? "contain" : "cover",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                  backgroundColor: isFirstSlide ? "#cae2ff" : undefined,
-                  backgroundOrigin: isFirstSlide ? "content-box" : undefined,
-                  paddingTop: isFirstSlide ? "90px" : undefined,
-                  paddingBottom: isFirstSlide ? "0px" : undefined,
-                }}
-              />
-
-              {/* Mobile Image */}
-              <div
-                className={`block h-full w-full md:hidden`}
-                style={{
-                  backgroundImage: `url(${slide.mobileImage || slide.image})`,
-                  backgroundSize: isFirstSlide ? "contain" : "cover",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                  backgroundColor: isFirstSlide ? "#cae2ff" : undefined,
-                  backgroundOrigin: isFirstSlide ? "content-box" : undefined,
-                  paddingTop: isFirstSlide ? "80px" : undefined,
-                  paddingBottom: isFirstSlide ? "0px" : undefined,
-                }}
-              />
-
-              {!isFirstSlide && <div className="absolute inset-0 bg-black/50" />}
-              {isFirstSlide && (
-                <Link
-                  href="/ngreen-india-challenge"
-                  className="absolute left-1/2 top-[65%] z-30 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-2 border-white bg-primary px-6 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_30px_rgba(0,0,0,0.3)] transition duration-300 hover:scale-105 hover:bg-primary/90 md:top-[82%] md:px-10 md:py-4 md:text-sm"
-                >
-                  Register Now
-                </Link>
-              )}
-            </div>
-          );
-        })}
+            />
+          </div>
+        ))}
+        {/* Gradient scrims: dark at the bottom for the text, lighter towards the top */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 via-40% to-black/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent" />
       </div>
 
-      {activeIndex !== 0 && (
-        <div className="relative z-30 w-full">
-          <div className="container">
-            <div className="max-w-3xl space-y-6">
-              <h1 className="text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-[2.75rem]">
-                {activeSlide.title}
-              </h1>
-              <p className="text-base leading-relaxed text-white/90">
-                {activeSlide.description}
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/join-us"
-                  className="rounded-full bg-primary/90 px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white shadow-btn transition hover:bg-primary"
-                >
-                  Join The Movement
-                </Link>
-                <Link
-                  href="/#about"
-                  className="rounded-full border border-white/50 px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white"
-                >
-                  Explore Our Story
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="absolute bottom-10 left-1/2 z-40 -translate-x-1/2">
-        <div className="flex items-center gap-3 rounded-full bg-white/35 px-6 py-3 backdrop-blur-md">
+      {/* Text */}
+      <div className="container relative z-10 flex h-full flex-col justify-end pb-16 sm:pb-20 md:pb-24">
+        <div className="relative min-h-[236px] sm:min-h-[250px]">
           {slides.map((slide, index) => {
-            const isActive = index === activeIndex;
+            const isActive = index === active;
             return (
-              <button
+              <div
                 key={slide.id}
-                type="button"
-                onClick={() => handleIndicatorSelect(index)}
-                className={
+                aria-hidden={!isActive}
+                className={`absolute inset-x-0 bottom-0 max-w-3xl transition-all duration-700 ease-out ${
                   isActive
-                    ? "h-2 w-8 rounded-full bg-white"
-                    : "h-2 w-2 rounded-full bg-white/60 transition hover:bg-white/80"
-                }
-                aria-label={`Show ${slide.title}`}
+                    ? "translate-y-0 opacity-100"
+                    : "pointer-events-none translate-y-4 opacity-0"
+                }`}
               >
-                <span className="sr-only">{`Activate ${slide.title}`}</span>
-              </button>
+                <span className="inline-flex rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white backdrop-blur sm:px-3 sm:py-1 sm:text-xs">
+                  {slide.tag}
+                </span>
+                <h1 className="mt-3 text-[25px] font-bold !leading-[1.15] tracking-tight text-white sm:mt-4 sm:text-4xl md:text-5xl">
+                  <AccentTitle title={slide.title} />
+                </h1>
+                <p className="mt-2.5 max-w-xl text-[14px] leading-relaxed text-white/80 sm:mt-4 sm:text-base md:text-lg">
+                  {slide.description}
+                </p>
+                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                  <Link
+                    href={slide.actions?.[0]?.href ?? "/join-us"}
+                    tabIndex={isActive ? 0 : -1}
+                    className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 text-[13px] font-semibold text-white shadow-btn transition hover:bg-primary/90 sm:h-11 sm:gap-2 sm:px-6 sm:text-sm"
+                  >
+                    {slide.actions?.[0]?.label ?? "Join the movement"}
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={slide.actions?.[1]?.href ?? "/about"}
+                    tabIndex={isActive ? 0 : -1}
+                    className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-white/50 bg-white/5 px-3 text-[13px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/10 sm:h-11 sm:px-6 sm:text-sm"
+                  >
+                    {slide.actions?.[1]?.label ?? "Explore our story"}
+                  </Link>
+                </div>
+              </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* Controls: tucked into the bottom-right corner so they stay out of the way */}
+      <div className="absolute bottom-6 right-4 z-20 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8 xl:right-10">
+        <div
+          className="flex items-center gap-1.5"
+          role="tablist"
+          aria-label="Choose slide"
+        >
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              role="tab"
+              aria-selected={index === active}
+              aria-label={`Show ${slide.tag}: ${slide.title}`}
+              onClick={() => go(index)}
+              className="group flex h-4 items-center"
+            >
+              <span
+                className={`block h-1 rounded-full transition-all duration-300 ${
+                  index === active
+                    ? "w-5 bg-white/90"
+                    : "w-1 bg-white/40 group-hover:bg-white/70"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+        <div className="hidden items-center gap-2 sm:flex">
+          <button
+            type="button"
+            onClick={() => go(active - 1)}
+            aria-label="Previous slide"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white/70 transition hover:bg-white/10 hover:text-white"
+          >
+            <ChevronLeft className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(active + 1)}
+            aria-label="Next slide"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white/70 transition hover:bg-white/10 hover:text-white"
+          >
+            <ChevronRight className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>
