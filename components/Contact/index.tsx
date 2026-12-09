@@ -93,7 +93,7 @@ const Contact = () => {
             <dl className="mt-6 divide-y divide-stroke text-sm">
               {[
                 ["Address", "Bengaluru, India"],
-                ["Email", "ngreentech2025@gmail.com"],
+                ["Email", "info@ngreentech.org"],
                 ["Phone", "+91 77300 41280"],
                 ["Alternate phone", "+91 96524 09397"],
               ].map(([label, value]) => (

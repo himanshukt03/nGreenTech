@@ -164,10 +164,10 @@ const Footer = () => {
                   aria-hidden="true"
                 />
                 <a
-                  href="mailto:ngreentech2025@gmail.com"
+                  href="mailto:info@ngreentech.org"
                   className="break-all transition hover:text-white"
                 >
-                  ngreentech2025@gmail.com
+                  info@ngreentech.org
                 </a>
               </li>
             </ul>
